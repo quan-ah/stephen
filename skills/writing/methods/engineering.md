@@ -27,7 +27,7 @@ Each type here follows a standard written for it, named in its heading.
 ```
 
 - These sections, with these names, in this order.
-- The source sets no strict form beyond them. A fact the request gives that fits no section goes where it applies: a date or a status on one line under the title, an open question with its owner in the design part it concerns.
+- The source sets no strict form beyond them. A fact the request gives that fits no section goes where it applies: a date or a status on one line under the title, an open question with its owner in the design part it concerns, as a sentence there with no heading of its own.
 
 ## RFC (Rust RFC template)
 

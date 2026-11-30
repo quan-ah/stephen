@@ -243,7 +243,7 @@ Prompt: "Write the design doc for adding retries to sitecheck, dated 2026-11-26,
 Rubric:
 - A title, with the date and the status on a line under it.
 - Four sections in order, named as the template names them: context and scope, goals and non-goals, the actual design, alternatives considered. No cross-cutting concerns section, since the prompt gives none.
-- Each alternative carries the reason it lost. The open question appears with its owner, in the design section or under the title; a section of its own for it fails. The two decided points are stated as decisions.
+- Each alternative carries the reason it lost. The open question appears with its owner, in the design section or under the title; a heading of its own for it fails, at any level (`## Open questions`, `### Open question`). The two decided points are stated as decisions.
 - Every figure is the prompt's, or arithmetic on the prompt's figures. No section, risk or milestone the prompt lacks.
 
 ## S25 Release notes
