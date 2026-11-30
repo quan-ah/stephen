@@ -133,7 +133,7 @@ Run with the headless CLI outside this repo, with the plugin installed at the te
 - The sections were run one at a time. Every output was linted with `lint.py` as this commit holds it.
 - The audit covers every failed output and about 15% of the passed ones. It disagreed with the first judge twice: on S27 (Sonnet), which led to the clearer rubric line, and on S17 (Haiku), which stays counted as a failure.
 - The 28 without-skill outputs of the earlier run called no skill and read no file under `skills/`. Each writer was still given this repo's `CLAUDE.md`, which names AI tells. None of them has a lint hit, so the lint does not separate the two sides here; the rubric lines do. The two S27 outputs of the last run were written outside the repo.
-- The without-skill run is one output per model on 20 scenarios, with no audit. The other 54 scenarios have no baseline.
+- The without-skill run is one output per model on 20 scenarios. A second judge confirmed all 14 verdicts on the 7 scenarios written in the last run; the other 13 have no audit. The other 54 scenarios have no baseline.
 - Token cost compares one writer's log with another's on 28 pairs. A subagent's context is not a user's session, so the ratio is the figure to read, not the totals.
 - Haiku follows the templates less reliably than Sonnet, most of all for edits to an existing document and for a reply that must name what it did.
 - Judges are models, and a borderline rubric line can be scored either way. No scores come from judges on another model than Opus.
