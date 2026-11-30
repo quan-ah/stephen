@@ -1,7 +1,7 @@
 {
   "name": "stephen",
   "description": "Stephen, a writing skill for Claude Code.",
-  "owner": { "name": "Ruler" },
+  "owner": { "name": "Quanah" },
   "plugins": [
     {
       "name": "stephen",

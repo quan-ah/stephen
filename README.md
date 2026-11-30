@@ -17,7 +17,7 @@ A skill for Claude on the web, Claude Code and other agents that sets how every 
 
 ### Claude on the web
 
-1. Download [stephen.zip](https://github.com/thuocke/stephen/raw/main/dist/stephen.zip).
+1. Download [stephen.zip](https://github.com/quan-ah/stephen/raw/main/dist/stephen.zip).
 2. In Claude, open **Settings**, then **Plugins**, then **Browse plugins**.
 3. Choose **Add**, then **Upload plugin**, and pick the ZIP.
 
@@ -26,7 +26,7 @@ The skill's check step runs `lint.py`, so code execution must be on. No file las
 ### Claude Code
 
 ```
-claude plugin marketplace add thuocke/stephen
+claude plugin marketplace add quan-ah/stephen
 claude plugin install stephen@stephen
 ```
 
