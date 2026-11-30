@@ -1,6 +1,6 @@
 # Minto Pyramid
 
-Source: Barbara Minto, *The Pyramid Principle*, as Wikipedia's articles on Barbara Minto and the MECE principle describe it. The answer comes first. Then come the situation, the complication and the question the document answers (SCQA), and then the points that support the answer, each with its evidence. Every type in this file follows that order and adds only its own parts.
+Source: Barbara Minto, *The Pyramid Principle*, as Wikipedia's articles on Barbara Minto and the MECE principle describe it. The answer comes first. Then come the situation, the complication and the question the document answers (SCQA), and then the points that support the answer, each with its evidence. Every type in this file puts the answer first and its supporting points after it, and adds only its own parts. The white paper and the audit report have no situation, complication and question paragraph: their reader asked for the paper or the audit and knows the question.
 
 ## Contents
 

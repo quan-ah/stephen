@@ -35,7 +35,7 @@ N. <the first real result>
 Next: [<how-to>](…) · [<reference>](…)
 ```
 
-- Lives in the README's quick guide section when the project has a README; links are relative to that file. Links only pages that exist.
+- Lives under the README's `## Usage` heading, as its first example, when the project has a README; links are relative to that file. Links only pages that exist.
 - Uses the shortest path that works for everyone. Platform differences, install warnings and settings go to how-to pages.
 - Shows output copied from the docs or the app, never invented. Where the output shows it, point out in a few words what to notice (`The total is on the last line`).
 - When the source names the sign of a likely mistake at a step, flag it there in one line (`If the output does not show …, you have probably …`). This is not a second path.
@@ -59,7 +59,7 @@ See also: [<reference page>](…)
 - One goal per page. Each variation the reader will meet gets one `If …:` line; a new goal gets its own page. A higher dial adds `If …:` lines, never sections.
 - Links only a page the source names or the project has. No `See also` line otherwise.
 - Assumes the reader can use the app. Never re-teaches syntax; links to the reference instead. A how-to has no table or list of options, flags, exit statuses or messages: a step shows the one command this goal needs, and the reference holds the rest.
-- Has no "How it works", "Background" or "Tips" section. Those belong on explanation or reference pages. A step's result line shows only what the source says the reader sees. When you cut one, say in your reply which page it belongs on, and do not restate its content in a step.
+- Has no "How it works", "Background" or "Tips" section. Those belong on explanation or reference pages. A step's result line shows only what the source says the reader sees. When you cut such a section, say in your reply which page it belongs on, and do not restate its content in a step.
 
 ## Reference
 
@@ -118,7 +118,7 @@ Use these four headings as written. The README is the landing page. It holds the
 
 ## Types that follow the how-to
 
-A staff guide, a runbook and an upgrade guide are how-tos: the rules of "How-to" above hold, and each adds only the parts below.
+A staff guide, a runbook and an upgrade guide are how-tos. Each has its own template below, which stands in place of the how-to layout: its headings and labelled lines are part of it. The other rules of "How-to" above still hold: whole commands, links only to pages that exist, and no "How it works", "Background" or "Tips" section.
 
 ### Staff guide
 
@@ -148,7 +148,7 @@ You need:
 - Write UI labels exactly as the screen shows them, in bold. When the UI is in a different language from the guide, give the label as shown, with its translation in brackets.
 - Replace every technical word with a plain one. A word the screen shows stays as the screen shows it. A how-to does not stop to explain.
 - When the source has screenshots, put each one at its step: `![<what it shows>](img/<file>)`. Keep every path the source covers (computer and phone), each as its own `## Step`. Each path lists its own actions in full, one per numbered step; it never points back to another path ("as in Step 2"). When the source does not describe a path's screens, never write a catch-all step (`Fill in the booking form`): write the steps the source gives, then one line, `_[the remaining steps on the phone]_`.
-- A guide that covers several tasks gets one `## Part` per task. Each part fills the whole template (You need, Step, Check); only the Need help section is shared. A second task the source covers, such as cancelling, is a part, not a step. Each Check follows its own task's steps.
+- A guide that covers several tasks gets one `## Part` per task, with that part's steps and its check as `###` headings. Each part fills the whole template (You need, Step, Check); only the Need help section is shared. A second task the source covers, such as cancelling, is a part, not a step. Each Check follows its own task's steps.
 - A warning goes in the step it applies to. The template has no "Note" or "Remember" boxes.
 
 ### Runbook

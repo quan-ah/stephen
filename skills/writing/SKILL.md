@@ -11,9 +11,9 @@ If the local rules file exists, read it before you write. It holds the user's ow
 
 To write or rewrite a document, follow steps 1 to 4.
 
-To change an existing document (shorter, longer, another tone, or the edits the user names), read `editing.md` first; its rules hold through steps 1 to 4. To review one, do step 1, then follow "Review an existing document" in `editing.md` in place of steps 2 to 4.
+To change an existing document (shorter, longer, another tone, or the edits the user names), read `editing.md` first; its rules hold through steps 1 to 4. On such a change, step 4.1 does not apply, and a lint hit in text you were not asked to change is named in your reply and left as it is. To review one, do step 1, then follow "Review an existing document" in `editing.md` in place of steps 2 to 4.
 
-This skill needs no other skill. When another skill in the session has already set this document's structure (an implementation plan, a design file, the text of an interface), keep that structure and apply steps 3 and 4 to the prose.
+This skill needs no other skill. When another skill in the session has already set this document's structure (an implementation plan, a design file, the text of an interface), keep that structure and apply steps 3 and 4 to the prose, without step 4.1.
 
 Every path in this skill is relative to this skill's folder.
 
@@ -24,13 +24,13 @@ Find the type in the table: its row names the method it follows. Read that metho
 | Method | Types | Method file | Default dial |
 |---|---|---|---|
 | Diátaxis | Quick guide, user guide, `docs/` page, FAQ, API reference, staff guide, runbook, upgrade guide | `methods/diataxis.md` | quick guide: concise, warm; staff guide: detailed, warm; runbook, upgrade guide: concise, neutral; the rest: detailed, neutral |
-| BLUF | Email, executive summary, staff announcement, status report, chat message, status page notice, complaint letter, meeting invitation, customer-support reply, meeting notes | `methods/bluf.md` | support reply: concise, warm; status page notice: ultra-concise, neutral; the rest: concise, neutral |
+| BLUF | Email, executive summary, staff announcement, status report, chat message, status page notice, complaint letter, meeting invitation, customer-support reply, meeting notes | `methods/bluf.md` | support reply, staff announcement: concise, warm; status page notice: ultra-concise, neutral; the rest: concise, neutral |
 | Minto Pyramid | Memo, report, white paper, proposal, business case, audit or review report, project brief, PRD | `methods/pyramid.md` | audit report: ultra-concise; PRD: detailed; the rest: concise; neutral |
 | Inverted pyramid | Blog post, article, press release, newsletter, case study | `methods/news.md` | concise, confident |
 | AIDA | Website copy, landing page, social post, product description | `methods/aida.md` | concise, confident |
 | Engineering documents | Spec, design doc, RFC, ADR, user story, test cases, docstring, code review comment, CHANGELOG, release notes, commit, PR | `methods/engineering.md` | spec, design doc, RFC: detailed; the rest: ultra-concise; neutral |
 | README and project docs | README, CLAUDE.md, AGENTS.md, CONTRIBUTING.md, SECURITY.md | `methods/project-files.md` | concise, neutral |
-| Single-type standards | SOP, postmortem, bug report, slides, feedback or performance review, handover note, UI microcopy | `methods/standards.md` | SOP: detailed, warm; slides: concise, confident; feedback, handover note: concise, neutral; the rest: ultra-concise, neutral |
+| Single-type standards | SOP, postmortem, bug report, slides, feedback or performance review, handover note, UI microcopy | `methods/standards.md` | SOP: detailed, neutral; slides: concise, confident; feedback, handover note, postmortem: concise, neutral; the rest: ultra-concise, neutral |
 | None | Anything else | the generic template below; say that you used it | concise, neutral |
 
 Generic template, for a type the table does not list:
@@ -73,7 +73,7 @@ The tone is the adjective in the table:
 - **warm**: kind words and "you" for what the document already says. It adds no sentence.
 - **confident**: states each claim once, with no hedge and no hype.
 
-Override order: request `style:`, then the `## Writing` section of the project's CLAUDE.md or AGENTS.md, then the default.
+Override order: a `style:` line in the request (`style: detailed, warm`), then the local rules file, then the `## Writing` section of the project's CLAUDE.md or AGENTS.md, then the default.
 
 ## 3. Write
 
@@ -88,7 +88,7 @@ Override order: request `style:`, then the `## Writing` section of the project's
 
 When the document needs a detail that neither the request nor a source gives, take the first of these that fits:
 
-1. **Leave it out.** A slot the template marks optional, or one the document reads whole without (a proof line, a title under a name), gets no line and no marker.
+1. **Leave it out.** A slot the template marks optional, or one the document reads whole without (a proof line, a phone number under a name), gets no line and no marker.
 2. **Ask.** For a detail only the user knows and the document cannot go out without (their name and company on a letter, a date, an address, a URL), ask before you write: one message that lists every such detail. Ask once. When there is no user to ask (a subagent, an unattended run) or the user does not answer, go to 3.
 3. **Mark it.** Write `_[what belongs there]_`: italic, in square brackets, in the document's language (`_[tên người gửi]_`). The marker names the thing and never guesses a value: `_[payment date]_`, never a date. Wording that states no fact (a sign-off) is written in full with no marker. List every marker in your reply, as a question to the user.
 
@@ -98,7 +98,7 @@ When the document needs a detail that neither the request nor a source gives, ta
 2. Check every fact, figure, name and cause in the draft against the request and the source files. Cut what neither gives, or mark it as "Missing details" says. That includes a quantity or time word (`most`, `in minutes`, `three weeks`) and a cause the source only implies.
 3. Read `slop.md` and check the draft against each row in turn, the last sentence and every list of three first. Fix every tell the lint can't catch.
 4. Run `python3 <this skill's folder>/lint.py FILE` and fix every hit. A hit in text the source fixes word for word (a quote, an approved phrase, a UI label, copied output) is not fixed: keep the text, and in a Markdown file mark its line `<!-- lint-ok -->`. A draft with no file (an email, a commit message) goes in on stdin: `python3 <this skill's folder>/lint.py -`. The lint needs Python 3 and no packages. When you cannot run code, check the draft by reading it against the lists at the top of `lint.py`, and say in your reply that the lint did not run.
-5. When the request gives a length, the lint counts the words: `python3 <this skill's folder>/lint.py --words MIN-MAX FILE`. For a stated word count, MIN-MAX is 75% to 125% of it. Never estimate the count. A draft under MIN is not finished: give each fact from the source its own sentence, and say what each figure measures, until the lint passes. Add no fact to reach the length.
+5. When the request or the template gives a length, the lint counts the words: `python3 <this skill's folder>/lint.py --words MIN-MAX FILE`. For a stated word count, MIN-MAX is 75% to 125% of it. Never estimate the count. A draft under MIN is not finished: give each fact from the source its own sentence, and say what each figure measures, until the lint passes. Add no fact to reach the length.
 6. Run the lint again after each fix. The check is done when it prints nothing, or only the hits that the user's own request and the word-for-word rule above let stand.
 
 ## Learning

@@ -94,7 +94,8 @@ Environments: <each OS and runtime version>
 
 ## Docstring and comments (PEP 257, PEP 8)
 
-- The docstring's first line is a command that says what the function does or returns, as a phrase that ends in a period (`Return the duration rounded …`, never `Returns …`). A longer docstring is that summary line, a blank line, then the rest: each argument on its own line, the return value, side effects, exceptions and each special case the source names. Follow the language's docstring convention.
+- In Python, the docstring's first line is a command that says what the function does or returns, as a phrase that ends in a period (`Return the duration rounded …`, never `Returns …`). In another language, the first line follows that language's own convention. A longer docstring is that summary line, a blank line, then the rest: each argument on its own line, the return value, side effects, exceptions and each special case the source names.
+- The lint skips comments in a source file. Check a docstring or comment by passing its text on stdin: `lint.py -`.
 - A comment says why, or what the code cannot show: a trick, a unit, a limit. Never restate a line.
 - Leave the code as it is.
 
@@ -138,4 +139,4 @@ No body line is longer than 72 characters. Break lines at about 65, then count t
 <How it was tested, when the source says: the commands run and their result.>
 ```
 
-Plain paragraphs, with no heading and no bold label. Add attribution lines as the session instructs.
+The first line is the PR's title. Plain paragraphs, with no heading and no bold label. When the repo has a pull request template (`.github/pull_request_template.md`), fill that in instead and keep its headings. Add attribution lines as the session instructs.

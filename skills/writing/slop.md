@@ -2,11 +2,11 @@
 
 Read this during the check step, then read the draft for each row.
 
-The signs come from Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). Apply every sign on that page that fits the document. The page's signs for wiki markup, edit histories and editor conduct fit no document this skill writes.
+The signs come from Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). The table below is the list to apply: it holds every sign on that page that fits a document this skill writes. The page's signs for wiki markup, edit histories and editor conduct fit no document this skill writes.
 
 `lint.py` catches the mechanical tells: banned phrases, hedging disclaimers, unfilled placeholders (`example.com/…` pages included), chatbot link tracking, em dashes, emoji, Title Case headings, eyebrow labels, zero-padded section numbers, aphoristic cadence, chat openers and closers, and a sentence repeated three times. For a banned phrase, use the plain word or a specific fact, or cut it.
 
-A disclosure line the session adds (`Co-Authored-By`, `Generated with Claude Code`) is not a tell. Keep it as the session gives it; the lint skips it.
+A disclosure line the session adds (`Co-Authored-By`, `Generated with Claude Code`) is not a tell. Keep it as the session gives it. The lint skips the `Generated with Claude Code` line, and `Co-Authored-By` holds nothing it reports.
 
 ## Words and sentences
 

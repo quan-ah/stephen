@@ -54,7 +54,7 @@ BANNED = [
     "i hope this finds you well", "please do not hesitate", "please don't hesitate",
     "feel free to reach out", "let me know if you have any", "happy to help",
     "is there anything else", "as of my last", "as an ai", "as a large language model",
-    "you're absolutely right",
+    "you're absolutely right", "would you like me to",
 ]
 BANNED_RE = re.compile(r"(?<![\w-])(" + "|".join(re.escape(w) for w in BANNED) + r")(?![\w-])", re.I)
 
@@ -80,7 +80,7 @@ CADENCE = [
     re.compile(r"\b(?:it's|it is|this is) not (?:just |only )?[^.,;]{1,40}[,;] (?:it's|it is)\b", re.I),
 ]
 EMDASH_RE = re.compile(r"—|\s--\s")
-EMOJI_RE = re.compile("[\U0001F1E6-\U0001F1FF\U0001F300-\U0001FAFF\u2600-\u2712\u2714-\u2716\u2718-\u27BF\u2B50\u2B55]")  # not the plain marks \u2713 and \u2717
+EMOJI_RE = re.compile("[\U0001F1E6-\U0001F1FF\U0001F300-\U0001FAFF\u2139\u20E3\u231A-\u23FF\u25B6\u25C0\u2600-\u2712\u2714-\u2716\u2718-\u27BF\u2B05-\u2B07\u2B1B\u2B1C\u2B50\u2B55]")  # not the plain marks \u2713 and \u2717
 HEADING_RE = re.compile(r"^#{1,6}\s+(.*)")
 ATTRIBUTION = "🤖 Generated with [Claude Code]"  # the PR attribution line the session prescribes
 EYEBROW_RE = re.compile(r"^(\*\*[^*]{1,40}\*\*|[A-Z][A-Z0-9 &/-]{1,40})$")
@@ -115,6 +115,10 @@ def is_prose(s):
 
 
 MARKUP = (".html", ".htm", ".astro", ".vue", ".svelte", ".jsx", ".tsx")
+# Source files: only their visible strings are linted. Every other file (.md, .mdx, .rst, .txt,
+# COMMIT_EDITMSG, a README with no extension) is a document and is linted whole.
+SOURCE = MARKUP + (".py", ".js", ".mjs", ".cjs", ".ts", ".css", ".scss", ".json", ".yaml", ".yml", ".toml",
+                   ".go", ".rs", ".rb", ".php", ".java", ".kt", ".swift", ".c", ".h", ".cpp", ".cs", ".sh", ".sql", ".xml")
 
 
 def visible_text(src, markup=False):
@@ -136,7 +140,9 @@ def visible_text(src, markup=False):
 
 def word_check(text, lo, hi):
     """One problem line when the draft's word count is outside lo..hi, else nothing."""
-    n = len(text.split())
+    # count prose only: fences, comments, table rules, list and heading markers are not words
+    text = re.sub(r"(?ms)^\s*(```|~~~).*?^\s*\1\s*$|<!--.*?-->", " ", text)
+    n = len([w for w in text.split() if re.search(r"\w", w) and not re.fullmatch(r"\d+\.|[|:-]+", w)])
     return [] if lo <= n <= hi else [f"{n} words, the request needs {lo} to {hi}"]
 
 
@@ -148,6 +154,7 @@ def lint(text, document=True):
     for n, line in enumerate(text.splitlines(), 1):
         if line.lstrip().startswith(("```", "~~~")):
             fenced = not fenced
+            prose_lines.append((n, "`"))  # a fence stands between a bold line and a heading: no eyebrow
             continue
         if fenced or "<!-- lint-ok -->" in line or line.startswith(ATTRIBUTION):
             continue
@@ -253,6 +260,10 @@ def self_check():
     assert hit("Shipped ✔", "emoji") and hit("Flag 🇺🇸", "emoji") and ok("Problem → Outcome · done…")
     assert hit("The table serves as the register.", "serves as") and ok("We went to the movie theater.")
     assert hit("A future proof design", "future proof") and ok("The npm ecosystem is large.")
+    assert hit("Would you like me to add a table?", "would you like me to") and hit("Wake up ⏰", "emoji") and hit("Step 1️⃣", "emoji")
+    assert ok("**Example**\n```\nx\n```\n## Next step") and hit("**WHY NOW**\n\n## Check it", "eyebrow")
+    assert word_check("- a\n- b\n\n| x | y |\n|---|---|\n```\ncode here\n```\n", 4, 4) == []
+    assert not "COMMIT_EDITMSG".lower().endswith(SOURCE) and "a.PY".lower().endswith(SOURCE) and not "page.mdx".endswith(SOURCE)
     assert word_check("one two three", 2, 4) == [] and word_check("one", 2, 4) == ["1 words, the request needs 2 to 4"]
     print("self-check ok")
 
@@ -279,7 +290,7 @@ if __name__ == "__main__":
         except (OSError, UnicodeDecodeError) as e:
             print(f"{path}: cannot read: {getattr(e, 'strerror', None) or 'not UTF-8 text'}", file=sys.stderr)
             sys.exit(2)
-        document = path == "-" or path.endswith((".md", ".markdown", ".txt"))
+        document = path == "-" or not path.lower().endswith(SOURCE)
         if not document:
             text = visible_text(text, markup=path.endswith(MARKUP))
         for p in lint(text, document) + (word_check(text, *words) if words else []):

@@ -27,7 +27,7 @@ The skill is built on published methods. A document type is in the skill only wh
 | SBI | Feedback, performance review |
 | SBAR | Handover note |
 | Apple Human Interface Guidelines | UI microcopy |
-| None: the generic template (point, facts, action) | Anything else, such as a test plan, a meeting agenda, a cover letter or a job advert |
+| None: the generic template (point, facts, action) | Anything else, such as a meeting agenda, a cover letter or a job advert |
 
 ## Sources
 

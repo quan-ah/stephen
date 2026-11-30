@@ -33,7 +33,6 @@ For a procedure that named roles must follow every time, and that leaves records
 ```
 
 - Number the sections you keep, `## 1. Purpose` onwards. An optional section appears only when the source gives its content.
-
 - Every step names a role, not a person.
 - A step carries a time limit only when the source gives one.
 - Add no condition, record, form or worked example the source does not give.
@@ -100,7 +99,7 @@ Plan the deck before you write it. List the source's facts, then group them unde
 - Slide 1's title has two parts: the recommendation and the ask (`We recommend …, and we ask you to approve it from <date>`). The ask is on no other slide.
 - The body of a slide is visual evidence, never a bullet list. The `Evidence:` line names one chart, table, diagram or photo and says what it shows (`Bar chart: minutes to compile the report, 40 in Excel and 5 in Stockroom`). A slide has one `Evidence:` line.
 - The visual shows only the source's facts, and it proves its own slide's title. Move a fact to the slide it supports. A secondary detail goes on a `Notes:` line under the slide it supports; it is not a slide of its own.
-- State each figure as the source gives it, in a title as in the evidence. No figure worked out from two others (`35 minutes less`).
+- State each figure as the source gives it, in a title as in the evidence. No figure worked out from two others (`35 minutes less`): a slide is the one place where arithmetic on the source's figures is left out.
 
 ## Feedback or performance review (SBI: situation, behaviour, impact)
 
