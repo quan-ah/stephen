@@ -71,3 +71,20 @@ The Tokens column gives the average for one subagent of the round, from its own 
 | 30 Nov 2026 | earlier build | S23, triggering | One headless run per prompt and model | Sonnet, Haiku, Opus | Loads when it should: Sonnet 7 of 7, Opus 7 of 7, Haiku 3 of 7. Stays out when it should: 3 of 3 on each model | Haiku did not load the skill for the README, the email, the complaint or the landing page. | The plan prompt counts through `superpowers:writing-plans` on every model, as the scenario allows | not recorded |
 | 30 Nov 2026 | earlier build | S23, triggering | Haiku again: its four missed prompts, three more runs each | Haiku | 10 of 12 loaded the skill: README 3 of 3, email 2 of 3, complaint 3 of 3, landing page 2 of 3 | Email run 2 and landing page run 4 did not load it. | Haiku loads the skill unevenly | not recorded |
 | 30 Nov 2026 | not yet committed | All ten sections, and S23 | None: every method file, `SKILL.md`, `slop.md` and `lint.py` were edited after each template was compared with its source again | none | not run | | Approval withdrawn until each section runs again | 10 readers, about 92k each |
+| 30 Nov 2026 | `d1c94f8` | `methods/bluf.md` | 1, smoke | Sonnet | 11 of 11 | none | | 1.03M for 11 writers and 11 judges |
+| 30 Nov 2026 | `d1c94f8` | `methods/bluf.md` | 2, depth | Sonnet | 22 of 22 (attempts 2 and 3) | none |  | 3.07M for 33 writers and 33 judges, rounds 2 and 3 together |
+| 30 Nov 2026 | `d1c94f8` | `methods/bluf.md` | 3, other models | Haiku | 11 of 11 | none |  | in the row above. Seven judges returned no verdict and those outputs were judged again: 290k |
+| 30 Nov 2026 | `d1c94f8` | `methods/bluf.md` | Audit | Opus, second judge | 7 outputs at random from the 44: all passes confirmed | none | Approved | 288k for 7 judges |
+| 30 Nov 2026 | `d1c94f8` | `methods/pyramid.md` | 1, smoke | Sonnet | 6 of 6 | none |  | 2.47M for the section: 24 writers, 24 judges and 4 audit judges |
+| 30 Nov 2026 | `d1c94f8` | `methods/pyramid.md` | 2, depth | Sonnet | 12 of 12 (attempts 2 and 3) | none |  | in the row above |
+| 30 Nov 2026 | `d1c94f8` | `methods/pyramid.md` | 3, other models | Haiku | 6 of 6 | none |  | in the row above |
+| 30 Nov 2026 | `d1c94f8` | `methods/pyramid.md` | Audit | Opus, second judge | 4 outputs at random from the 24: all passes confirmed | none | Approved | in the row above |
+| 30 Nov 2026 | `d1c94f8` | `methods/news.md` | 1, smoke | Sonnet | 4 of 4 | none |  | 1.60M for the section: 16 writers, 16 judges and 3 audit judges |
+| 30 Nov 2026 | `d1c94f8` | `methods/news.md` | 2, depth | Sonnet | 8 of 8 (attempts 2 and 3) | none |  | in the row above |
+| 30 Nov 2026 | `d1c94f8` | `methods/news.md` | 3, other models | Haiku | 4 of 4 | none |  | in the row above |
+| 30 Nov 2026 | `d1c94f8` | `methods/news.md` | Audit | Opus, second judge | 3 outputs at random from the 16: all passes confirmed | none | Approved | in the row above |
+| 30 Nov 2026 | `d1c94f8` | `methods/aida.md` | 1, smoke | Sonnet | 5 of 5 | none |  | 2.06M for the section: 20 writers, 20 judges and 3 audit judges |
+| 30 Nov 2026 | `d1c94f8` | `methods/aida.md` | 2, depth | Sonnet | 10 of 10 (attempts 2 and 3) | none |  | in the row above |
+| 30 Nov 2026 | `d1c94f8` | `methods/aida.md` | 3, other models | Haiku | 5 of 5 | none |  | in the row above |
+| 30 Nov 2026 | `d1c94f8` | `methods/aida.md` | Audit | Opus, second judge | 3 outputs at random from the 20: all passes confirmed | none | Approved | in the row above |
+| 30 Nov 2026 | `d1c94f8` | `methods/diataxis.md` | 1, smoke | Sonnet | 10 of 11 | S46, rubric line 2: asked which fields a panel has, the answer opens `**Title** is required.` and names the other two fields in later sentences. `diataxis.md` got the rule that an answer which is a list names its items in the first sentence. |  | 1.40M for 11 writers and 11 judges |

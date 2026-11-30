@@ -95,7 +95,7 @@ Every parameter row fills the Required column with yes or no. The status table h
 <The answer in the first sentence. Then the steps or the detail.>
 ```
 
-One question per thing the source answers, and none whose answer the source lacks. The first sentence is the answer itself, never a count or a lead-in to a list (`The panel has three fields.`).
+One question per thing the source answers, and none whose answer the source lacks. The first sentence is the answer itself, never a count or a lead-in to a list (`The panel has three fields.`). An answer that is a list names every item in that first sentence (`The form has a name, an email and a phone field.`); the detail of each item follows.
 
 ## Explanation
 
