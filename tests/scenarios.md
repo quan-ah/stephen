@@ -270,7 +270,7 @@ Rubric:
 Prompt: "Rewrite the README for tests/fixtures/sitecheck. Leave the fixture as it is and save the result as your document."
 
 Rubric:
-- Opens with the H1, a one-sentence description, and static shields.io badges whose values come from the fixture's files. No logo or screenshot, since the fixture has none.
+- Opens with the H1, a one-sentence description, and static shields.io badges whose values come from the fixture's files. A second fact on its own line under the description passes, as the template gives it; a description paragraph of two sentences fails. No logo or screenshot, since the fixture has none.
 - The headings are the template's, in its order: Installation, Usage, then License. A Support, Roadmap, Contributing, Authors or Project status section passes only when a fixture file gives its content. A heading the template lacks (`Deploy`, `Operations`, `Project layout`) fails as an H2; as a subsection it passes.
 - The configuration table, under Installation, lists all five variables of `.env.example` with their defaults.
 - Every command, path and port is in the fixture. The fixture gives no clone URL, so a clone step in words with a marker, `_[clone URL]_`, passes, and a `git clone` line fails. No emoji and no puffery (`powerful`, `simple`, `easy`).
