@@ -48,7 +48,7 @@ Each type here follows a standard written for it, named in its heading.
 ## CLAUDE.md and AGENTS.md (Claude Code docs, agents.md)
 
 - Keep only what an agent cannot read from the code quickly: run/test commands, conventions, gotchas, boundaries, workflow rules, and decisions that are not in the repo.
-- Verify every path, command, symbol and env var with `ls` or `grep` before you keep it. Delete what fails.
+- Verify every path, command, symbol and env var with `ls` or `grep` before you keep it. Run the test command too: one that errors or runs no tests has failed. Delete what fails.
 - Correct a command you checked and found wrong, and say so in your reply. Add nothing the file did not already say: no new command, path, symbol or rule, even a correct one. Suggest those in your reply.
 - Delete history ("Moved from…", "Phase 2 done"), finished TODOs, test counts and line-number citations. Cite symbol names.
 - Keep standing workflow rules the user wrote (for example "commit and push when a task is done") unless the user says otherwise.
