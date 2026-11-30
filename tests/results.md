@@ -1,6 +1,8 @@
 # Test results
 
-<sub>Last run: 30 Nov 2026, on the skill as this commit holds it.</sub>
+<sub>Last run: 30 Nov 2026, on the skill as it stood before the last edit.</sub>
+
+The skill was edited after this run, when each template was compared with its source again. Every section's approval is withdrawn until that section runs again; the last row of [the test log](log.md) says so.
 
 With the skill, all 74 scenarios pass three attempts of three on Sonnet, so all ten sections are approved. The last run wrote seven sections again on Sonnet, after their templates were changed to follow their sources: 54 scenarios, with Opus as judge. `editing.md` was run again on Sonnet as well, because its scenarios edit documents whose templates changed. Haiku then wrote all 74 scenarios once. Opus did not write: it costs more, and Sonnet is the model the skill is approved on. `methods/bluf.md` and `methods/news.md` have not changed and keep their Sonnet results. Without the skill, 14 scenarios were run for comparison. [Run the full test](plan.md) says how a run works, [log.md](log.md) has a row for each round, the scenarios and rubrics are in [scenarios.md](scenarios.md), and five pairs of outputs are in [examples.md](examples.md).
 

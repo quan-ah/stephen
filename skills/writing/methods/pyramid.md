@@ -19,7 +19,7 @@ Source: Barbara Minto, *The Pyramid Principle*, as Wikipedia's articles on Barba
 <One short paragraph: the situation, the complication, then the question the document answers.>
 
 <Supporting point, with its evidence.>
-<One per point the source gives, grouped so that no two overlap.>
+<One per point the source gives. Group the points so that no two overlap and together they cover the answer, and put them in a logical order.>
 ```
 
 - The answer comes first, so the reader can stop when they have enough.

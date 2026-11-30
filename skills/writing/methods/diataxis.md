@@ -37,9 +37,9 @@ Next: [<how-to>](…) · [<reference>](…)
 
 - Lives in the README's quick guide section when the project has a README; links are relative to that file. Links only pages that exist.
 - Uses the shortest path that works for everyone. Platform differences, install warnings and settings go to how-to pages.
-- Shows output copied from the docs or the app, never invented.
+- Shows output copied from the docs or the app, never invented. Where the output shows it, point out in a few words what to notice (`The total is on the last line`).
+- When the source names the sign of a likely mistake at a step, flag it there in one line (`If the output does not show …, you have probably …`). This is not a second path.
 - Teaches by doing only: at most one clause of "why" per step, and no aside on what the app does out of sight (where it stores data, which file it creates).
-- Concise means under about 200 words.
 
 ## How-to
 
@@ -63,7 +63,7 @@ See also: [<reference page>](…)
 
 ## Reference
 
-Tables or lists that mirror the product: one row per command, setting, field or error. Every item is covered and phrased the same way. Usage examples are fine; steps are not.
+Tables or lists that mirror the product: one row per command, setting, field or error. Every item is covered and phrased the same way. Usage examples are fine; steps are not. Give a warning where the source gives one. For how to do a task or why a thing is so, link to the how-to or explanation page the project has.
 
 ## API reference
 
@@ -99,7 +99,7 @@ One question per thing the source answers, and none whose answer the source lack
 
 ## Explanation
 
-Prose that answers "why": design reasons, trade-offs, history and how the parts relate. No steps. When the request lists its facts, they are the whole of what the page says: add no path, flag or example from another file in the project.
+Prose that answers "why": design reasons, trade-offs, the alternatives, history and how the parts relate. No steps. When the request lists its facts, they are the whole of what the page says: add no path, flag or example from another file in the project.
 
 ## User guide = a doc set
 
@@ -146,7 +146,7 @@ You need:
 - Address the reader as "you". Keep the tone warm and patient; never tell the reader something is easy.
 - Give one action per numbered step: one click, tap or entry. Opening the browser at an address counts as one. "Click **Sign in**, then type your email and password" is three steps, and "Click **Title** and type a name" is two. Opening the address is one step and signing in is the next. When the source does not describe the sign-in screen, signing in with one set of credentials is one step. Add "You will see:" after any step that changes the screen.
 - Write UI labels exactly as the screen shows them, in bold. When the UI is in a different language from the guide, give the label as shown, with its translation in brackets.
-- Explain every technical word the first time it appears, or replace it with a plain one.
+- Replace every technical word with a plain one. A word the screen shows stays as the screen shows it. A how-to does not stop to explain.
 - When the source has screenshots, put each one at its step: `![<what it shows>](img/<file>)`. Keep every path the source covers (computer and phone), each as its own `## Step`. Each path lists its own actions in full, one per numbered step; it never points back to another path ("as in Step 2"). When the source does not describe a path's screens, never write a catch-all step (`Fill in the booking form`): write the steps the source gives, then one line, `_[the remaining steps on the phone]_`.
 - A guide that covers several tasks gets one `## Part` per task. Each part fills the whole template (You need, Step, Check); only the Need help section is shared. A second task the source covers, such as cancelling, is a part, not a step. Each Check follows its own task's steps.
 - A warning goes in the step it applies to. The template has no "Note" or "Remember" boxes.

@@ -30,8 +30,8 @@ Prompt:
 >
 > Kind regards,
 >
-> [Your name]<br>
-> [Your title], [Your company]<br>
+> [Your name]<br> <!-- lint-ok -->
+> [Your title], [Your company]<br> <!-- lint-ok -->
 > **[Phone]**
 >
 > **Attachment: Signed work order (September maintenance visit)**

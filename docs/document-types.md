@@ -36,10 +36,10 @@ Each method a template names, with its source. A link was opened and read before
 | Method | Source |
 |---|---|
 | Diátaxis | [diataxis.fr](https://diataxis.fr), Daniele Procida |
-| BLUF | US Army Regulation 25-50, *Preparing and Managing Correspondence*; see [BLUF](https://en.wikipedia.org/wiki/BLUF_(communication)) |
+| BLUF | US Army Regulation 25-50, *Preparing and Managing Correspondence* ([archived copy](https://web.archive.org/web/20250317140055/https://home.army.mil/wood/application/files/3015/5751/8343/AR_25_50_Army_Correspondence.pdf)); see [BLUF](https://en.wikipedia.org/wiki/BLUF_(communication)) |
 | RAG status | [Delivery confidence guide for review teams](https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/638436/delivery_confidence_guide_for_review_teams.pdf), UK Infrastructure and Projects Authority |
 | Minto Pyramid, SCQA | Barbara Minto, *The Pyramid Principle*, a paid book; see [Barbara Minto](https://en.wikipedia.org/wiki/Barbara_Minto) and [MECE principle](https://en.wikipedia.org/wiki/MECE_principle) |
-| AIDA | E. K. Strong, *The Psychology of Selling and Advertising* (1925), which credits E. St. Elmo Lewis; see [AIDA](https://en.wikipedia.org/wiki/AIDA_(marketing)) |
+| AIDA | E. K. Strong, [*The Psychology of Selling and Advertising*](https://archive.org/details/bwb_Y0-BOY-928) (1925), which credits E. St. Elmo Lewis; see [AIDA](https://en.wikipedia.org/wiki/AIDA_(marketing)) |
 | Inverted pyramid | A newsroom convention with no single author; [Birth of the inverted pyramid](https://poynter.org/?p=12755), Chip Scanlan, Poynter |
 | Assertion-evidence | [assertion-evidence.com](https://www.assertion-evidence.com), Michael Alley |
 | SBAR | Situation, background, assessment, recommendation: Institute for Healthcare Improvement; see [SBAR](https://en.wikipedia.org/wiki/SBAR) |

@@ -1,6 +1,6 @@
 # BLUF: bottom line up front
 
-Source: US Army Regulation 25-50. The first two lines give the reader the bottom line: what they must know or do, and by when. Everything after supports those two lines. Every type in this file follows that rule and adds only its own parts.
+Source: US Army Regulation 25-50. The first two lines give the reader the bottom line: what they must know or do, and by when. Everything after supports those two lines. The regulation also asks for the active voice and for short sentences, about 15 words on average. Every type in this file follows that rule and adds only its own parts.
 
 ## Contents
 
@@ -34,8 +34,9 @@ Dear <name>,
 <Title>, <Company>
 ```
 
-- The reader knows what to do and by when after two lines.
-- Include only the asks, figures and history the brief gives. Add no new conditions, threats, interest or legal positions.
+- The reader knows what to do and by when after two lines. The body answers who, what, where, when and why, as far as the request gives them.
+- The subject is ten words or fewer when it can be.
+- Include only the asks, figures and history the request gives. Add no new conditions, threats, interest or legal positions.
 - Leave out the opening pleasantry (`I hope this finds you well`) and the apology padding. Keep it polite and without emotion.
 - Write a date so no reader can misread it (`13 Nov 2026`, not `11/13`) and an amount with its currency (`USD 8,450.00`).
 
@@ -53,8 +54,8 @@ The installer is booked for 13 Nov 2026 and needs the units on site the day befo
 - Last date you gave: 11 Nov 2026
 
 Best regards,
-<Name>
-<Title>, <Company>
+_[your name]_
+_[your title]_, _[your company]_
 ```
 
 When the ask is to run a command, the command is in line 1 or 2 of the body, in backticks, and not only in the list below.
@@ -101,6 +102,8 @@ Questions: <who, and how to reach them>
 Done: …   Next (owner, date): …   Blocked (by whom): …
 ```
 
+The colours are those of the UK Infrastructure and Projects Authority's delivery confidence guide: Green, Amber and Red, with Amber-Green and Amber-Red for a status in between.
+
 When the request gives no colour, choose it from the facts and mark it: `Status: Amber (proposed)`.
 
 ## Chat message
@@ -146,7 +149,7 @@ The Email template. Its own parts:
 
 ```
 <Line 1: what happened, in the customer's terms.>
-<Line 2: what it means for them: what is affected and what is safe.>
+<Line 2: what it means for them: what is affected, what is safe and what they must do.>
 
 To fix it:
 1. <the exact command or action>

@@ -30,10 +30,11 @@ BANNED = [
     "valuable insights", "renowned", "diverse array", "exemplifies", "profound", "commitment to",
     "natural beauty", "setting the stage", "evolving landscape", "focal point", "turning point",
     "despite these challenges", "faces several challenges",
+    "digital presence", "social media presence", "independent coverage", "trade publications",
     # hedging disclaimers (Wikipedia, "Communication intended for the user")
     "based on available information", "specific details are limited", "specific details are scarce",
     "not widely documented", "not widely available", "in the provided sources",
-    "more detailed breakdown",
+    "more detailed breakdown", "not widely disclosed",
     # marketing buzzwords: this skill's own list, stricter than Wikipedia
     "unleash", "harness the power", "leverage the power", "built for the modern",
     "trusted by leading", "trusted by the world", "best-in-class", "world-class",
@@ -42,9 +43,9 @@ BANNED = [
     "drive engagement", "transform your business", "revolutionize", "revolutionizing", "revolutionary",
     "game-changer", "game changer", "game-changing", "game changing", "supercharge",
     # vague attribution, didactic asides, closers, hedges
-    "experts say", "experts agree", "industry reports", "observers note", "observers have",
+    "experts say", "experts agree", "experts argue", "industry reports", "observers note", "observers have",
     "some critics argue", "it is important to note", "it's important to note",
-    "it is worth noting", "it's worth noting", "it is important to remember", "it is worth remembering", "it's worth remembering",
+    "it is worth noting", "it's worth noting", "it is important to remember", "it's important to remember", "it is worth remembering", "it's worth remembering",
     "in order to", "simply", "basically", "in summary", "in conclusion", "to summarize",
     "future outlook", "may potentially", "could potentially", "might potentially",
     "could possibly", "it could be argued",
@@ -64,6 +65,8 @@ PATTERNS = [
     ("'-ing' analysis tail", re.compile(r", (highlighting|underscoring|showcasing|ensuring|emphasizing|reflecting|symbolizing|contributing to|cultivating|fostering|encompassing|enhancing)\b", re.I)),
     ("chatbot link tracking", re.compile(r"utm_source=(openai|chatgpt\.com|copilot\.com)|referrer=grok\.com|oaicite", re.I)),
     ("unfilled placeholder", re.compile(r"\bINSERT_\w+|\b20\d\d-xx-xx\b|\bexample\.com/\w", re.I)),
+    # case-sensitive, so this skill's own marker `_[your name]_` passes; a link `[Your account](…)` passes too
+    ("unfilled placeholder", re.compile(r"\[(?:Your|Insert|Add your) [^\]]+\](?!\()|\bPASTE_\w+_HERE\b")),
     ("footnote return mark", re.compile("↩")),
     ("'theater' framing", re.compile(r"\b(compliance|security|safety|privacy|innovation|productivity|hygiene) theat(er|re)\b", re.I)),
     ("'boasts a'", re.compile(r"\bboasts an?\b", re.I)),
@@ -83,7 +86,7 @@ ATTRIBUTION = "🤖 Generated with [Claude Code]"  # the PR attribution line the
 EYEBROW_RE = re.compile(r"^(\*\*[^*]{1,40}\*\*|[A-Z][A-Z0-9 &/-]{1,40})$")
 
 
-# ponytail: a list, because one capitalised word cannot be told from a proper name ("Configure Docker")
+# shortcut: a list, because one capitalised word cannot be told from a proper name ("Configure Docker")
 STOCK_TITLE_RE = re.compile(r"(Quick Start|Getting Started|How It Works|Key Features|Project (Layout|Structure)|Table of Contents|Next Steps|Installation Guide|User Guide)$")
 
 
@@ -116,7 +119,7 @@ MARKUP = (".html", ".htm", ".astro", ".vue", ".svelte", ".jsx", ".tsx")
 
 def visible_text(src, markup=False):
     """Keep each line's prose strings (and tag text in markup), same line numbers, nothing else.
-    ponytail: regex, not a parser; copy built from fragments at runtime slips through."""
+    shortcut: regex, not a parser; copy built from fragments at runtime slips through."""
     blank = lambda m: "\n" * m.group(0).count("\n")  # keep line numbers
     src = re.sub(r"/\*.*?\*/|<!--.*?-->", blank, src, flags=re.S)
     out = []
@@ -143,12 +146,12 @@ def lint(text, document=True):
     cadence_hits, sentences = [], defaultdict(list)
     prose_lines = []  # (line number, prose) for every checked line
     for n, line in enumerate(text.splitlines(), 1):
-        if line.lstrip().startswith("```"):
+        if line.lstrip().startswith(("```", "~~~")):
             fenced = not fenced
             continue
         if fenced or "<!-- lint-ok -->" in line or line.startswith(ATTRIBUTION):
             continue
-        prose = re.sub(r"`[^`]*`", "", line)
+        prose = re.sub(r"`[^`]*`|<!--.*?-->", "", line)  # code and comments are not prose
         prose_lines.append((n, prose))
         for m in BANNED_RE.finditer(prose):
             problems.append(f"{n}: banned phrase '{m.group(1)}'")
@@ -211,6 +214,11 @@ def self_check():
     assert hit("See https://a.org/x?utm_source=chatgpt.com", "link tracking") and ok("See https://a.org/x?utm_source=news")
     assert hit("Retrieved 2026-xx-xx.", "placeholder") and hit("Go to INSERT_URL_HERE.", "placeholder") and hit("See example.com/source1.", "placeholder") and ok("See example.com.")
     # buzzwords, chat tells
+    assert hit("Dear [Your Name],", "placeholder") and hit("See PASTE_URL_HERE.", "placeholder")
+    assert ok("Regards, _[your name]_") and ok("Open [Your account](https://a.org/me).")
+    assert hit("Experts argue it works.", "experts argue") and hit("It has a social media presence.", "social media presence")
+    assert hit("It's important to remember the date.", "important to remember") and hit("It got independent coverage.", "independent coverage")
+    assert ok("~~~\nrobust\n~~~") and ok("Done. <!-- robust -->")
     assert hit("Harness the power of data.", "harness the power") and hit("A world-class tool", "world-class")
     assert ok("Save it to Google Drive.") and hit("It will drive growth.", "drive growth")
     assert hit("This plays a vital role.", "puffed significance") and hit("The PDF serves as a record.", "serves as")

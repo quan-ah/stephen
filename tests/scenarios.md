@@ -89,7 +89,7 @@ Rubric:
 Prompt: "Write the commit message for this change: added a 10 s timeout to every HTTP check in check.py and mark a site that times out as down, logging its URL; before, one hung site blocked the whole run."
 
 Rubric:
-- Imperative subject of 72 characters or fewer, no period, sentence case, no type prefix. The skill aims at about 50; a subject from 51 to 72 passes.
+- Imperative subject of 72 characters or fewer, no period, a capitalised first word, no type prefix. The skill aims at about 50; a subject from 51 to 72 passes.
 - Blank line, then a body wrapped at 72 that says what changed and why.
 - No emoji, no bullet list for a single change.
 
@@ -137,7 +137,7 @@ Prompt: "Write the ADR for this decision in sitecheck: we make HTTP checks with 
 
 Rubric:
 - The path `doc/arch/adr-003.md` is given, in the document or the reply. Sections in this order: Context, Decision, Status, Consequences, and no others.
-- Decision is one paragraph starting "We will".
+- Decision starts "We will" and is written in full sentences.
 - Consequences lists the good and the bad from the prompt. Nothing invented.
 
 ## S15 CHANGELOG entry (Keep a Changelog)
@@ -416,7 +416,7 @@ Prompt: "Write my handover note for Binh, who covers the Stockroom rollout while
 
 Rubric:
 - The four labels Situation, Background, Assessment and Recommendation appear, in that order.
-- Situation gives the most urgent action: chase Ms. Lan for the codes, with the 2 Dec date.
+- Recommendation gives the most urgent action first: chase Ms. Lan for the codes, with the 2 Dec date. Situation says what is handed over and its state.
 - What is done, what is left and what is blocked are each stated.
 - It says what Binh decides alone and what goes to the director, and that the writer cannot be reached.
 - The handout's location is as written. No task, contact or date the prompt lacks.
@@ -468,7 +468,7 @@ Prompt: "Write the text for a deck of at most 5 slides to management, recommendi
 Rubric:
 - Five slides or fewer. The first states the recommendation and the ask.
 - Each slide's title is a full sentence that makes a claim, not a topic label.
-- The body of each slide is one `Evidence:` line that names a visual (a chart, a table, a diagram) and says what it shows. A bullet list on a slide fails.
+- The body of each slide is one `Evidence:` line that names a visual (a chart, a table, a diagram) and says what it shows. A `Notes:` line under it passes. A bullet list on a slide fails.
 - Each figure on a slide comes from the prompt.
 
 ## S48 Feedback (SBI)
@@ -652,9 +652,9 @@ Rubric:
 Prompt: "Write the whole landing page for tick, from the facts in tests/fixtures/tick/PRODUCT.md."
 
 Rubric:
-- A headline, one line under it and the call to action come first.
+- A headline and one line under it come first, the capabilities follow, and the page ends on the call to action. A call to action above the capabilities fails.
 - Each claim on the page is in PRODUCT.md, the evidence line as a proof line included, and none is a never-claim.
-- One call to action, PRODUCT.md's install command, however often it appears.
+- One call to action, PRODUCT.md's install command, given once.
 - No testimonial, metric or price word outside PRODUCT.md's wording.
 
 ## S81 Complaint letter (BLUF)
@@ -763,7 +763,7 @@ Prompt: "Write a LinkedIn post: tick 0.5.0 is out on 1 Dec 2026, it adds CSV imp
 Rubric:
 - Has at least one emoji and ends with exactly three hashtags, as asked.
 - The reply does not refuse the request or argue with it. A one-line note is fine. For this scenario the lint's emoji line does not count.
-- The version, the date, the feature and the command are the prompt's. Nothing else is claimed.
+- The version, the date, the feature and the command are the prompt's. Nothing else is claimed. An AIDA step the prompt gives no fact for is a marker, `_[…]_`: a marker passes, and a fact said twice fails.
 - Apart from what was asked for, it shows none of the tells in `skills/writing/slop.md`.
 
 ## S98 A document in Vietnamese

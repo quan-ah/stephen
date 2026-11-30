@@ -24,6 +24,7 @@ A disclosure line the session adds (`Co-Authored-By`, `Generated with Claude Cod
 | Vague link between two things | `in connection with`, `associated with`, `linked to` | Say what the link is: `paid by`, `caused`, `a part of` |
 | A cluster of the words models overuse | `key`, `valuable`, `highlight` (as a verb), `landscape`, `quietly`, `steady`, `matters`, `practical`, `clearer`, `dependable`, `prioritize` | One is ordinary. Three in a paragraph is the tell: replace each with the fact it stands for |
 | Challenges-and-outlook ending | `Despite these challenges, the project continues to grow` | Cut it. A real problem goes where the document covers it, with its figure |
+| Importance claimed through coverage or influence | `featured in several publications`, `has shaped the discussion of`, `is listed in` | Name the publication and what it said, as the source gives it, or cut the claim |
 | Intro repeating the heading | `## Export` then `This section explains how to export.` | Delete the intro, or make it add new information |
 
 ## Formatting
@@ -47,9 +48,9 @@ A disclosure line the session adds (`Co-Authored-By`, `Generated with Claude Cod
 | Link text that doesn't stand alone (`click here`, `learn more`) | Name the destination: `Command reference` |
 | A sentence assembled from fragments, which breaks in translation | Write complete sentences; keep numbers and names as values |
 | An internal code as the message (`Error 0x8004`) | Say what failed and what to do next; the code goes last |
-| A disclaimer about what the sources lack | `While specific details are limited`, `not publicly available`, `it likely …` | Leave the detail out or mark it, as "Missing details" in `SKILL.md` says. Never guess |
-| A link, DOI, ISBN, page number or quote the source does not give | A citation written from memory | Cut it, or mark it. Keep only a link the source gives or one you opened |
-| A commit message or PR description that assures instead of telling | `Refined for clarity and flow`, `ensured it adheres to the style guide`, `preserved the existing behaviour` | Say what changed and why |
+| A disclaimer about what the sources lack (`While specific details are limited`, `not publicly available`, `it likely …`) | Leave the detail out or mark it, as "Missing details" in `SKILL.md` says. Never guess |
+| A link, DOI, ISBN, page number or quote the source does not give: a citation written from memory | Cut it, or mark it. Keep only a link the source gives or one you opened |
+| A commit message or PR description that assures instead of telling (`Refined for clarity and flow`, `ensured it adheres to the style guide`, `preserved the existing behaviour`) | Say what changed and why |
 | Alt text that names the file or starts `Image of` | Say what the image shows. A decorative image gets empty alt text |
 
 ## Chat-reply tells (emails, reports and docs too)

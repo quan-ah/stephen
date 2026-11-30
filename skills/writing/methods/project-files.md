@@ -7,31 +7,30 @@ Each type here follows a standard written for it, named in its heading.
 - README
 - CLAUDE.md and AGENTS.md
 - CONTRIBUTING.md and SECURITY.md
-- docs/
 
 ## README (Make a README)
 
 ```
 # <Name>
 
-<Description: what it does and for whom, in one sentence. A second fact goes on its own line below.>
+<Description: what it does and for whom, in one sentence. A second fact goes on its own line below. Link a reference a visitor may not know, when the repo gives the link.>
 
 <Badges: one row from shields.io, each linked to its source>
 
-<Visuals: one screenshot, when the repo has one>
+<Visuals: screenshots, when the repo has them>
 
 ## Installation
-<Requirements, when it needs a runtime version, a service or an account. Then the steps, one command each.>
+<Requirements, when it needs a language version, an operating system or dependencies installed by hand. Then the steps, one command each.>
 
 ## Usage
 <The smallest example that reaches a first result, with its expected output. Then the commands for everyday tasks.>
 
-## Support
-## Roadmap
-## Contributing
-## Authors and acknowledgment
-## License
-## Project status
+## Support                      (where to go for help)
+## Roadmap                      (ideas for future releases)
+## Contributing                 (whether contributions are open, and what a change must meet)
+## Authors and acknowledgment   (who contributed)
+## License                      (how it is licensed)
+## Project status               (a note when development has slowed or stopped)
 ```
 
 - These section names, in this order. Leave out a section the project has nothing for (no roadmap, no support address); do not write a section to say so. Keep the title block and the badge style a README already has.
@@ -48,12 +47,13 @@ Each type here follows a standard written for it, named in its heading.
 
 ## CLAUDE.md and AGENTS.md (Claude Code docs, agents.md)
 
-- Keep only what an agent cannot read from the code quickly: run/test commands, conventions, gotchas, boundaries, workflow rules.
+- Keep only what an agent cannot read from the code quickly: run/test commands, conventions, gotchas, boundaries, workflow rules, and decisions that are not in the repo.
 - Verify every path, command, symbol and env var with `ls` or `grep` before you keep it. Delete what fails.
 - Correct a command you checked and found wrong, and say so in your reply. Add nothing the file did not already say: no new command, path, symbol or rule, even a correct one. Suggest those in your reply.
 - Delete history ("Moved from…", "Phase 2 done"), finished TODOs, test counts and line-number citations. Cite symbol names.
 - Keep standing workflow rules the user wrote (for example "commit and push when a task is done") unless the user says otherwise.
 - Per-app CLAUDE.md files hold only that app's rules. Do not repeat the root file.
+- Aim for under 200 lines in a CLAUDE.md. A multi-step procedure, or a rule for one part of the codebase, belongs in a skill or a path-scoped rule: suggest the move in your reply.
 
 ## CONTRIBUTING.md and SECURITY.md (Open Source Guides, GitHub Docs) <!-- lint-ok -->
 
@@ -78,8 +78,3 @@ Each type here follows a standard written for it, named in its heading.
 
 - Reporting comes first. Each fact is stated once: no version table that repeats the sentence above it.
 - Add no PGP key, disclosure timeline, CVE process, credit or list of what to include.
-
-## docs/
-
-- Detail lives here. The README links to it and does not copy it.
-- One topic per file. Name files by topic (`OPERATIONS.md`, `COMMANDS.md`).

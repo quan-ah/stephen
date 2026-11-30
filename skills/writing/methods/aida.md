@@ -8,33 +8,33 @@ Source: E. K. Strong, *The Psychology of Selling and Advertising* (1925), credit
 - Rules for every type
 - A section of a page
 - Landing page
-- Social post
+- Social post (LinkedIn)
 - Product description
 
 ## Before writing
 
-Read the project's `PRODUCT.md`, plus `docs/products.md` and `terminology.md` when they exist. Every claim comes from those files or the brief. When they list the claims you may make and the ones you must never make, follow the lists and use approved phrases word for word (for example "Free for teams of up to five.").
+Read the project's `PRODUCT.md`, plus `docs/products.md` and `terminology.md` when they exist. Every claim comes from those files or the request. When they list the claims you may make and the ones you must never make, follow the lists and use approved phrases word for word (for example "Free for teams of up to five.").
 
 A claim list is the whole of what the copy may say about the product. Take no command, option, file format or requirement from a README or a docs page to fill a section out (`tick today lists the day's tasks`, `needs Python 3.11`). The call to action's own command is the one exception.
 
-With no source file and no facts in the brief, write every product claim as a marker, `_[…]_`, as "Missing details" in `SKILL.md` says.
+With no source file and no facts in the request, write every product claim as a marker, `_[…]_`, as "Missing details" in `SKILL.md` says.
 
 ## Rules for every type
 
 - Every claim, figure and proof line comes from the source. Never invent metrics, clients or testimonials. Leave out a hero metric and any label line above a heading.
 - The number of bullets comes from the product, never padded to three.
-- Each fact is said once. When the source gives one fact, it fills one slot, and a slot that could only say it again in other words is left out (`It adds CSV import.` then `You can now import a CSV file.`).
+- All four steps appear, in the order attention, interest, desire, action. Each fact is said once: a step that could only say an earlier fact again in other words (`It adds CSV import.` then `You can now import a CSV file.`) is written as a marker, `_[…]_`, as "Missing details" in `SKILL.md` says. A step is never dropped and never filled by repetition.
 - Proof comes only from the evidence PRODUCT.md lists. When it lists none, leave the proof line out.
 - Keep the tone confident. Leave out exclamation marks, superlatives and price words unless PRODUCT.md approves them.
-- Two languages, when the brief asks for them: write the second block from the facts, not from the first block, so its sentence breaks and word order are its own. Then read it alone: rewrite any sentence that reads as a rendering of the first block (`Giờ làm của bạn ở lại trên máy của bạn`). Write each block natively, with `---` between them. Keep the same structure; the wording may differ. Use PRODUCT.md's own wording for an approved phrase in each language.
+- Two languages, when the request asks for them: write the second block from the facts, not from the first block, so its sentence breaks and word order are its own. Then read it alone: rewrite any sentence that reads as a rendering of the first block (`Giờ làm của bạn ở lại trên máy của bạn`). Write each block natively, with `---` between them. Keep the same structure; the wording may differ. Use PRODUCT.md's own wording for an approved phrase in each language.
 
 ## A section of a page
 
 ```
 ## <Product name>                       <!-- official name; add lint-ok if Title Case -->
-### <Attention: the headline, the outcome in ≤ 8 words>
+### <Attention: the headline, which is the outcome>
 <Interest: one sentence on the reader's situation, in their trade's words.>
-<Desire: what they can do now. Up to 3 bullets, each "**Capability.** What it gives the reader." Then the proof line, e.g. "Built with working accountants.">
+<Desire: what they can do now. One bullet per capability the source gives, each "**Capability.** What it gives the reader." Then the proof line, e.g. "Built with working accountants.">
 <Action: one call to action that already exists on the site, e.g. a "Request a demo" form. None: _[call to action]_.>
 ```
 
@@ -43,35 +43,34 @@ With no source file and no facts in the brief, write every product claim as a ma
 ## Landing page
 
 ```
-# <Attention: the headline, the outcome in ≤ 8 words>
+# <Attention: the headline, which is the outcome>
 <Interest: one line on what it is, for whom.>
-<The call to action.>
 
 ## <A capability>            (Desire: one section per capability the source gives)
 <What it gives the reader. The proof line, when the source has evidence for this capability.>
 
-<Action: the same call to action, in the same words.>
+<Action: one call to action.>
 ```
 
-- One call to action on the whole page. No footer links, repository or licence link the source does not give.
+- One call to action on the whole page, after the last capability. No footer links, repository or licence link the source does not give.
 - Price words stay in PRODUCT.md's wording (`Free`, never `at no cost`, `costs nothing` or `no charge`). Another way to say the price is a price word.
 
 ## Social post (LinkedIn)
 
 ```
-<Attention: line 1, a plain statement of the news or of the moment the story starts. The feed cuts after about two lines.>
+<Attention: line 1, a plain statement of the news or of the moment the story starts.>
 
-<Interest: what happened, in order, in two or three short paragraphs. No headings, no bold, no bullets unless the items are steps.>
+<Interest: what happened, in order, in short paragraphs. No headings, no bold, no bullets unless the items are steps.>
 
-<Desire: what the reader can now do or have. The proof line, when the brief or PRODUCT.md gives evidence.>
+<Desire: what the reader can now do or have. The proof line, when the request or PRODUCT.md gives evidence.>
 <Action: one link or one place to go.>
 
-<Up to 3 hashtags, only if the brief asks for them.>
+<Hashtags, only if the request asks for them.>
 ```
 
-- Two languages means two separate posts, each written natively. A brief that names one language or asks for one post gets one post.
+- Two languages means two separate posts, each written natively. A request that names one language or asks for one post gets one post.
 - No question in the first or last line (`Agree?`, `How do you…?`). No moral closer.
-- A hashtag names the product or a thing the brief names, such as its feature. It makes no claim the brief lacks (`#OpenSource`, `#Productivity`), and neither does a line written to carry an emoji.
+- A hashtag names the product or a thing the request names, such as its feature. It makes no claim the request lacks (`#OpenSource`, `#Productivity`), and neither does a line written to carry an emoji.
 - With no source facts, write about the trade problem only, and leave every product claim as a marker, `_[…]_`. Use no number and no quantity or time claim (`most`, `in minutes`, `three weeks`).
 
 ## Product description

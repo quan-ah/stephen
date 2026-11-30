@@ -21,10 +21,10 @@ For a procedure that named roles must follow every time, and that leaves records
 | Issue | Date | Prepared by | Approved by |
 
 ## Purpose
-## Scope
+## Scope and applicability
 ## Summary of procedure      (optional)
 ## Definitions               (optional)
-## Responsibilities          (role → duty)
+## Responsibilities          (role → duty, with any qualification the source names)
 ## Procedure                 (numbered steps; each step: who, does what, and by when if the source says)
 ## Criteria and checklists   (optional)
 ## Records                   (form, where kept, how long)
@@ -53,7 +53,8 @@ For a procedure that named roles must follow every time, and that leaves records
 ## Detection         (optional)
 ## Action items      (- <action>: <owner>, <date>)
 ## Lessons learned   (optional: what went well, what went wrong, where we got lucky)
-## Timeline          (<HH:MM> <event>, in time order)
+## Timeline          (<HH:MM> <event>, in time order; the date and time zone first, when the source gives them)
+## Supporting information   (optional: the dashboards and logs the source links)
 ```
 
 - The summary states the duration and the impact with their figures, even though Impact repeats them.
@@ -63,7 +64,7 @@ For a procedure that named roles must follow every time, and that leaves records
 ## Bug report (Mozilla bug writing guidelines)
 
 ```
-# <The fault in one line, with the command or screen>
+# <The fault in about 10 words, with the command or screen: the problem, not a solution>
 
 Environment: <app version, OS, runtime>
 
@@ -90,6 +91,7 @@ Evidence: <the one visual that carries the case: what it shows, with the source'
 Slide 2
 Title: <a full sentence that makes one claim>
 Evidence: <the visual that proves the claim: what it shows, with the source's figures>
+Notes: <a secondary detail, when the source gives one>
 ```
 
 Plan the deck before you write it. List the source's facts, then group them under the claims they prove. Each claim with its facts is one slide, and its title is the claim. A claim with no fact under it is not a slide.
@@ -97,7 +99,7 @@ Plan the deck before you write it. List the source's facts, then group them unde
 - Every slide's title is a sentence with a verb, slide 1 and the last slide included. Never a label (`Recommendation`, `The problem`, `No cost`).
 - Slide 1's title has two parts: the recommendation and the ask (`We recommend …, and we ask you to approve it from <date>`). The ask is on no other slide.
 - The body of a slide is visual evidence, never a bullet list. The `Evidence:` line names one chart, table, diagram or photo and says what it shows (`Bar chart: minutes to compile the report, 40 in Excel and 5 in Stockroom`). A slide has one `Evidence:` line.
-- The visual shows only the source's facts, and it proves its own slide's title. Move a fact to the slide it supports. A fact with nothing behind it joins the visual of the slide it supports; it is not a slide of its own.
+- The visual shows only the source's facts, and it proves its own slide's title. Move a fact to the slide it supports. A secondary detail goes on a `Notes:` line under the slide it supports; it is not a slide of its own.
 - State each figure as the source gives it, in a title as in the evidence. No figure worked out from two others (`35 minutes less`).
 
 ## Feedback or performance review (SBI: situation, behaviour, impact)
@@ -105,6 +107,7 @@ Plan the deck before you write it. List the source's facts, then group them unde
 ```
 <One paragraph or bullet per point: the situation (when, where), what the person did, and the effect with its figure.>
 
+Intent: <a question about what the person intended; only when the request asks for one>
 Next: <the next step, tied to what the person asked for; only when the source gives a step or a wish>
 ```
 
@@ -118,10 +121,10 @@ Next: <the next step, tied to what the person asked for; only when the source gi
 ```
 # Handover: <the work>, <dates of cover>, for <name>
 
-Situation: <what is handed over, and the most urgent action with its date and who to chase>
+Situation: <what is handed over, and its state today>
 Background: <what is done, and where things are, with paths as the source gives them>
 Assessment: <what is left and what is blocked (by whom, promised for when)>
-Recommendation: <what to do first, what the reader may decide alone, and whom to ask first for the rest>
+Recommendation: <the most urgent action first, with its date and whom to chase; then what the reader may decide alone, and whom to ask first for the rest>
 
 <Whether the writer can be reached.>
 ```
@@ -135,7 +138,7 @@ Button labels, error messages, empty states and other text on a screen. Write on
 
 - A button or link label is a verb or a verb phrase (`Send`, `Export month`), never `Click here` or a clever line.
 - An error message says what the person can do to fix it (`Choose a password with at least 8 characters`). It blames no one and has no `Oops`.
-- An empty state says what the screen is for and gives the one next action.
+- An empty state says what the screen is for and what the person can do next.
 - Use the fewest words that are clear, and the same word for the same thing on every screen.
 - Leave out `we` (`Unable to load content`, never `We're having trouble`), and `my` or `your` where the label is clear without it.
 - Name the gesture the device has: `tap` on a phone, `click` on a computer.

@@ -1,6 +1,6 @@
 # Inverted pyramid
 
-Source: the news-writing convention. Paragraph 1 holds the news: what happened, who it affects and what to do. The details follow, most important first, so a reader can stop at any point. Every type in this file follows that order and adds only its own parts.
+Source: the newsroom convention, as Chip Scanlan's "Birth of the inverted pyramid" (Poynter) describes it. Paragraph 1 holds the news: what happened, who it affects and what to do. The details follow, most important first, so a reader can stop at any point. Every type in this file follows that order and adds only its own parts.
 
 ## Contents
 
