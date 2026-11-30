@@ -96,7 +96,7 @@ Environments: <each OS and runtime version>
 
 - In Python, the docstring's first line is a command that says what the function does or returns, as a phrase that ends in a period (`Return the duration rounded …`, never `Returns …`). In another language, the first line follows that language's own convention. A longer docstring is that summary line, a blank line, then the rest: each argument on its own line, the return value, side effects, exceptions and each special case the source names.
 - The lint skips comments in a source file. Check a docstring or comment by passing its text on stdin: `lint.py -`.
-- A comment says why, or what the code cannot show: a trick, a unit, a limit. Never restate a line.
+- A comment says why, or what the code cannot show: a trick, a unit, a limit. Never restate a line, and never repeat in a comment what the docstring already says (`# The config turns rounding off with a value of 1 or less.` under a docstring that says so).
 - Leave the code as it is.
 
 ## Code review comment (Google engineering practices)

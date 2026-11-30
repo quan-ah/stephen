@@ -64,3 +64,20 @@ The Tokens column gives every token the round's subagents processed, cache reads
 | 1 Dec 2026 | `23952d3` | `methods/bluf.md` | 3, other models | Haiku | 10 of 11 | S39, rubric line 1: the opening gives the move and its date, and what the reader must do by when comes only in the list. |  | in the row above |
 | 1 Dec 2026 | `23952d3` | `methods/bluf.md` | Audit | Opus, second judge | The Haiku fail confirmed. 7 passed outputs at random: all passes confirmed | none | Approved | in the row above |
 | 1 Dec 2026 | `23952d3` | `methods/pyramid.md` | 1 to 3 | Sonnet, Haiku | Sonnet 17 of 18, Haiku 6 of 6 | S37, attempt 3, rubric line 4: `leaves us without a forklift of our own when the hire ends`, a drawback of hiring the prompt does not give. A second judge confirmed it. `pyramid.md` got a rule for it. |  | 2.52M for 24 writers, 24 judges and 5 audit judges |
+| 1 Dec 2026 | `37f747d` | `methods/pyramid.md` | 1, smoke, again | Sonnet | 6 of 6 | none |  | 2.52M for the section: 24 writers, 24 judges and 5 audit judges |
+| 1 Dec 2026 | `37f747d` | `methods/pyramid.md` | 2, depth | Sonnet | 12 of 12 (attempts 2 and 3) | none |  | in the row above |
+| 1 Dec 2026 | `37f747d` | `methods/pyramid.md` | 3, other models | Haiku | 4 of 6 | S11, rubric line 2: the paragraph has a situation and a question and no complication. S73: the lint reports a Title Case heading. |  | in the row above |
+| 1 Dec 2026 | `37f747d` | `methods/pyramid.md` | Audit | Opus, second judge | 4 passed outputs at random: all passes confirmed. On the S11 Haiku output the second judge passed line 2, so the two judges split; a Haiku result is for information | none | Approved | in the row above |
+| 1 Dec 2026 | `37f747d` | `methods/news.md` | 1, smoke | Sonnet | 4 of 4 | none |  | 1.64M for the section: 16 writers, 16 judges and 4 audit judges |
+| 1 Dec 2026 | `37f747d` | `methods/news.md` | 2, depth | Sonnet | 8 of 8 (attempts 2 and 3) | none |  | in the row above |
+| 1 Dec 2026 | `37f747d` | `methods/news.md` | 3, other models | Haiku | 3 of 4 | S77, rubric line 1: the before figures are in the second paragraph, not the first. |  | in the row above |
+| 1 Dec 2026 | `37f747d` | `methods/news.md` | Audit | Opus, second judge | The Haiku fail confirmed. 3 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 1 Dec 2026 | `37f747d` | `methods/aida.md` | 1, smoke | Sonnet | 5 of 5 | none |  | 2.04M for the section: 20 writers, 20 judges and 3 audit judges |
+| 1 Dec 2026 | `37f747d` | `methods/aida.md` | 2, depth | Sonnet | 10 of 10 (attempts 2 and 3) | none |  | in the row above |
+| 1 Dec 2026 | `37f747d` | `methods/aida.md` | 3, other models | Haiku | 5 of 5 | none |  | in the row above |
+| 1 Dec 2026 | `37f747d` | `methods/aida.md` | Audit | Opus, second judge | 3 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 1 Dec 2026 | `37f747d` | `methods/diataxis.md` | 1, smoke | Sonnet | 11 of 11 | none |  | 4.69M for the section: 44 writers, 44 judges and 8 audit judges |
+| 1 Dec 2026 | `37f747d` | `methods/diataxis.md` | 2, depth | Sonnet | 22 of 22 (attempts 2 and 3) | none |  | in the row above |
+| 1 Dec 2026 | `37f747d` | `methods/diataxis.md` | 3, other models | Haiku | 9 of 11 | S3, rubric line 3: signing in is split over two steps, and one of them holds two entries. S57, lines 1 and 2: the five links sit in one flat list with no group headings. |  | in the row above |
+| 1 Dec 2026 | `37f747d` | `methods/diataxis.md` | Audit | Opus, second judge | The 2 Haiku fails confirmed. 6 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 1 Dec 2026 | `37f747d` | `methods/engineering.md` | 1, smoke | Sonnet | 10 of 11 | S36, rubric line 3: the comment `# The config turns rounding off with a value of 1 or less.` repeats the docstring above it and the line below it. `engineering.md` now says a comment repeats neither. |  | 1.04M for 11 writers and 11 judges |
