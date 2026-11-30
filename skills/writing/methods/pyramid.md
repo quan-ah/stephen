@@ -45,6 +45,7 @@ The template, with a title and the options:
 ```
 
 - Compare every option the source gives, each with its cost.
+- The reason for the recommended option comes from the source's figures. Give an option no drawback or benefit the source does not state (`hiring leaves us without a forklift of our own`).
 
 ## White paper or long report
 
