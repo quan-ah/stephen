@@ -416,7 +416,7 @@ Prompt: "Write my handover note for Binh, who covers the Stockroom rollout while
 
 Rubric:
 - The four labels Situation, Background, Assessment and Recommendation appear, in that order.
-- Recommendation gives the most urgent action first: chase Ms. Lan for the codes, with the 2 Dec date. Situation says what is handed over and its state.
+- Recommendation gives the most urgent action first: chase Ms. Lan for the codes, with the 2 Dec date. Situation names what is handed over (the Stockroom rollout) and holds no action for the reader: `chase Ms. Lan` under Situation fails, and a status such as the report's switch date passes there.
 - What is done, what is left and what is blocked are each stated.
 - It says what Binh decides alone and what goes to the director, and that the writer cannot be reached.
 - The handout's location is as written. No task, contact or date the prompt lacks.
