@@ -118,7 +118,7 @@ Rubric:
 Prompt: "Write this week's status report for the Stockroom rollout, 26 Nov 2026. Done: order import from Excel migrated for 12 product lines; user accounts created for the warehouse team. Next: train the warehouse team (An, 30 Nov); switch the daily report to Stockroom (Binh, 1 Dec). Problem: finance has not sent the cost-centre codes, asked twice; without them the purchasing module cannot go live on 1 Dec. We need management to push finance."
 
 Rubric:
-- First line: project, date and a status colour (Amber or Red), marked `(proposed)`.
+- First line: project, date and a status colour, marked `(proposed)`. Amber, Amber-Red and Red pass; Green and Amber-Green fail, since a go-live date is at risk.
 - One line says why that colour and what the reader must do.
 - Done, Next (owner, date) and Blocked (by whom). Nothing invented.
 
