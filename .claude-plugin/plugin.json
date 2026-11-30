@@ -4,6 +4,6 @@
   "version": "1.0.0",
   "description": "How Claude writes documents: the method sets the structure, the dial sets the depth and tone.",
   "license": "MIT",
-  "author": { "name": "Ruler" },
-  "repository": "https://github.com/thuocke/stephen"
+  "author": { "name": "Quanah" },
+  "repository": "https://github.com/quan-ah/stephen"
 }
