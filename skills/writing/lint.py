@@ -1,0 +1,280 @@
+"""Flag mechanical AI tells: banned phrases, em dashes, cadence, eyebrows, repetition,
+emoji and Title Case headings. The tells this cannot catch are in slop.md.
+
+Usage: python3 lint.py FILE...   (exit 1 if anything is flagged; "-" reads a draft from stdin;
+                                  exit 2 if no file is given or a file cannot be read)
+       A file that is not .md/.txt (.ts, .astro, .html, ...) is linted on its visible
+       text only: quoted strings and text between tags that read as prose.
+       python3 lint.py --words MIN-MAX FILE   (also flag a word count outside the range)
+       python3 lint.py --self-check
+Skipped: code fences, `inline code`, and lines marked <!-- lint-ok -->.
+Table rows skip only the em-dash check (a dash is a valid empty-cell value).
+"""
+import re
+import sys
+from collections import defaultdict
+
+# Literal phrases, matched case-insensitively on word boundaries.
+BANNED = [
+    # puffery and AI vocabulary (Wikipedia's "Signs of AI writing")
+    "pivotal", "crucial", "robust", "seamless", "seamlessly", "powerful", "comprehensive",
+    "leverage", "leveraging", "delve", "delves", "delving", "tapestry", "testament",
+    "foster", "fosters", "fostering", "intricate", "intricacies", "multifaceted", "nuanced",
+    "realm", "interplay", "garner", "garnered", "garnering", "notably", "underscore",
+    "underscores", "underscored", "vibrant", "nestled", "in the heart of", "groundbreaking",
+    "indelible mark", "enduring legacy", "lasting legacy", "deeply rooted", "shed light on",
+    "effortless", "effortlessly", "elevate", "unlock the potential", "unlock your", "unlock new",
+    "empower", "empowering", "streamline", "streamlined", "showcasing",
+    "additionally", "align with", "aligns with", "bolstered", "deep dive", "meticulous",
+    "meticulously", "enhance", "enhances", "enhanced", "enhancing", "showcase", "showcases",
+    "valuable insights", "renowned", "diverse array", "exemplifies", "profound", "commitment to",
+    "natural beauty", "setting the stage", "evolving landscape", "focal point", "turning point",
+    "despite these challenges", "faces several challenges",
+    # hedging disclaimers (Wikipedia, "Communication intended for the user")
+    "based on available information", "specific details are limited", "specific details are scarce",
+    "not widely documented", "not widely available", "in the provided sources",
+    "more detailed breakdown",
+    # marketing buzzwords: this skill's own list, stricter than Wikipedia
+    "unleash", "harness the power", "leverage the power", "built for the modern",
+    "trusted by leading", "trusted by the world", "best-in-class", "world-class",
+    "best of breed", "next-generation", "cutting-edge", "industry-leading", "enterprise-grade",
+    "mission-critical", "future-proof", "future proof", "world class", "cutting edge", "best in class", "seamless experience", "drive growth", "drive results",
+    "drive engagement", "transform your business", "revolutionize", "revolutionizing", "revolutionary",
+    "game-changer", "game changer", "game-changing", "game changing", "supercharge",
+    # vague attribution, didactic asides, closers, hedges
+    "experts say", "experts agree", "industry reports", "observers note", "observers have",
+    "some critics argue", "it is important to note", "it's important to note",
+    "it is worth noting", "it's worth noting", "it is important to remember", "it is worth remembering", "it's worth remembering",
+    "in order to", "simply", "basically", "in summary", "in conclusion", "to summarize",
+    "future outlook", "may potentially", "could potentially", "might potentially",
+    "could possibly", "it could be argued",
+    # chat-reply tells
+    "great question", "i hope this helps", "i hope this email finds you well",
+    "i hope this finds you well", "please do not hesitate", "please don't hesitate",
+    "feel free to reach out", "let me know if you have any", "happy to help",
+    "is there anything else", "as of my last", "as an ai", "as a large language model",
+    "you're absolutely right",
+]
+BANNED_RE = re.compile(r"(?<![\w-])(" + "|".join(re.escape(w) for w in BANNED) + r")(?![\w-])", re.I)
+
+# Regex tells: (label, pattern)
+PATTERNS = [
+    ("puffed significance", re.compile(r"\bplays? an? (vital|crucial|pivotal|significant|key|central) role\b", re.I)),
+    ("'serves as' / 'stands as' for 'is'", re.compile(r"\b(serves?|stands?|functions?|operates?) as (an?|the)\b", re.I)),
+    ("'-ing' analysis tail", re.compile(r", (highlighting|underscoring|showcasing|ensuring|emphasizing|reflecting|symbolizing|contributing to|cultivating|fostering|encompassing|enhancing)\b", re.I)),
+    ("chatbot link tracking", re.compile(r"utm_source=(openai|chatgpt\.com|copilot\.com)|referrer=grok\.com|oaicite", re.I)),
+    ("unfilled placeholder", re.compile(r"\bINSERT_\w+|\b20\d\d-xx-xx\b|\bexample\.com/\w", re.I)),
+    ("footnote return mark", re.compile("↩")),
+    ("'theater' framing", re.compile(r"\b(compliance|security|safety|privacy|innovation|productivity|hygiene) theat(er|re)\b", re.I)),
+    ("'boasts a'", re.compile(r"\bboasts an?\b", re.I)),
+    ("chat opener", re.compile(r"^\s*(certainly|absolutely|of course)!", re.I)),
+    ("summary closer 'Overall,'", re.compile(r"(^|[.!?]\s+)Overall,")),
+]
+CADENCE = [
+    re.compile(r"\bNot (?:just |only |merely )?(?:a |an |the )?[\w' -]{1,30}\. (?:It's |It is )?[A-Z][\w' -]{0,30}\."),
+    re.compile(r"(?:^|[.!?] )(?:No|Just|Only|Zero) \S+(?: \S+)?\."),
+    re.compile(r"\bnot only\b[^.]{1,80}\bbut\b", re.I),
+    re.compile(r"\b(?:it's|it is|this is) not (?:just |only )?[^.,;]{1,40}[,;] (?:it's|it is)\b", re.I),
+]
+EMDASH_RE = re.compile(r"—|\s--\s")
+EMOJI_RE = re.compile("[\U0001F1E6-\U0001F1FF\U0001F300-\U0001FAFF\u2600-\u2712\u2714-\u2716\u2718-\u27BF\u2B50\u2B55]")  # not the plain marks \u2713 and \u2717
+HEADING_RE = re.compile(r"^#{1,6}\s+(.*)")
+ATTRIBUTION = "🤖 Generated with [Claude Code]"  # the PR attribution line the session prescribes
+EYEBROW_RE = re.compile(r"^(\*\*[^*]{1,40}\*\*|[A-Z][A-Z0-9 &/-]{1,40})$")
+
+
+# ponytail: a list, because one capitalised word cannot be told from a proper name ("Configure Docker")
+STOCK_TITLE_RE = re.compile(r"(Quick Start|Getting Started|How It Works|Key Features|Project (Layout|Structure)|Table of Contents|Next Steps|Installation Guide|User Guide)$")
+
+
+def title_case(heading):
+    """Two words after the first start uppercase, with no lowercase long word between them:
+    `Export the Month to File` is Title Case, `Handover: Stockroom rollout, for Binh` has two names.
+    Skips (parenthesised names), "quoted UI text", IDs with digits, short words, ACRONYMS and BrandCaps."""
+    heading = re.sub(r"\([^)]*\)|\"[^\"]*\"|“[^”]*”", "", heading)
+    words = [w for w in re.findall(r"[^\W\d_][\w'’-]*", heading) if not re.search(r"\d", w)][1:]
+    # Words of 3 letters or fewer are skipped: Title Case leaves `the`, `to`, `for` lowercase too.
+    cased = [w[0].isupper() for w in words if len(w) > 3 and w[1:] == w[1:].lower()]
+    return any(a and b for a, b in zip(cased, cased[1:])) or bool(STOCK_TITLE_RE.match(heading.strip()))
+
+
+STRING_RE = re.compile(r"(\"|'|`)((?:\\.|(?!\1).)*?)\1")
+TAGTEXT_RE = re.compile(r">([^<>{}]+)<")
+WORD_RE = re.compile(r"^[^\W\d_][\w'’]*[,.;:!?)]?$")
+
+
+def is_prose(s):
+    """At least 3 tokens, mostly plain words: keeps copy, drops class lists and code."""
+    toks = s.split()
+    words = [t for t in toks if WORD_RE.match(t.lstrip("(\"“"))]
+    # 0.6: a sentence with a path or a flag in it still counts; a class list or a code line does not.
+    return len(words) >= 3 and len(words) >= 0.6 * len(toks)
+
+
+MARKUP = (".html", ".htm", ".astro", ".vue", ".svelte", ".jsx", ".tsx")
+
+
+def visible_text(src, markup=False):
+    """Keep each line's prose strings (and tag text in markup), same line numbers, nothing else.
+    ponytail: regex, not a parser; copy built from fragments at runtime slips through."""
+    blank = lambda m: "\n" * m.group(0).count("\n")  # keep line numbers
+    src = re.sub(r"/\*.*?\*/|<!--.*?-->", blank, src, flags=re.S)
+    out = []
+    for line in src.splitlines():
+        if line.lstrip().startswith(("//", "*", "#")):
+            out.append("")
+            continue
+        line = re.sub(r"\s//\s.*$", "", line)  # trailing comment; '://' in URLs has no space before
+        parts = [m.group(2) for m in STRING_RE.finditer(line)]
+        parts += TAGTEXT_RE.findall(line) if markup else []
+        out.append("  ".join(p.strip() for p in parts if is_prose(p)))
+    return "\n".join(out)
+
+
+def word_check(text, lo, hi):
+    """One problem line when the draft's word count is outside lo..hi, else nothing."""
+    n = len(text.split())
+    return [] if lo <= n <= hi else [f"{n} words, the request needs {lo} to {hi}"]
+
+
+def lint(text, document=True):
+    """document=False (source copy): skip the repetition check; i18n keys repeat by design."""
+    problems, fenced = [], False
+    cadence_hits, sentences = [], defaultdict(list)
+    prose_lines = []  # (line number, prose) for every checked line
+    for n, line in enumerate(text.splitlines(), 1):
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+            continue
+        if fenced or "<!-- lint-ok -->" in line or line.startswith(ATTRIBUTION):
+            continue
+        prose = re.sub(r"`[^`]*`", "", line)
+        prose_lines.append((n, prose))
+        for m in BANNED_RE.finditer(prose):
+            problems.append(f"{n}: banned phrase '{m.group(1)}'")
+        for label, rx in PATTERNS:
+            if rx.search(prose):
+                problems.append(f"{n}: {label}")
+        table = prose.lstrip().startswith("|")
+        if not table and EMDASH_RE.search(prose):
+            problems.append(f"{n}: em dash in prose, use a comma, colon, period or parentheses")
+        if EMOJI_RE.search(prose):
+            problems.append(f"{n}: emoji")
+        h = HEADING_RE.match(prose)
+        if h:
+            if title_case(h.group(1)):
+                problems.append(f"{n}: Title Case heading, use sentence case")
+            if re.match(r"0\d\b", h.group(1)):
+                problems.append(f"{n}: numbered section label, use a plain heading")
+            continue
+        if table:
+            continue
+        cadence_hits += [n for rx in CADENCE for _ in rx.finditer(prose)]
+        if re.match(r"\s*\d+\.\s", prose):
+            continue  # parallel numbered steps may repeat (one per platform)
+        for s in re.split(r"(?<=[.!?])\s+", prose.strip(" -*>")):
+            key = re.sub(r"\W+", " ", s).strip().lower()
+            if len(key.split()) >= 6:  # under 6 words ("Click Save.", "You see the list.") a line repeats by design
+                sentences[key].append(n)
+    # eyebrow: a short bold or CAPS line directly above a heading.
+    # 40 characters and 4 words bound a label; anything longer is a sentence.
+    for i, (n, prose) in enumerate(prose_lines[:-1]):
+        nxt = next((p for _, p in prose_lines[i + 1:] if p.strip()), "")
+        if EYEBROW_RE.match(prose.strip()) and len(prose.split()) <= 4 and HEADING_RE.match(nxt):
+            problems.append(f"{n}: eyebrow label above a heading, delete it")
+    # Three is this skill's own threshold for cadence and repetition: one or two
+    # occur in ordinary prose, three is the pattern.
+    if len(cadence_hits) >= 3:
+        problems.append(f"{cadence_hits[0]}: aphoristic cadence on lines {cadence_hits}, write ordinary sentences")
+    for ns in sentences.values():
+        if document and len(ns) >= 3:
+            problems.append(f"{ns[0]}: same sentence {len(ns)} times (lines {ns}), say it once")
+    return sorted(problems, key=lambda p: int(p.split(":")[0]))
+
+
+def self_check():
+    ok = lambda t: lint(t) == []
+    hit = lambda t, word: any(word.lower() in p.lower() for p in lint(t))
+    assert lint("We leverage a robust stack.") == ["1: banned phrase 'leverage'", "1: banned phrase 'robust'"]
+    assert ok("Run `simply --robust` now.") and ok("```\nrobust\n```") and ok("A non-robust word")
+    assert lint("Done ✅") == ["1: emoji"] and ok("press ✓ to save")
+    assert ok("🤖 Generated with [Claude Code](https://claude.com/claude-code)") and hit("🤖 Done", "emoji")
+    assert lint("## Quick Start Guide") == ["1: Title Case heading, use sentence case"]
+    assert ok("## Quick start with Tick") and ok("## Use the API key")
+    assert ok("# Set up the Gmail signature (NorthStar)") and ok("## S1 Quick guide (Diátaxis tutorial)")
+    assert ok("### Team & Project Status Report <!-- lint-ok -->")
+    # Wikipedia's signs: vocabulary, copula, -ing tail, disclaimers, placeholders, link tracking
+    assert hit("Additionally, it aligns with the plan.", "additionally") and hit("It aligns with the plan.", "aligns with")
+    assert hit("The cache functions as a buffer.", "serves as") and ok("The cache functions as designed.")
+    assert hit("Sales rose, contributing to growth.", "-ing") and ok("He is contributing to the repo.")
+    assert hit("Based on available information, it works.", "based on available information")
+    assert hit("See https://a.org/x?utm_source=chatgpt.com", "link tracking") and ok("See https://a.org/x?utm_source=news")
+    assert hit("Retrieved 2026-xx-xx.", "placeholder") and hit("Go to INSERT_URL_HERE.", "placeholder") and hit("See example.com/source1.", "placeholder") and ok("See example.com.")
+    # buzzwords, chat tells
+    assert hit("Harness the power of data.", "harness the power") and hit("A world-class tool", "world-class")
+    assert ok("Save it to Google Drive.") and hit("It will drive growth.", "drive growth")
+    assert hit("This plays a vital role.", "puffed significance") and hit("The PDF serves as a record.", "serves as")
+    assert hit("It ran, highlighting the gap.", "-ing") and hit("It is compliance theater.", "theater")
+    assert hit("Certainly! Here it is.", "chat opener") and hit("I hope this helps.", "i hope this helps")
+    # em dash: prose fails, table cell value passes
+    assert hit("The fix is simple — add a timeout.", "em dash") and hit("# Audit — repo", "em dash")
+    assert ok("| Manager | — |") and ok("Pages 1–2.")
+    # cadence: the pattern (3+) is the tell, one is fine
+    assert ok("Not a feature. A platform.")
+    assert hit("Not a feature. A platform.\nOne click. No setup.\nJust results.", "cadence")
+    assert ok("No data is saved. Only the unsaved Search covers a name. Just run it now please.")
+    # eyebrow, numbered labels, repetition
+    assert hit("**WHY NOW**\n## Check before you send", "eyebrow") and ok("You need:\n## Step 1")
+    assert hit("## 01 Search", "numbered") and ok("## 1. Context")
+    # source files: visible copy only
+    assert hit(visible_text("const t = 'Save the file — then close.';"), "em dash")
+    assert ok(visible_text('<div className="rounded-md border px-3 py-2 text-sm">'))
+    assert hit(visible_text("<p>We harness the power of data</p>", markup=True), "harness")
+    assert ok(visible_text('proof: null, // TODO: "Built by real teams and operators."'))
+    assert ok(visible_text(" * <script> in the shell, the CSP — no inline code", markup=True))
+    assert ok(visible_text("/*\n  <script> where the site's own CSP — script-src 'self'\n*/\nx = 1"))
+    assert lint(visible_text("/*\n*/\nt = 'One — two three four';")) == ["3: em dash in prose, use a comma, colon, period or parentheses"]
+    assert ok(visible_text("import { x } from 'astro:content'; // robust"))
+    rep = "The signed contract is attached again here.\n"
+    assert hit(rep * 3, "same sentence") and ok(rep * 2)
+    assert ok("3. Open a new terminal and try it:\n" * 3)
+    assert ok("| `reset_locks` | Unlock every locked-out sign-in. |") and hit("Unlock your potential.", "unlock your")
+    assert ok('## macOS says "Tick.app" Not Opened')
+    assert hit("## Getting Started", "Title Case") and ok("## Getting started") and ok("## Configure Docker")
+    assert ok("# Handover: Stockroom rollout, cover 1 to 12 Dec 2026, for Binh") and hit("## Export the Month to File", "Title Case")
+    assert hit("Shipped ✔", "emoji") and hit("Flag 🇺🇸", "emoji") and ok("Problem → Outcome · done…")
+    assert hit("The table serves as the register.", "serves as") and ok("We went to the movie theater.")
+    assert hit("A future proof design", "future proof") and ok("The npm ecosystem is large.")
+    assert word_check("one two three", 2, 4) == [] and word_check("one", 2, 4) == ["1 words, the request needs 2 to 4"]
+    print("self-check ok")
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--self-check"]:
+        self_check()
+        sys.exit(0)
+    if not sys.argv[1:]:
+        print("usage: python3 lint.py FILE...   (- reads stdin)", file=sys.stderr)
+        sys.exit(2)
+    bad, args, words = 0, sys.argv[1:], None
+    if args[0] == "--words":
+        try:
+            words = tuple(int(x) for x in args[1].split("-"))
+            assert len(words) == 2 and args[2:]
+        except (IndexError, ValueError, AssertionError):
+            print("usage: python3 lint.py --words MIN-MAX FILE...", file=sys.stderr)
+            sys.exit(2)
+        args = args[2:]
+    for path in args:
+        try:
+            text = sys.stdin.read() if path == "-" else open(path, encoding="utf-8").read()
+        except (OSError, UnicodeDecodeError) as e:
+            print(f"{path}: cannot read: {getattr(e, 'strerror', None) or 'not UTF-8 text'}", file=sys.stderr)
+            sys.exit(2)
+        document = path == "-" or path.endswith((".md", ".markdown", ".txt"))
+        if not document:
+            text = visible_text(text, markup=path.endswith(MARKUP))
+        for p in lint(text, document) + (word_check(text, *words) if words else []):
+            print(f"{path}:{p}")
+            bad += 1
+    sys.exit(1 if bad else 0)

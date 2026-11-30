@@ -1,0 +1,192 @@
+# Diátaxis: user guides and docs
+
+Source: https://diataxis.fr. Documentation has four modes. Each page serves one mode. Most bad docs mix modes: a quick guide that turns into a feature tour, or a how-to with a "How it works" section.
+
+| Mode | The reader wants | Page is | Title pattern |
+|---|---|---|---|
+| Tutorial | to learn, by doing | one guaranteed path to a first result | "Quick guide", "Get started with X" |
+| How-to | to get a task done | numbered steps for one goal | "How to track a monthly budget" |
+| Reference | to look up a fact | complete, dry, structured like the product | the thing: "Settings", "Error labels" |
+| Explanation | to understand why | prose on context, reasons and trade-offs | "About X", "How X works" |
+
+To place a section, ask (1) is it about doing or knowing? (2) is the reader learning or working? Doing + learning = tutorial, doing + working = how-to, knowing + working = reference, knowing + learning = explanation. A section that lands in another mode moves to that mode's page and leaves a link behind.
+
+## Contents
+
+- Quick guide = tutorial
+- How-to
+- Reference
+- API reference
+- FAQ = reference
+- Explanation
+- User guide = a doc set
+- Types that follow the how-to: staff guide, runbook, upgrade guide
+
+## Quick guide = tutorial
+
+```
+# Quick guide
+One sentence: what the reader will have made at the end.
+
+1. <action>. <what they see: real output>
+2. …  (3 to 6 steps, one path, no options, no "or")
+N. <the first real result>
+
+Next: [<how-to>](…) · [<reference>](…)
+```
+
+- Lives in the README's quick guide section when the project has a README; links are relative to that file. Links only pages that exist.
+- Uses the shortest path that works for everyone. Platform differences, install warnings and settings go to how-to pages.
+- Shows output copied from the docs or the app, never invented.
+- Teaches by doing only: at most one clause of "why" per step, and no aside on what the app does out of sight (where it stores data, which file it creates).
+- Concise means under about 200 words.
+
+## How-to
+
+```
+# How to <the goal>
+One line: the starting point (what the reader already has).
+
+1. <action>
+   <the result, when they can see it>
+2. …
+If <condition>: <the one extra step>.
+
+See also: [<reference page>](…)
+```
+
+- Keep each command whole, as the source gives it. Never split one command into a base command and an optional flag.
+- One goal per page. Each variation the reader will meet gets one `If …:` line; a new goal gets its own page. A higher dial adds `If …:` lines, never sections.
+- Links only a page the source names or the project has. No `See also` line otherwise.
+- Assumes the reader can use the app. Never re-teaches syntax; links to the reference instead. A how-to has no table or list of options, flags, exit statuses or messages: a step shows the one command this goal needs, and the reference holds the rest.
+- Has no "How it works", "Background" or "Tips" section. Those belong on explanation or reference pages. A step's result line shows only what the source says the reader sees. When you cut one, say in your reply which page it belongs on, and do not restate its content in a step.
+
+## Reference
+
+Tables or lists that mirror the product: one row per command, setting, field or error. Every item is covered and phrased the same way. Usage examples are fine; steps are not.
+
+## API reference
+
+```
+# <METHOD> <path>
+
+<One line: what it returns.>
+
+Auth: <the header>
+
+| Parameter | Range or type | Default | Required |
+|---|---|---|---|
+
+Example response (<status>):
+<the source's example, unchanged>
+
+| Status | Meaning |
+|---|---|
+```
+
+Every parameter row fills the Required column with yes or no. The status table has a row for every code, the success code included. Add no field, parameter or status code the source lacks.
+
+## FAQ = reference
+
+```
+# <Product> FAQ
+
+## <A question in the reader's words?>
+<The answer in the first sentence. Then the steps or the detail.>
+```
+
+One question per thing the source answers, and none whose answer the source lacks. The first sentence is the answer itself, never a count or a lead-in to a list (`The panel has three fields.`).
+
+## Explanation
+
+Prose that answers "why": design reasons, trade-offs, history and how the parts relate. No steps. When the request lists its facts, they are the whole of what the page says: add no path, flag or example from another file in the project.
+
+## User guide = a doc set
+
+When the user asks for a user guide on one page, write it as a run of how-tos: one goal heading per task (`Export a month`), each command and option explained once in the first task that uses it, then one reference part at the end for the messages and for anything no task used. A later task that needs the same option shows it in its command and says nothing more about it. Before you finish, search the guide for each option's name: it is explained in one place. No command table that repeats the tasks, and no closing summary.
+
+Otherwise a user guide is several pages, not one long one. Use one file per page in `docs/`, plus a `docs/README.md` index grouped by mode:
+
+```
+## Get started      (tutorials)
+## How-to guides
+## Reference
+## Background       (explanation)
+```
+
+Use these four headings as written. The README is the landing page. It holds the quick guide (or links to it) and links into the index.
+
+## Types that follow the how-to
+
+A staff guide, a runbook and an upgrade guide are how-tos: the rules of "How-to" above hold, and each adds only the parts below.
+
+### Staff guide
+
+For a colleague who needs to do a task (set up a signature, connect to the office printer) and is not technical. A procedure that named roles must follow every time, and that leaves records, is an SOP: see `methods/standards.md`.
+
+```
+# How to <the task>
+One sentence: what this guide helps you do.
+
+You need:
+- <device, account, file>
+
+## Step 1: <small goal>
+1. <one action>.
+   You will see: <the result on screen>.
+2. …
+
+## Check
+<how to know it worked>
+
+## Need help?
+<who, and how to reach them>
+```
+
+- Address the reader as "you". Keep the tone warm and patient; never tell the reader something is easy.
+- Give one action per numbered step: one click, tap or entry. Opening the browser at an address counts as one. "Click **Sign in**, then type your email and password" is three steps, and "Click **Title** and type a name" is two. Opening the address is one step and signing in is the next. When the source does not describe the sign-in screen, signing in with one set of credentials is one step. Add "You will see:" after any step that changes the screen.
+- Write UI labels exactly as the screen shows them, in bold. When the UI is in a different language from the guide, give the label as shown, with its translation in brackets.
+- Explain every technical word the first time it appears, or replace it with a plain one.
+- When the source has screenshots, put each one at its step: `![<what it shows>](img/<file>)`. Keep every path the source covers (computer and phone), each as its own `## Step`. Each path lists its own actions in full, one per numbered step; it never points back to another path ("as in Step 2"). When the source does not describe a path's screens, never write a catch-all step (`Fill in the booking form`): write the steps the source gives, then one line, `_[the remaining steps on the phone]_`.
+- A guide that covers several tasks gets one `## Part` per task. Each part fills the whole template (You need, Step, Check); only the Need help section is shared. A second task the source covers, such as cancelling, is a part, not a step. Each Check follows its own task's steps.
+- A warning goes in the step it applies to. The template has no "Note" or "Remember" boxes.
+
+### Runbook
+
+A how-to for one alert. Its own parts are the title, `Fixed when` and `If not fixed`.
+
+```
+# Runbook: <the alert or symptom, word for word>
+
+1. Run `<command>`.
+2. If <what you see>: run `<command>`.
+3. If <the other case>: run `<command>`.
+
+Fixed when: <the sign, with its time limit>.
+If not fixed: <whom to call, with the number>.
+```
+
+- One command per numbered step, in the source's order. A command the source ties to a condition is its own numbered step that starts with `If <condition>:`, so a reader the condition does not fit skips it. It is never a bare step that every reader runs, and never a line tucked under another step. A fork gets a step for each side (`If it is not running: …`, `If it is running: …`).
+- Add no cause, no branch for a case the source does not cover, and no command or follow-up task.
+
+### Upgrade guide
+
+A how-to for one upgrade. Its own parts are the breaking change and the rollback.
+
+```
+# How to upgrade <product> from <old> to <new>
+
+Breaking change: <what now behaves differently, in full>.
+
+1. <Back up: the command or the file to copy>
+2. <one command>
+N. <the command that confirms it>
+   <its output>
+
+## Roll back
+1. <one command or action>
+```
+
+- The breaking change is stated in full before step 1.
+- One command or action per numbered step, in the steps and in the rollback.
+- Add no flag, command or warning the source lacks.

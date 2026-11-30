@@ -1,0 +1,12 @@
+{
+  "name": "stephen",
+  "description": "Stephen, a writing skill for Claude Code.",
+  "owner": { "name": "Ruler" },
+  "plugins": [
+    {
+      "name": "stephen",
+      "source": "./",
+      "description": "How Claude writes documents: the method sets the structure, the dial sets the depth and tone."
+    }
+  ]
+}
