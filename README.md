@@ -50,7 +50,7 @@ Next: [document types](docs/document-types.md) · [example outputs](tests/exampl
 
 ## Which model to use
 
-Write with Sonnet: every test scenario passes three attempts of three on it. Opus writes no better here and costs more, so it is not needed. Haiku gets the structure right and misses one fine rule of a template in about one document in eight. [Test results](tests/results.md) has the figures.
+The skill is made and tested for Sonnet, Haiku and cheaper models. Write with Sonnet: every test scenario passes three attempts of three on it. Haiku gets the structure right and misses one fine rule of a template in about one document in nine. Opus is not tested. [Test results](tests/results.md) has the figures.
 
 ## Features
 

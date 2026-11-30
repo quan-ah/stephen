@@ -17,7 +17,7 @@ Three of 247 attempts failed at the first judging, and a second judge failed one
 
 ## Haiku
 
-Haiku writes each scenario once, for information. These 8 outputs failed, and a second judge confirmed each, except S17, which it passed. Opus did not write in this run.
+Haiku writes each scenario once, for information. These 8 outputs failed, and a second judge confirmed each, except S17, which it passed.
 
 | Scenario | Model | What failed | The line that decides it |
 |---|---|---|---|

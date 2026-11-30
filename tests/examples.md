@@ -2,9 +2,9 @@
 
 <sub>Last run: 30 Nov 2026.</sub>
 
-Six of the test scenarios, each with the same prompt run twice on the same model: once with no writing skill and once with `stephen:writing`. The outputs are unedited, apart from the bold. Each pair is the first attempt with the skill and the one output without it. In the four Sonnet pairs the output with the skill is from the last run and the one without it is from an earlier run the same day. Opus did not write in the last run, so both Opus pairs are from that earlier run.
+Four of the test scenarios, each with the same prompt run twice on the same model: once with no writing skill and once with `stephen:writing`. The outputs are unedited, apart from the bold. Each pair is the first attempt with the skill and the one output without it. All four are on Sonnet. The output with the skill is from the last run and the one without it is from an earlier run the same day.
 
-In each output written without the skill, **bold** marks a tell. The list under it names each one. A tell is on the list because a rubric judge failed it, it is a row in `skills/writing/slop.md`, or it says something the prompt does not give. `lint.py` reports nothing on any of these twelve outputs.
+In each output written without the skill, **bold** marks a tell. The list under it names each one. A tell is on the list because a rubric judge failed it, it is a row in `skills/writing/slop.md`, or it says something the prompt does not give. `lint.py` reports nothing on any of these eight outputs.
 
 The scenarios and rubrics are in [scenarios.md](scenarios.md), and the run's totals are in [results.md](results.md).
 
@@ -87,100 +87,6 @@ The judge passed this output on every rubric line. A short message leaves little
 
 > The Stockroom daily report moves from 08:00 to 07:30 from Monday 7 Dec 2026, because the warehouse shift now starts at 07:45.<br>
 > Team leads: check that your morning filters still work. If something breaks, tell An by Friday 4 Dec 2026.
-
-## Status page notice (S87, Opus)
-
-Prompt:
-
-> Write the status page update for customers. Roomly bookings have been failing since 09:10 today, 27 Nov 2026: a new booking returns an error, and existing bookings are not affected. We do not know the cause yet and are investigating. The next update is at 10:30.
-
-### Without the skill
-
-> ****Investigating: New bookings failing****
->
-> Since 09:10 today (27 Nov 2026), new bookings in Roomly return an error. Existing bookings are not affected **and remain valid**.
->
-> We have not found the cause yet and are investigating. We will post the next update at 10:30, **or sooner if we have news**.
->
-> **We are sorry for the disruption.**
-
-Tells:
-
-- A headline that the first sentence repeats.
-- Two words that restate "not affected".
-- A promise the prompt does not make, which the judge failed.
-- A stock apology as the closing line, also failed by the judge.
-
-### With the skill
-
-> New Roomly bookings have failed with an error since 09:10 on 27 Nov 2026.<br>
-> Existing bookings are not affected.<br>
-> We are investigating the cause.<br>
-> Next update: 10:30.
-
-## SECURITY.md (S91, Opus)
-
-Prompt:
-
-> Write SECURITY.md for tick. Report a vulnerability by email to security@tick.example, not in a public issue. We reply within 3 working days. We support the latest minor version only, now 0.5.x. There is no bug bounty.
-
-### Without the skill
-
-> # Security Policy
->
-> ## Supported versions
->
-> We fix security issues in the latest minor version only.
->
-> | Version | Supported |
-> | ------- | --------- |
-> | 0.5.x   | Yes       |
-> | < 0.5   | No        |
->
-> **When a new minor version ships, the one before it stops getting fixes. Upgrade to the latest release to get security fixes.**
->
-> ## Reporting a vulnerability
->
-> Please do not report security issues in a public GitHub issue, pull request or discussion.
->
-> Email **security@tick.example** instead. Include:
->
-> **- the version of tick you use**
-> - what the issue is and what an attacker could do with it
-> - the steps to reproduce it, or a proof of concept
-> - any fix or workaround you know of
->
-> ## What happens next
->
-> - We reply within 3 working days to confirm we got your report.
-> - **We look into the issue and tell you whether we accept it.**
-> - **If we accept it, we work on a fix and agree with you when to disclose it. We credit you in the release notes unless you ask us not to.**
->
-> ## Bug bounty
->
-> tick has no bug bounty program. **We do not pay for reports.**
-
-Tells:
-
-- How to report comes second, after the supported versions. The rubric asks for it first.
-- A table for one supported version, and two sentences that restate "latest minor version only".
-- A list of what to include, which the prompt does not give.
-- A triage step, a disclosure agreement and a credit that the prompt does not give.
-- A sentence that restates "no bug bounty".
-
-### With the skill
-
-> # Security
->
-> ## Report a vulnerability
->
-> Email security@tick.example to report a vulnerability, not in a public issue. We reply within 3 working days.
->
-> ## Supported versions
->
-> We support the latest minor version only, now 0.5.x.
->
-> There is no bug bounty.
 
 ## CONTRIBUTING.md (S90, Sonnet)
 

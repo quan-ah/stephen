@@ -13,7 +13,7 @@ You have a clean working tree at the commit to test, and the section order in [s
    A quote that is not in the file word for word voids that verdict line; judge the line again.
 8. Add one row to `tests/log.md` for the round.
 9. Round 2, depth: write attempts 2 and 3 on Sonnet, then repeat steps 6 to 8.
-10. Round 3, other models: write each scenario once on Haiku, then repeat steps 6 to 8. Opus does not write: it costs more and Sonnet is the standard. These rows are for information: a failure is logged and does not block approval.
+10. Round 3, other models: write each scenario once on Haiku, then repeat steps 6 to 8. Opus does not write: the skill is made for Sonnet, Haiku and cheaper models. These rows are for information: a failure is logged and does not block approval.
 11. Audit: a second fresh Opus subagent, which has not seen the first verdict, judges every failed output and a random 15% of the passed ones. Log the audit as its own row.
 12. Mark the section approved in `tests/log.md` when all three Sonnet attempts of every scenario passed and the audit agrees. Then go back to step 4.
 13. After the last section, run S23: each of its prompts once on each model through the headless CLI, with the plugin installed at the tested commit.

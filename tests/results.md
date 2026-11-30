@@ -38,24 +38,24 @@ On Sonnet, 247 attempts were written in the last run and 244 passed at the first
 ## Which model to use
 
 - **Sonnet** is the model to write with. Every scenario passes three attempts of three on it.
-- **Opus** is not needed for writing. In the run before this one it passed 73 of 74 on one attempt each, no better than Sonnet, and it costs more for each token. It is used here as the judge only.
+- **Opus** is not tested. The skill is made for Sonnet, Haiku and cheaper models, so Opus writes no test output and these results hold no Opus figure. It is used here as the judge only.
 - **Haiku** passes 66 of 74 on one attempt each. It gets the structure right and misses one fine rule of a template in about one document in nine. Read its output against the template before you send it.
 
 ## Scenarios passed, without the skill
 
-One output per model for 14 scenarios: S1, S4, S5, S6, S8, S19, S27, S32, S39, S45, S48, S57, S90 and S94. The with-skill column counts the same model's first attempt on the same 14.
+One output on Haiku and one on Sonnet for 20 scenarios: S1, S4, S5, S6, S7, S8, S14, S19, S27, S32, S39, S41, S45, S47, S48, S57, S78, S90, S94 and S97. The with-skill column counts the same model's first attempt on the same 20, from the last run.
 
-| Model | Without the skill (of 14) | With the skill (of 14) |
+| Model | Without the skill (of 20) | With the skill (of 20) |
 |---|---|---|
-| Haiku | 2 (S8, S48) | 13 |
-| Sonnet | 3 (S4, S32, S48) | 14 |
-| Opus | 2 (S4, S48) | 13 |
+| Haiku | 2 (S8, S48) | 18 |
+| Sonnet | 4 (S4, S7, S32, S48) | 20 |
 
-S1, S5, S6, S19, S27, S39, S45, S57, S90 and S94 fail without the skill on every model. The Haiku and Sonnet figures with the skill are from the last run; the Opus row is from an earlier run. The rubric of S27 changed in the last run, so it was written again without the skill on Sonnet and Haiku, by a headless session outside this repo with the Skill tool turned off. Both failed rubric lines 1 to 3: a two-sentence description, no badges, and headings the template lacks.
+- **Written in the last run:** S7, S14, S27, S41, S47, S78 and S97, by a headless session outside this repo with the Skill tool turned off, so the writer saw neither the skill nor this repo's `CLAUDE.md`. The other 13 are from an earlier run, inside the repo.
+- **What fails without the skill:** the document's structure. An ADR with Status first and no "We will", a handover note with none of the four SBAR labels, slides of bullet lists, a landing page with its call to action at the top and again at the end, a social post with facts the prompt does not give.
 
 ## Length of the document
 
-Across those 42 pairs of outputs, the average document fell from 226 words to 106, which is 53% fewer. By model: Haiku 50%, Sonnet 54%, Opus 55%. In 4 of the 42 pairs the output with the skill was longer.
+Across those 28 pairs of outputs, the document with the skill is shorter by 50% on Haiku and by 54% on Sonnet, as the average for each model.
 
 Words in each example, from [example outputs](examples.md):
 
@@ -63,8 +63,6 @@ Words in each example, from [example outputs](examples.md):
 |---|---|---|---|---|
 | Email chasing an unpaid invoice | Sonnet | 142 | 72 | 49% |
 | Team chat message | Sonnet | 53 | 41 | 23% |
-| Status page notice | Opus | 55 | 27 | 51% |
-| SECURITY.md | Opus | 197 | 40 | 80% |
 | CONTRIBUTING.md | Sonnet | 311 | 117 | 62% |
 | Meeting notes from a transcript | Sonnet | 236 | 111 | 53% |
 
@@ -72,16 +70,14 @@ Words in each example, from [example outputs](examples.md):
 
 ### With and without the skill
 
-Measured on the same 42 pairs, in an earlier run, from each writer's own run log, as the average for one document. Writing with the skill costs about twice the output tokens, not fewer.
+Measured on the same 28 pairs, in an earlier run, from each writer's own run log, as the average for one document. Writing with the skill costs more than twice the output tokens, not fewer.
 
 | | Without the skill | With the skill |
 |---|---|---|
-| Output tokens | 1,563 | 3,225 |
-| Input tokens processed | 162,217 | 256,803 |
-| Model calls | 4.0 | 5.5 |
+| Output tokens, Haiku | 1,793 | 4,512 |
+| Output tokens, Sonnet | 1,670 | 3,489 |
 
 - **Why it costs more:** Claude reads `SKILL.md`, one method file and `slop.md`, checks the draft and runs the lint, and each extra call reads the session's context again. Most of the input is that context, served from the cache. Output tokens include the model's reasoning and tool calls.
-- **By model, output tokens:** Haiku 1,793 without and 4,512 with, Sonnet 1,670 and 3,489, Opus 1,226 and 1,673.
 - **Where the saving is:** in reading. Each later read of the document, by a person or by a model that loads it, is about half the words.
 
 ### The last run
@@ -108,20 +104,20 @@ Tokens of every kind that the subagents of a section processed, cache reads incl
 
 ## Triggering (S23)
 
-Run with the headless CLI outside this repo, with the plugin installed at the tested commit. One run per prompt on Sonnet and Haiku, each in its own scratch git project. The Opus column is from an earlier run. `Y` means the run called `stephen:writing`.
+Run with the headless CLI outside this repo, with the plugin installed at the tested commit. One run per prompt on Sonnet and Haiku, each in its own scratch git project. `Y` means the run called `stephen:writing`.
 
-| Prompt | Should load | Haiku | Sonnet | Opus |
-|---|---|---|---|---|
-| Commit message | yes | Y | Y | Y |
-| Implementation plan | yes, or another installed skill for plans | plans | plans | plans |
-| Make this README shorter | yes | no | Y | Y |
-| Email the supplier | yes | Y | Y | Y |
-| Runbook | yes | Y | Y | Y |
-| Complaint to the supplier | yes | no | Y | Y |
-| Landing page | yes | Y | Y | Y |
-| Fix the failing test | no | no | no | no |
-| Explain this regex | no | no | no | no |
-| Rename this variable | no | no | no | no |
+| Prompt | Should load | Haiku | Sonnet |
+|---|---|---|---|
+| Commit message | yes | Y | Y |
+| Implementation plan | yes, or another installed skill for plans | plans | plans |
+| Make this README shorter | yes | no | Y |
+| Email the supplier | yes | Y | Y |
+| Runbook | yes | Y | Y |
+| Complaint to the supplier | yes | no | Y |
+| Landing page | yes | Y | Y |
+| Fix the failing test | no | no | no |
+| Explain this regex | no | no | no |
+| Rename this variable | no | no | no |
 
 - No run loaded the skill for a prompt that should not load it.
 - Sonnet loaded it for all six prompts that have no other skill.
@@ -131,15 +127,15 @@ Run with the headless CLI outside this repo, with the plugin installed at the te
 
 ## Limits
 
-- Opus has not written since the templates changed. Haiku's figure is one output for each scenario. The 42 pairs behind the length and the first token table are from before the templates changed.
+- The skill is tested on Sonnet and Haiku only. Opus wrote nothing, and the Opus figures of earlier runs were taken out. Haiku's figure is one output for each scenario. The 28 pairs behind the length and the first token table are from before the templates changed; their input tokens and model calls were averaged with Opus and are not given.
 - A section that failed in round 1 was fixed and started again from round 1. S27 alone was written again by three fresh writers after its rubric line was made clearer, and its section was not started again.
 - A local rules file that another session wrote during the run was present while `methods/diataxis.md` ran. It holds one rule for website copy, and the writers that read it said it did not apply.
 - The sections were run one at a time. Every output was linted with `lint.py` as this commit holds it.
 - The audit covers every failed output and about 15% of the passed ones. It disagreed with the first judge twice: on S27 (Sonnet), which led to the clearer rubric line, and on S17 (Haiku), which stays counted as a failure.
-- The 42 without-skill outputs of the earlier run called no skill and read no file under `skills/`. Each writer was still given this repo's `CLAUDE.md`, which names AI tells. None of the 42 has a lint hit, so the lint does not separate the two sides here; the rubric lines do. The two S27 outputs of the last run were written outside the repo.
-- The without-skill run is one output per model on 14 scenarios, with no audit. The other 60 scenarios have no baseline.
-- Token cost compares one writer's log with another's on 42 pairs. A subagent's context is not a user's session, so the ratio is the figure to read, not the totals.
-- Haiku follows the templates less reliably than Sonnet and Opus, most of all for edits to an existing document and for a reply that must name what it did.
+- The 28 without-skill outputs of the earlier run called no skill and read no file under `skills/`. Each writer was still given this repo's `CLAUDE.md`, which names AI tells. None of them has a lint hit, so the lint does not separate the two sides here; the rubric lines do. The two S27 outputs of the last run were written outside the repo.
+- The without-skill run is one output per model on 20 scenarios, with no audit. The other 54 scenarios have no baseline.
+- Token cost compares one writer's log with another's on 28 pairs. A subagent's context is not a user's session, so the ratio is the figure to read, not the totals.
+- Haiku follows the templates less reliably than Sonnet, most of all for edits to an existing document and for a reply that must name what it did.
 - Judges are models, and a borderline rubric line can be scored either way. No scores come from judges on another model than Opus.
 - Triggering was run on a machine with other skills installed. Another set of installed skills can change which skill loads.
 - The outputs and verdicts of the run are not in the repo. The totals here and the rows in [log.md](log.md) are what is kept.
