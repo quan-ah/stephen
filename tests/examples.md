@@ -2,7 +2,7 @@
 
 <sub>Last run: 30 Nov 2026.</sub>
 
-Six of the test scenarios, each with the same prompt run twice on the same model: once with no writing skill and once with `stephen:writing`. The outputs are unedited, apart from the bold. Each pair is the first attempt with the skill and the one output without it. The CONTRIBUTING.md pair is from the last run; the other five are from the run before it, the same day.
+Six of the test scenarios, each with the same prompt run twice on the same model: once with no writing skill and once with `stephen:writing`. The outputs are unedited, apart from the bold. Each pair is the first attempt with the skill and the one output without it. In the four Sonnet pairs the output with the skill is from the last run and the one without it is from an earlier run the same day. Opus did not write in the last run, so both Opus pairs are from that earlier run.
 
 In each output written without the skill, **bold** marks a tell. The list under it names each one. A tell is on the list because a rubric judge failed it, it is a row in `skills/writing/slop.md`, or it says something the prompt does not give. `lint.py` reports nothing on any of these twelve outputs.
 
@@ -45,22 +45,22 @@ Tells:
 
 ### With the skill
 
-> Subject: Payment date for invoice INV-2026-041, by Friday 13 Nov 2026
+> Subject: Payment date for INV-2026-041, by 13 Nov 2026
 >
 > Dear Ms. Carter,
 >
-> Please confirm a payment date for invoice INV-2026-041 by Friday 13 Nov 2026.<br>
-> The invoice is unpaid, and two earlier reminders had no reply.
+> Please confirm the payment date for invoice INV-2026-041 by Friday, 13 Nov 2026.<br>
+> The invoice is still unpaid, and our two earlier reminders had no reply.
 >
-> - Invoice: INV-2026-041, USD 8,450.00
+> - Amount: USD 8,450.00
 > - Issued: 15 Sep 2026, for the September maintenance visit
-> - Terms: 30 days, due 15 Oct 2026
+> - Payment terms: 30 days
 >
 > The signed work order is attached again.
 >
 > Best regards,<br>
 > _[your name]_<br>
-> _[your company]_
+> _[your title]_, _[your company]_
 
 The method is BLUF: the ask and its date are the subject and the first line. What the prompt does not give is marked `_[…]_`.
 
@@ -81,12 +81,11 @@ Tells:
 - A consequence the prompt does not state, added to the reason.
 - Three words that repeat what the first sentence said.
 
-The judge passed this output on every rubric line. A short message leaves little to cut: the version with the skill is 13 words shorter.
+The judge passed this output on every rubric line. A short message leaves little to cut: the version with the skill is 12 words shorter.
 
 ### With the skill
 
-> The Stockroom daily report moves from 08:00 to 07:30 from Monday 7 Dec 2026.<br>
-> The warehouse shift now starts at 07:45.<br>
+> The Stockroom daily report moves from 08:00 to 07:30 from Monday 7 Dec 2026, because the warehouse shift now starts at 07:45.<br>
 > Team leads: check that your morning filters still work. If something breaks, tell An by Friday 4 Dec 2026.
 
 ## Status page notice (S87, Opus)
@@ -259,14 +258,15 @@ Tells:
 > ## Set up
 >
 > 1. Copy `.env.example` to `.env`. Never commit `.env`.
-> 2. Set `SITECHECK_TARGETS` to the URLs to check, separated by commas. Leave `SLACK_WEBHOOK_URL` empty to turn alerts off.
-> 3. Start the checker: `docker compose up -d`
+> 2. In `.env`, set `SITECHECK_TARGETS` to the comma-separated URLs to check.
+> 3. Set `SLACK_WEBHOOK_URL` to a Slack incoming webhook, or leave it empty to turn alerts off.
+> 4. Start the service with `docker compose up -d`.
 >
-> To run it without Docker, use `python check.py` with the variables from `.env.example` set in your environment.
+> To run without Docker, set the same variables in your environment and run `python check.py`. The code imports only the Python standard library, so there is nothing to install.
 >
 > ## Run the tests
 >
-> From the repository root:
+> From the project root:
 >
 > ```
 > python3 -m unittest discover -s tests
@@ -275,6 +275,8 @@ Tells:
 > ## Send a change
 >
 > _[how to send a change]_
+>
+> Ask before adding a dependency.
 
 ## Meeting notes from a transcript (S94, Sonnet)
 
@@ -321,14 +323,14 @@ Tells:
 >
 > ## Decisions
 >
-> - The pilot starts on Monday 7 Dec, after the stock count ends on Friday 4 Dec.
-> - The Excel report stays in use for the two weeks of the pilot and is compared with Stockroom every day.
+> - The pilot starts on Monday 7 Dec 2026.
+> - The Excel report keeps running for the two weeks of the pilot.
 >
 > ## Actions
 >
-> - Create 6 logins for the team leads: Binh, due Wed 2 Dec
-> - Fix the 14 items with no cost-centre code by hand: Chi, due Thu 3 Dec
-> - Compare the Excel report with Stockroom every day of the pilot: Chi, due daily from Mon 7 Dec
+> - Create the 6 team-lead logins: Binh, due Wednesday 2 Dec
+> - Fix the 14 items with no cost-centre code by hand, before the pilot starts: Chi, due Thursday 3 Dec
+> - Compare the Excel report with Stockroom: Chi, due every day of the two pilot weeks
 > - Brief the night shift, and tell Hoa the date once it is set: An, due _[date]_
 >
 > ## Open questions
