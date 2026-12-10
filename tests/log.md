@@ -90,3 +90,4 @@ The Tokens column gives every token the round's subagents processed, cache reads
 | 1 Dec 2026 | `c2d1d73` | `methods/project-files.md` | 2, depth | Sonnet | 8 of 8 (attempts 2 and 3) | none |  | in the row above |
 | 1 Dec 2026 | `c2d1d73` | `methods/project-files.md` | 3, other models | Haiku | 4 of 4 | none |  | in the row above |
 | 1 Dec 2026 | `c2d1d73` | `methods/project-files.md` | Audit | Opus, second judge | 3 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 11 Dec 2026 | `c2d1d73` | `methods/standards.md` | 1 to 3 | Sonnet, Haiku | Sonnet 20 of 21, Haiku 6 of 7 | S33, attempt 3, rubric line 2: step 4 reads `Count the entries in october.csv, then run tick week.`, two actions in one step. A second judge confirmed it. `standards.md` now says to split such a step. Haiku: S48 has a point with no action or effect, confirmed. |  | 2.63M for 28 writers, 28 judges and 6 audit judges |

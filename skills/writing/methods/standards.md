@@ -78,6 +78,7 @@ Environment: <app version, OS, runtime>
 <What happens: the exact output or count, and how often.>
 ```
 
+- A step with two actions is two steps: `Count the entries, then run tick week` becomes one step to count and one to run.
 - Report what was seen. Guess no cause and propose no fix unless the request gives one.
 
 ## Slides (assertion-evidence)
