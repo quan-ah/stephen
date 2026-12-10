@@ -37,3 +37,21 @@ S3 and S14 have failed on every Haiku attempt so far. S11, S12, S27, S73, S77 an
 - **A template's finer rules:** S3, S14, S19, S21, S46 and S58. The structure is right and one rule of the template is missed.
 - **A command kept without running it:** S26. The skill says to run the test command, and Haiku kept it as written.
 - **A role read into a slot:** S17. The two judges split on whether the approver of invoices is also the approver of the SOP.
+
+## Removed types
+
+A type that fails again after its rule is fixed is taken out of the skill, and the generic template covers it.
+
+### Bug report (Mozilla bug writing guidelines)
+
+At c2d1d73, attempt 3 put two actions in one step (`Count the entries in october.csv, then run tick week.`). The rule then said to split such a step. At 4bf6789, attempt 2 failed the same way (`Run tick week and count its entries.`): two of three judges failed it.
+
+#### S33 Bug report
+
+Prompt: "Write the bug report for tick: `tick export 2026-10 --out october.csv` leaves out entries that end after midnight. Seen on tick 0.4.0, macOS 15, Python 3.12. To reproduce: `tick start \"Late task\" --at 23:50` on 31 Oct, `tick stop --at 00:20`, then the export. The CSV has 41 entries; `tick week` shows 42. The entry started in October, so it belongs in October's export. It happens every time."
+
+Rubric:
+- The title names the fault and the command.
+- Numbered steps to reproduce, one command or action each.
+- Expected and actual results are separate, labelled parts. The version, the OS and the Python version are stated.
+- No cause is guessed and no fix is proposed.

@@ -22,7 +22,6 @@ The skill is built on published methods. A document type is in the skill only wh
 | Open Source Guides, GitHub Docs | CONTRIBUTING.md, SECURITY.md |
 | EPA QA/G-6 | SOP |
 | Postmortem: Google SRE, blameless | Incident postmortem |
-| Mozilla bug writing guidelines | Bug report |
 | Assertion-evidence | Slides |
 | SBI | Feedback, performance review |
 | SBAR | Handover note |
