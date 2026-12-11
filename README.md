@@ -4,7 +4,7 @@
 
 # Stephen
 
-A skill for Claude on the web, Claude Code and other agents that sets how every document is written: the method sets the structure, and the dial sets the depth and tone.
+A skill for Claude on the web, Claude Code and other agents that sets how every document is written: the method sets the structure, and the depth sets how much each part holds.
 
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](.claude-plugin/plugin.json)
 [![Skill](https://img.shields.io/badge/skill-stephen%3Awriting-blue)](skills/writing/SKILL.md)
@@ -21,7 +21,7 @@ A skill for Claude on the web, Claude Code and other agents that sets how every 
 2. In Claude, open **Settings**, then **Plugins**, then **Browse plugins**.
 3. Choose **Add**, then **Upload plugin**, and pick the ZIP.
 
-The skill's check step runs `lint.py`, so code execution must be on. No file lasts between chats on the web: attach your `stephen.local.md` to a chat to use your own rules, and add the corrections Claude gives you to your copy.
+The skill's check step runs `lint.py`, so code execution must be on.
 
 ### Claude Code
 
@@ -34,7 +34,7 @@ Restart Claude Code. The skill appears as `stephen:writing`. Its check step runs
 
 ### Other agents
 
-The skill follows the open [Agent Skills](https://agentskills.io) format. Copy the folder `skills/writing` into the folder your agent reads skills from. The project dial is read from `AGENTS.md` as well as `CLAUDE.md`.
+The skill follows the open [Agent Skills](https://agentskills.io) format. Copy the folder `skills/writing` into the folder your agent reads skills from.
 
 ## Usage
 
@@ -57,11 +57,10 @@ The skill is made and tested for Sonnet, Haiku and cheaper models. Write with So
 ### Features
 
 - **A published method for each document.** Diátaxis for guides, BLUF for email, the Minto Pyramid for a memo, AIDA for a landing page, and more.
-- **A dial for depth and tone.** Three depths (ultra-concise, concise, detailed) and three tones (neutral, warm, confident). Add `style: detailed, warm` to a request, or put the style in a `## Writing` section of a project's CLAUDE.md. The dial never changes the structure. [SKILL.md](skills/writing/SKILL.md) gives each type's default.
+- **A depth for each type.** Three depths (ultra-concise, concise, detailed). Add `style: detailed, warm` to a request to set the depth and the tone. The depth never changes the structure. [SKILL.md](skills/writing/SKILL.md) gives each type's default.
 - **No invented facts.** A detail the request does not give is asked for before the draft, or marked `_[what belongs there]_` in it.
 - **A check for AI tells.** [lint.py](skills/writing/lint.py) flags the phrases and patterns a script can match, and [slop.md](skills/writing/slop.md) lists the ones that need a read. Both follow Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing).
 - **Edits that change only what you ask.** Ask for shorter, longer or warmer and every other line stays as it is. Ask for a review and you get a list of mismatches before any rewrite. [editing.md](skills/writing/editing.md) has the rules.
-- **Your own rules.** Your trade's terms and your corrections go in `~/.claude/stephen.local.md`. The skill reads that file first, and it wins. Another agent can keep the file as `stephen.local.md` in the project.
 
 Writing with the skill takes about 1.6 to 1.8 times the output tokens, and the finished document is about 45% shorter. [Token cost](tests/results.md#writing-with-the-skill-costs-more-output-tokens-and-the-saving-is-in-reading) has the figures.
 

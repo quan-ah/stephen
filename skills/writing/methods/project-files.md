@@ -2,12 +2,6 @@
 
 Each type here follows a standard written for it, named in its heading.
 
-## Contents
-
-- README
-- CLAUDE.md and AGENTS.md
-- CONTRIBUTING.md and SECURITY.md
-
 ## README (Make a README)
 
 ```
@@ -56,26 +50,3 @@ Each type here follows a standard written for it, named in its heading.
 - Per-app CLAUDE.md files hold only that app's rules. Do not repeat the root file.
 - Aim for under 200 lines in a CLAUDE.md. A multi-step procedure, or a rule for one part of the codebase, belongs in a skill or a path-scoped rule: suggest the move in your reply.
 
-## CONTRIBUTING.md and SECURITY.md (Open Source Guides, GitHub Docs) <!-- lint-ok -->
-
-```
-# Contributing
-## Report a bug
-## Set up
-## Run the tests
-## Send a change
-```
-
-- Take every command, path and env var from a file in the repo, written as the file writes it (`python check.py` stays `python check.py`). Add no `cp`, `venv` or `pip` line no file shows.
-- When the repo does not show how to report a bug or how a change is sent, that section reads `_[how to report a bug]_` or `_[how to send a change]_`.
-- No welcome paragraph, linter, CI, code of conduct, branch rule or review rule the files do not show.
-
-```
-# Security
-## Report a vulnerability     (the address, `not in a public issue`, the reply time)
-## Supported versions
-<The bounty line, when the source gives one.>
-```
-
-- Reporting comes first. Each fact is stated once: no version table that repeats the sentence above it.
-- Add no PGP key, disclosure timeline, CVE process, credit or list of what to include.

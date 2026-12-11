@@ -19,7 +19,6 @@ The skill is built on published methods. A document type is in the skill only wh
 | Commit message: Chris Beams | Commit message |
 | Make a README | README |
 | Claude Code docs, agents.md | CLAUDE.md, AGENTS.md |
-| Open Source Guides, GitHub Docs | CONTRIBUTING.md, SECURITY.md |
 | EPA QA/G-6 | SOP |
 | Postmortem: Google SRE, blameless | Incident postmortem |
 | Mozilla bug writing guidelines | Bug report |
@@ -52,8 +51,6 @@ The table lists each method that a template names, with its source. A link went 
 | Make a README | [makeareadme.com](https://www.makeareadme.com/), Danny Guo |
 | Claude Code docs | [Best practices](https://code.claude.com/docs/en/best-practices), Anthropic |
 | agents.md | [agents.md](https://agents.md/) |
-| Open Source Guides | [Starting an open source project](https://opensource.guide/starting-a-project/), GitHub |
-| GitHub Docs | [Adding a security policy to your repository](https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository) |
 | EPA QA/G-6 | [Guidance for preparing standard operating procedures](https://www.epa.gov/sites/default/files/2015-06/documents/g6-final.pdf), US Environmental Protection Agency, 2007 |
 | Postmortem: Google SRE, blameless | [Postmortem culture](https://sre.google/sre-book/postmortem-culture/) and its [example postmortem](https://sre.google/sre-book/example-postmortem/), Google SRE book |
 | Mozilla bug writing guidelines | [Bug writing guidelines](https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html), Mozilla |

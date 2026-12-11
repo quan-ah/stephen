@@ -11,17 +11,6 @@ Source: https://diataxis.fr. Documentation has four modes. Each page serves one 
 
 To place a section, ask (1) is it about doing or knowing? (2) is the reader learning or working? Doing + learning = tutorial, doing + working = how-to, knowing + working = reference, knowing + learning = explanation. A section that lands in another mode moves to that mode's page and leaves a link behind.
 
-## Contents
-
-- Quick guide = tutorial
-- How-to
-- Reference
-- API reference
-- FAQ = reference
-- Explanation
-- User guide = a doc set
-- Types that follow the how-to: staff guide, runbook, upgrade guide
-
 ## Quick guide = tutorial
 
 ```
@@ -36,6 +25,7 @@ Next: [<how-to>](…) · [<reference>](…)
 ```
 
 - Lives under the README's `## Usage` heading, as its first example, when the project has a README; links are relative to that file. Links only pages that exist.
+- Warm: address the reader as "you".
 - Uses the shortest path that works for everyone. Platform differences, install warnings and settings go to how-to pages.
 - Shows output copied from the docs or the app, never invented. Where the output shows it, point out in a few words what to notice (`The total is on the last line`).
 - When the source names the sign of a likely mistake at a step, flag it there in one line (`If the output does not show …, you have probably …`). This is not a second path.
@@ -56,7 +46,7 @@ See also: [<reference page>](…)
 ```
 
 - Keep each command whole, as the source gives it. Never split one command into a base command and an optional flag.
-- One goal per page. Each variation the reader will meet gets one `If …:` line; a new goal gets its own page. A higher dial adds `If …:` lines, never sections.
+- One goal per page. Each variation the reader will meet gets one `If …:` line; a new goal gets its own page. A higher depth adds `If …:` lines, never sections.
 - Links only a page the source names or the project has. No `See also` line otherwise.
 - Assumes the reader can use the app. Never re-teaches syntax; links to the reference instead. A how-to has no table or list of options, flags, exit statuses or messages: a step shows the one command this goal needs, and the reference holds the rest.
 - Has no "How it works", "Background" or "Tips" section. Those belong on explanation or reference pages. A step's result line shows only what the source says the reader sees. When you cut such a section, say in your reply which page it belongs on, and do not restate its content in a step.
@@ -84,7 +74,7 @@ Example response (<status>):
 |---|---|
 ```
 
-Every parameter row fills the Required column with yes or no. The status table has a row for every code, the success code included. Add no field, parameter or status code the source lacks.
+Every parameter row fills the Required column with yes or no. The status table has a row for every code, the success code included.
 
 ## FAQ = reference
 
@@ -118,7 +108,11 @@ Use these four headings as written. The README is the landing page. It holds the
 
 ## Types that follow the how-to
 
-A staff guide, a runbook and an upgrade guide are how-tos. Each has its own template below, which stands in place of the how-to layout: its headings and labelled lines are part of it. The other rules of "How-to" above still hold: whole commands, links only to pages that exist, and no "How it works", "Background" or "Tips" section.
+A runbook, an upgrade guide and a staff guide are how-tos: the rules of "How-to" above hold for each, with one command or action per numbered step, in the source's order.
+
+- **Runbook:** the title is `# Runbook: <the alert or symptom, word for word>`. A command the source ties to a condition is its own numbered step that starts with `If <condition>:`, never a bare step every reader runs; a fork gets a step for each side. It ends with `Fixed when: <the sign, with its time limit>.` and `If not fixed: <whom to call, with the number>.` Add no branch for a case the source does not cover.
+- **Upgrade guide:** the title is `# How to upgrade <product> from <old> to <new>`. `Breaking change: <what now behaves differently, in full>.` comes before step 1, and step 1 is the backup. The last step is the command that confirms it, with its output. A `## Roll back` section follows, with its own numbered steps.
+- **Staff guide:** its own template below, which stands in place of the how-to layout.
 
 ### Staff guide
 
@@ -151,42 +145,3 @@ You need:
 - A guide that covers several tasks gets one `## Part` per task, with that part's steps and its check as `###` headings. Each part fills the whole template (You need, Step, Check); only the Need help section is shared. A second task the source covers, such as cancelling, is a part, not a step. Each Check follows its own task's steps.
 - A warning goes in the step it applies to. The template has no "Note" or "Remember" boxes.
 
-### Runbook
-
-A how-to for one alert. Its own parts are the title, `Fixed when` and `If not fixed`.
-
-```
-# Runbook: <the alert or symptom, word for word>
-
-1. Run `<command>`.
-2. If <what you see>: run `<command>`.
-3. If <the other case>: run `<command>`.
-
-Fixed when: <the sign, with its time limit>.
-If not fixed: <whom to call, with the number>.
-```
-
-- One command per numbered step, in the source's order. A command the source ties to a condition is its own numbered step that starts with `If <condition>:`, so a reader the condition does not fit skips it. It is never a bare step that every reader runs, and never a line tucked under another step. A fork gets a step for each side (`If it is not running: …`, `If it is running: …`).
-- Add no cause, no branch for a case the source does not cover, and no command or follow-up task.
-
-### Upgrade guide
-
-A how-to for one upgrade. Its own parts are the breaking change and the rollback.
-
-```
-# How to upgrade <product> from <old> to <new>
-
-Breaking change: <what now behaves differently, in full>.
-
-1. <Back up: the command or the file to copy>
-2. <one command>
-N. <the command that confirms it>
-   <its output>
-
-## Roll back
-1. <one command or action>
-```
-
-- The breaking change is stated in full before step 1.
-- One command or action per numbered step, in the steps and in the rollback.
-- Add no flag, command or warning the source lacks.

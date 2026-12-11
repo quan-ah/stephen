@@ -2,7 +2,7 @@
   "name": "stephen",
   "displayName": "Stephen",
   "version": "1.0.0",
-  "description": "How Claude writes documents: the method sets the structure, the dial sets the depth and tone.",
+  "description": "How Claude writes documents: the method sets the structure, the depth sets how much each part holds.",
   "license": "MIT",
   "author": { "name": "Quanah" },
   "repository": "https://github.com/quan-ah/stephen"

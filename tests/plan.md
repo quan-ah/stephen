@@ -17,7 +17,7 @@ You have a clean working tree at the commit to test, and the section order in [s
 11. Audit: a second fresh Opus subagent, which has not seen the first verdict, judges every failed output and a random 15% of the passed ones. Log the audit as its own row.
 12. Mark the section approved in `tests/log.md` when all three Sonnet attempts of every scenario passed and the audit agrees. Then go back to step 4.
 13. After the last section, run S23: each of its prompts once on each model through the headless CLI, with the plugin installed at the tested commit.
-14. Write one output with no writing skill, on each model, for each scenario whose prompt or rubric changed since its baseline. The baseline covers S1, S4, S5, S6, S7, S8, S14, S19, S24, S27, S32, S39, S41, S45, S47, S48, S57, S78, S90, S94 and S97. Write it with a headless `claude -p` session in a scratch git project outside this repo, with the Skill tool turned off and `tests/fixtures` copied in. Save each as `S<n>-<model>-without.md`, judge it as in steps 6 and 7, and log it.
+14. Write one output with no writing skill, on each model, for each scenario whose prompt or rubric changed since its baseline. The baseline covers S1, S4, S5, S6, S7, S8, S14, S19, S24, S27, S32, S39, S41, S45, S47, S48, S57, S78, S94 and S97. Write it with a headless `claude -p` session in a scratch git project outside this repo, with the Skill tool turned off and `tests/fixtures` copied in. Save each as `S<n>-<model>-without.md`, judge it as in steps 6 and 7, and log it.
 15. Write the totals from `tests/log.md` into [results.md](results.md).
 16. Replace the pairs in [examples.md](examples.md) from `tests/runs/<commit>/`, then delete the folder.
 
