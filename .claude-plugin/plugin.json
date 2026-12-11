@@ -1,7 +1,7 @@
 {
   "name": "stephen",
   "displayName": "Stephen",
-  "version": "1.0.2",
+  "version": "1.0.0",
   "description": "How Claude writes documents: the method sets the structure, the dial sets the depth and tone.",
   "license": "MIT",
   "author": { "name": "Quanah" },
