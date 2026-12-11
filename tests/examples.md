@@ -1,10 +1,10 @@
 # Example outputs, with and without the skill
 
-<sub>Last run: 30 Nov 2026.</sub>
+<sub>Last run: 30 Nov to 11 Dec 2026.</sub>
 
-Four of the test scenarios, each with the same prompt run twice on the same model: once with no writing skill and once with `stephen:writing`. The outputs are unedited, apart from the bold. Each pair is the first attempt with the skill and the one output without it. All four are on Sonnet. The output with the skill is from the last run and the one without it is from an earlier run the same day.
+Four of the test scenarios, each with the same prompt written twice on Sonnet: once with no writing skill and once with `stephen:writing`. The outputs are unedited, apart from the bold. Each pair is the first attempt with the skill, from its section's approved run, and the one output without it, from the same run.
 
-In each output written without the skill, **bold** marks a tell. The list under it names each one. A tell is on the list because a rubric judge failed it, it is a row in `skills/writing/slop.md`, or it says something the prompt does not give. `lint.py` reports nothing on any of these eight outputs.
+In each output written without the skill, **bold** marks a tell. The list under it names each one. A tell is on the list because a rubric judge failed it, `lint.py` reports it, it is a row in `skills/writing/slop.md`, or it says something the prompt does not give. The writer without the skill also kept bold labels of its own; those are taken out here, so that bold means a tell.
 
 The scenarios and rubrics are in [scenarios.md](scenarios.md), and the run's totals are in [results.md](results.md).
 
@@ -16,41 +16,43 @@ Prompt:
 
 ### Without the skill
 
-> Subject: Overdue invoice INV-2026-041, USD 8,450.00: payment date needed by Friday 13 November
+> Subject: Overdue invoice INV-2026-041 (USD 8,450.00): payment date needed by Friday 13 November
 >
 > Dear Ms. Carter,
 >
-> Invoice INV-2026-041 for USD 8,450.00 is still unpaid. We issued it on 2026-09-15 for the September maintenance visit, on payment terms of 30 days, so it fell due on 2026-10-15. We sent two reminders and have had no reply to either.
+> I am writing about invoice INV-2026-041 for USD 8,450.00, which is still unpaid. We issued it on 15 September 2026 for the September maintenance visit. It was due 30 days later, on 15 October 2026.
 >
-> **Please confirm the date on which you will pay this invoice by Friday 2026-11-13.**
+> We sent two earlier reminders and have not had a reply. **I would be grateful if you could confirm** a payment date by Friday, 13 November 2026.
 >
-> I have attached the signed work order again, **so you have the approval for the visit to hand. If anything is holding the invoice up, such as a missing purchase order number or an approval that is still open, tell me what it is and I will help clear it.**
+> I have attached the signed work order again **so you have it with the invoice**. If something is holding up payment, **such as a missing purchase order number, an approval, or a query on the invoice**, please tell me what it is and **I will sort it out right away**.
+>
+> **If payment has already been sent, please send me the remittance details so I can match it on our side.**
 >
 > **Thank you for your help.**
 >
 > Kind regards,
 >
 > [Your name]<br> <!-- lint-ok -->
-> [Your title], [Your company]<br> <!-- lint-ok -->
-> **[Phone]**
+> [Your title, company]<br> <!-- lint-ok -->
+> [Phone / email] <!-- lint-ok -->
 >
-> **Attachment: Signed work order (September maintenance visit)**
+> Attachment: Signed work order (September maintenance visit)
 
 Tells:
 
-- **The ask comes second:** the subject carries it, so the judge passed the line, but the body gives the background first and the request in its second paragraph.
-- **Invented reasons:** "a missing purchase order number" and "an approval that is still open" are not in the prompt.
-- **An offer the prompt does not make:** "I will help clear it".
-- **Padding:** a reason for the attachment, a thanks line, a phone placeholder nobody asked for, and the attachment named twice.
+- **A feeling word:** "I would be grateful", which the rubric's neutral line fails.
+- **Invented reasons and offers:** the purchase order number, the approval, the query, "I will sort it out" and the remittance paragraph are not in the prompt.
+- **Padding:** a reason for the attachment, a thanks line, and the attachment named twice.
+- **Unfilled placeholders:** `lint.py` reports `[Your name]` and the title line.
 
 ### With the skill
 
-> Subject: Payment date for INV-2026-041, by 13 Nov 2026
+> Subject: Payment date for invoice INV-2026-041, by 13 Nov 2026
 >
 > Dear Ms. Carter,
 >
-> Please confirm the payment date for invoice INV-2026-041 by Friday, 13 Nov 2026.<br>
-> The invoice is still unpaid, and our two earlier reminders had no reply.
+> Please give me a payment date for invoice INV-2026-041 by Friday 13 Nov 2026.<br>
+> The invoice is unpaid, and two earlier reminders had no reply.
 >
 > - Amount: USD 8,450.00
 > - Issued: 15 Sep 2026, for the September maintenance visit
@@ -64,29 +66,54 @@ Tells:
 
 The method is BLUF: the ask and its date are the subject and the first line. What the prompt does not give is marked `_[…]_`.
 
-## Team chat message (S86, Sonnet)
+## Handover note (S41, Sonnet)
 
 Prompt:
 
-> Write the message for the #ops channel on Slack: the Stockroom daily report moves from 08:00 to 07:30 from Monday 7 Dec 2026, because the warehouse shift now starts at 07:45. Team leads must check that their morning filters still work, and tell An by Friday 4 Dec 2026 if something breaks.
+> Write my handover note for Binh, who covers the Stockroom rollout while I am away from 1 to 12 Dec 2026. Order import is migrated for 12 product lines; 3 are left (paints, fixings, tools). The daily report switches to Stockroom on 1 Dec. Finance still owes the cost-centre codes: chase Ms. Lan, who promised them for 2 Dec; the purchasing module cannot go live without them. The training handout is on the shared drive under Stockroom/Training. Binh can decide anything about training dates alone; any change to a go-live date goes to the director first. I cannot be reached.
 
 ### Without the skill
 
-> The Stockroom daily report moves from 08:00 to 07:30, starting Monday 7 Dec 2026. The warehouse shift now starts at 07:45, **so the report will be ready before it.**
+> # Stockroom rollout: handover for Binh
 >
-> Team leads: please check that your morning filters still work **with the new time**. If something breaks, tell An by Friday 4 Dec 2026.
+> You cover the Stockroom rollout while I am away, 1 to 12 Dec 2026. I cannot be reached in that time, **so please don't wait on me for answers**.
+>
+> **## Where things stand**
+>
+> - Order import: migrated for 12 product lines. 3 are left: paints, fixings and tools.
+> - Daily report: switches to Stockroom on 1 Dec.
+> - Purchasing module: cannot go live until Finance sends the cost-centre codes.
+>
+> **## What needs you**
+>
+> Chase Ms. Lan in Finance for the cost-centre codes. Finance still owes them. She promised them for 2 Dec. Without them the purchasing module cannot go live.
+>
+> ## Decisions
+>
+> - Training dates: yours to decide alone. **You don't need to ask anyone.**
+> - Go-live dates: if any go-live date has to change, go to the director first. **Do not change one yourself. This includes purchasing, if the codes arrive late.**
+>
+> ## Where to find things
+>
+> - Training handout: shared drive, under Stockroom/Training.
 
 Tells:
 
-- A consequence the prompt does not state, added to the reason.
-- Three words that repeat what the first sentence said.
-
-The judge passed this output on every rubric line. A short message leaves little to cut: the version with the skill is 12 words shorter.
+- **No SBAR labels:** the headings are the writer's own, so the judge failed the four labels and the order of the actions.
+- **Additions:** "don't wait on me", "You don't need to ask anyone" and the purchasing example are not in the prompt.
 
 ### With the skill
 
-> The Stockroom daily report moves from 08:00 to 07:30 from Monday 7 Dec 2026, because the warehouse shift now starts at 07:45.<br>
-> Team leads: check that your morning filters still work. If something breaks, tell An by Friday 4 Dec 2026.
+> # Handover: Stockroom rollout, 1 to 12 Dec 2026, for Binh
+>
+> Situation: You cover the Stockroom rollout while I am away. The order import is migrated for 12 product lines.<br>
+> Background: The daily report switches to Stockroom on 1 Dec. The training handout is on the shared drive under Stockroom/Training.<br>
+> Assessment: 3 product lines are left to migrate: paints, fixings and tools. The purchasing module cannot go live without the cost-centre codes, which Finance still owes. Ms. Lan promised them for 2 Dec.<br>
+> Recommendation: Chase Ms. Lan for the cost-centre codes first; she promised them for 2 Dec. You may decide anything about training dates alone. Send any change to a go-live date to the director first.
+>
+> I cannot be reached from 1 to 12 Dec 2026.
+
+The method is SBAR: Situation, Background, Assessment and Recommendation, with the most urgent action first.
 
 ## CONTRIBUTING.md (S90, Sonnet)
 
@@ -98,60 +125,80 @@ Prompt:
 
 > # Contributing to SiteCheck
 >
-> **SiteCheck checks a list of URLs on a timer and posts to Slack when one is down. It is a small Python program with no third-party dependencies. This page covers how to run it, test it and change it.**
+> SiteCheck is an uptime checker. It requests each configured URL on a schedule and posts to Slack when a site is down. **Thanks for helping out.**
 >
-> ## Set up
+> ## Project layout
 >
-> 1. Copy `.env.example` to `.env` and fill in the values. `SITECHECK_TARGETS` is the one you need: a comma-separated list of URLs.
-> 2. Leave `SLACK_WEBHOOK_URL` empty to turn alerts off while you work.
+> | File | Purpose |
+> | --- | --- |
+> | `check.py` | Entry point. `check_site(url, timeout)` runs one check, `notify(webhook, url)` posts the Slack alert, `main()` loops over the targets. |
+> | `config.py` | `load_config()` reads all settings from environment variables. |
+> | `tests/test_check.py` | Unit tests (`unittest`). |
+> | `Dockerfile`, `docker-compose.yml` | Container build and run (`python:3.12-slim`, runs `python check.py`). |
+> | `.env.example` | Template for the environment variables below. |
 >
-> The Docker image uses Python 3.12, so keep your changes working there.
+> The code uses only the Python standard library. Ask before adding a dependency.
 >
-> ## Run it
+> ## Setup
 >
-> With Docker, which reads `.env`:
+> 1. Copy `.env.example` to `.env`.
+> 2. Fill in the values. All settings come from environment variables:
 >
-> ```
+>    | Variable | Default | Meaning |
+>    | --- | --- | --- |
+>    | `SITECHECK_TARGETS` | _(empty)_ | Comma-separated URLs to check |
+>    | `SITECHECK_INTERVAL` | `300` | Seconds between runs |
+>    | `SITECHECK_TIMEOUT` | `10` | Seconds before one check gives up |
+>    | `SLACK_WEBHOOK_URL` | _(empty)_ | Slack incoming webhook. Leave empty to turn alerts off |
+>    | `PORT` | `8080` | Port of the status page |
+>
+> **Never commit `.env`.** <!-- lint-ok -->
+>
+> ## Running
+>
+> With Docker (Compose reads `.env`):
+>
+> ```sh
 > docker compose up -d
 > ```
 >
-> Without Docker, export the settings in your shell first. `check.py` reads environment variables and does not load `.env` itself.
+> Without Docker:
 >
+> ```sh
+> python check.py
 > ```
-> python3 check.py
-> ```
 >
-> ## Run the tests
+> `config.py` reads `os.environ` only and does not load `.env`, so export the variables in your shell first.
 >
-> From the repository root:
+> ## Tests
 >
-> ```
+> From the project root:
+>
+> ```sh
 > python3 -m unittest discover -s tests
 > ```
 >
-> This runs one test today. A plain `python3 -m unittest` finds no tests, so use the command above. Tests import from `check`, which is why they run from the root.
+> Run from the root because `tests/test_check.py` imports `check` directly. The existing test checks that an unreachable address (`http://127.0.0.1:9`) counts as down, so it needs no network access. Add tests next to it in `tests/`.
 >
-> ## **Where things are**
+> **## Known gaps**
 >
-> - `config.py`: `load_config()` reads every setting from the environment.
-> - `check.py`: `check_site()` makes one check and returns `True` below HTTP 400. `notify()` posts the Slack alert. `main()` loops over the targets and sleeps for `SITECHECK_INTERVAL` seconds.
-> - `tests/test_check.py`: the tests, written with `unittest`.
+> Things a contributor will run into that the files here do not (yet) back up:
 >
-> `PORT` is read in `config.py` and published in `docker-compose.yml`, but nothing in `check.py` serves a status page today.
+> - **Status page.** `README.md`, `.env.example` and the Compose port mapping (`8080:8080`) refer to a status page, but nothing in `check.py` or `config.py` serves one or reads the `port` setting.
+> - **`./data` volume.** `docker-compose.yml` mounts `./data` at `/data`, but no code reads or writes it.
+> - **Formatting and linting.** `AGENTS.md` and `CLAUDE.md` mention `make fmt` and `make lint`, but this directory has no Makefile, so no formatter or linter is configured here.
+> - **Retries.** `check_site()` makes a single attempt. There is no retry logic.
 >
-> ## Rules
+> ## License
 >
-> - Never commit `.env`. `.env.example` is the template and holds no secrets.
-> - **Ask before adding a dependency. The code uses only the Python standard library.**
-> - When you add a setting, read it in `load_config()` and add it to `.env.example` with a one-line comment, as the existing ones have.
-> - **When you change how a check or an alert behaves, add a test to `tests/` in the style of `test_check.py`.**
+> MIT. See `LICENSE`.
 
 Tells:
 
-- No section for reporting a bug or for sending a change, and no marker where the files show neither. The rubric asks for both.
-- An opening paragraph that says what the project is and then what the page covers.
-- A tour of the code, which a contributing guide does not carry.
-- Two rules the files do not show: ask before adding a dependency, and add a test with each change.
+- **A thanks line:** "Thanks for helping out", which the rubric fails.
+- **Two sections missing:** there is no way to report a bug or send a change, not even as a marker.
+- **A label above a heading:** `lint.py` reports the bold "Never commit `.env`." line above `## Running`.
+- **A section the template lacks:** "Known gaps" lists faults of the fixture, not how to contribute.
 
 ### With the skill
 
@@ -163,16 +210,21 @@ Tells:
 >
 > ## Set up
 >
-> 1. Copy `.env.example` to `.env`. Never commit `.env`.
-> 2. In `.env`, set `SITECHECK_TARGETS` to the comma-separated URLs to check.
-> 3. Set `SLACK_WEBHOOK_URL` to a Slack incoming webhook, or leave it empty to turn alerts off.
-> 4. Start the service with `docker compose up -d`.
+> Copy `.env.example` to `.env` and set the variables in it. `SITECHECK_TARGETS` lists the URLs to check. Leave `SLACK_WEBHOOK_URL` empty to turn alerts off. Never commit `.env`.
 >
-> To run without Docker, set the same variables in your environment and run `python check.py`. The code imports only the Python standard library, so there is nothing to install.
+> Start the checker with Docker:
+>
+> ```
+> docker compose up -d
+> ```
+>
+> To run it without Docker, set the same variables in your environment and run:
+>
+> ```
+> python check.py
+> ```
 >
 > ## Run the tests
->
-> From the project root:
 >
 > ```
 > python3 -m unittest discover -s tests
@@ -181,8 +233,8 @@ Tells:
 > ## Send a change
 >
 > _[how to send a change]_
->
-> Ask before adding a dependency.
+
+The four sections of the template, in its order. The fixture shows no way to report a bug or send a change, so those two are markers.
 
 ## Meeting notes from a transcript (S94, Sonnet)
 
@@ -194,34 +246,35 @@ Prompt:
 
 > # Stockroom pilot planning call: meeting notes
 >
-> **Date:** 26 Nov 2026<br>
-> **Present:** Hoa (operations), An (warehouse), Chi (stock control), Binh (IT)
+> Date: 26 Nov 2026<br>
+> Attendees: Hoa (operations), An (warehouse), Chi (stock control), Binh (IT)
 >
 > ## Decisions
 >
-> - **Pilot start:** Monday 7 Dec. **Hoa proposed Monday 30 Nov, but that is stock count week and An's team cannot do both. The count ends Friday 4 Dec. An agreed to 7 Dec.**
-> - **Excel report:** Keep it running for the two weeks of the pilot and compare it with Stockroom every day. **Hoa wanted to stop it. Chi argued to keep it, because there would be nothing to compare with if Stockroom is wrong.**
+> - Pilot start: Monday 7 Dec 2026. **Hoa first proposed Monday 30 Nov, but that is stock count week, which finishes Friday 4 Dec, and An's team cannot do both. Hoa and An agreed on 7 Dec.**
+> - Excel report stays for the two weeks of the pilot. **Hoa would have stopped it. Chi argued for keeping it, because if Stockroom is wrong there is nothing to compare against. Hoa agreed.** The two are compared every day.
 >
-> ## Facts
->
-> - 14 items have no cost-centre code, and Stockroom will not report them. **Chi estimated 40. Binh ran the query that morning and found 14, and Chi accepted that figure.**
-> - The team leads need 6 logins.
->
-> ## Actions
+> ## Action items
 >
 > | Owner | Action | Due |
 > |---|---|---|
-> | Binh | Create the 6 team-lead logins | Wed 2 Dec |
-> | Chi | Fix the 14 items with no cost-centre code by hand | Thu 3 Dec |
-> | Chi | Compare the Excel report with Stockroom every day | Daily during the pilot, from Mon 7 Dec |
-> | An | Brief the night shift, then tell Hoa the date | Briefing date not set |
-> | Binh | Tell facilities the coffee machine on the IT floor is broken | Not set |
+> | Binh | Create the 6 logins for the team leads | Wed 2 Dec |
+> | Chi | Fix by hand the 14 items with no cost-centre code, which Stockroom will not report | Thu 3 Dec |
+> | Chi | Compare the Stockroom and Excel reports every day of the pilot | Daily, from 7 Dec |
+> | An | Brief the night shift, then tell Hoa the date | Date not set |
+> | Binh | Tell facilities the coffee machine on Binh's floor is broken (off-agenda, assigned by Hoa) | Not set |
+>
+> ## Notes
+>
+> - **Chi first estimated about 40 items without a cost-centre code. Binh ran the query that morning and found 14, and that figure is the one used above.**
+>
+> ## Open items
+>
+> - Night shift briefing date: An to confirm with Hoa.
 
 Tells:
 
-- The discussion retold inside each decision: who proposed, who argued and who agreed. The judge failed the notes for it.
-- A figure the meeting had already corrected, told again with both values.
-- A facts section whose two items are both in the actions.
+- **Who said what:** the decisions retell who proposed and who argued, and a Notes section retells an exchange. The rubric asks for decisions and actions only.
 
 ### With the skill
 
@@ -234,11 +287,13 @@ Tells:
 >
 > ## Actions
 >
-> - Create the 6 team-lead logins: Binh, due Wednesday 2 Dec
-> - Fix the 14 items with no cost-centre code by hand, before the pilot starts: Chi, due Thursday 3 Dec
-> - Compare the Excel report with Stockroom: Chi, due every day of the two pilot weeks
+> - Create 6 logins for the team leads: Binh, due Wednesday 2 Dec 2026
+> - Fix the 14 items with no cost-centre code by hand: Chi, due Thursday 3 Dec 2026
+> - Compare the Excel report with Stockroom every day of the pilot: Chi, due every day from Monday 7 Dec 2026
 > - Brief the night shift, and tell Hoa the date once it is set: An, due _[date]_
 >
 > ## Open questions
 >
 > None.
+
+The method is BLUF: decisions, then actions with an owner and a date each, then open questions.

@@ -50,7 +50,7 @@ Next: [document types](docs/document-types.md) · [example outputs](tests/exampl
 
 ## Which model to use
 
-The skill is made and tested for Sonnet, Haiku and cheaper models. Write with Sonnet: every test scenario passes three attempts of three on it. Haiku gets the structure right and misses one fine rule of a template in about one document in nine. Opus is not tested. [Test results](tests/results.md) has the figures.
+The skill is made and tested for Sonnet, Haiku and cheaper models. Write with Sonnet: every test scenario passes three attempts of three on it. Haiku gets the structure right and misses one rule of a template in about one document in eight. Opus is not tested. [Test results](tests/results.md) has the figures.
 
 ## Features
 
@@ -62,13 +62,13 @@ The skill is made and tested for Sonnet, Haiku and cheaper models. Write with So
 - **Your own rules.** Your trade's terms and your corrections go in `~/.claude/stephen.local.md`. The skill reads that file first, and it wins. Another agent can keep the file as `stephen.local.md` in the project.
 - **No other plugin needed.** When another skill has already set a document's structure, such as [impeccable](https://github.com/pbakaus/impeccable) for the text of an interface or [superpowers](https://github.com/obra/superpowers) for an implementation plan, Stephen keeps that structure and checks the prose.
 
-Writing with the skill takes about twice the output tokens, and the finished document is about half as long. [Test results](tests/results.md#token-cost) has the figures.
+Writing with the skill takes about 1.6 to 1.8 times the output tokens, and the finished document is about 45% shorter. [Test results](tests/results.md#token-cost) has the figures.
 
 ## Docs
 
 - [Document types](docs/document-types.md): every type the skill writes, with its method and the method's source.
 - [Departures from the sources](docs/deviations.md): every place a template says more or less than its source, and why.
-- [Example outputs](tests/examples.md): six scenarios written with and without the skill, with each tell marked.
+- [Example outputs](tests/examples.md): four scenarios written with and without the skill, with each tell marked.
 - [Test results](tests/results.md): all 74 scenarios pass three attempts of three on Sonnet, with the totals for Haiku, which model to use and the limits of the run.
 - [Run the full test](tests/plan.md): the rounds that approve a section, and how each run is logged.
 - [Test scenarios](tests/scenarios.md): each prompt with its rubric.
@@ -86,4 +86,4 @@ Writing with the skill takes about twice the output tokens, and the finished doc
 
 [MIT](LICENSE).
 
-<sub>Last test run: 30 Nov 2026.</sub>
+<sub>Last test run: 30 Nov to 11 Dec 2026.</sub>
