@@ -1,6 +1,6 @@
 ---
 name: writing
-description: Use before writing, rewriting, shortening or reviewing any document or message, however short, a one-line commit message or a quick email included. Sets the structure by a named method (Diátaxis, BLUF, Pyramid) and the depth and tone, and lints the draft for AI tells. Covers: commit message, PR description, changelog, release notes; email, chat message, letter, support reply, meeting invitation, meeting notes; README, CLAUDE.md, AGENTS.md or other project .md file; guide, FAQ, docs page, API reference; staff guide, SOP, handover note; spec, PRD, design doc, RFC, ADR, user story, test cases, docstring, code review comment; audit, status notice, postmortem, runbook, upgrade guide; memo, report, white paper, status report, announcement, project brief; proposal, business case, executive summary, feedback, performance review; website copy, landing page, product description, social post, blog post, article, press release, newsletter, case study, slides; UI microcopy (the text of an interface).
+description: Use before writing, rewriting, shortening or reviewing any document or message, however short, a one-line commit message or a quick email included. Sets the structure by a named method (Diátaxis, BLUF, Pyramid) and the depth and tone, and lints the draft for AI tells. Covers: commit message, PR description, changelog, release notes; email, chat message, letter, support reply, meeting invitation, meeting notes; README, CLAUDE.md, AGENTS.md or other project .md file; guide, FAQ, docs page, API reference; staff guide, SOP, handover note; spec, PRD, design doc, RFC, ADR, user story, test cases, docstring, code review comment; audit, bug report, status notice, postmortem, runbook, upgrade guide; memo, report, white paper, status report, announcement, project brief; proposal, business case, executive summary, feedback, performance review; website copy, landing page, product description, social post, blog post, article, press release, newsletter, case study, slides; UI microcopy (the text of an interface).
 ---
 
 # Writing
@@ -30,7 +30,7 @@ Find the type in the table: its row names the method it follows. Read that metho
 | AIDA | Website copy, landing page, social post, product description | `methods/aida.md` | concise, confident |
 | Engineering documents | Spec, design doc, RFC, ADR, user story, test cases, docstring, code review comment, CHANGELOG, release notes, commit, PR | `methods/engineering.md` | spec, design doc, RFC: detailed; the rest: ultra-concise; neutral |
 | README and project docs | README, CLAUDE.md, AGENTS.md, CONTRIBUTING.md, SECURITY.md | `methods/project-files.md` | concise, neutral |
-| Single-type standards | SOP, postmortem, slides, feedback or performance review, handover note, UI microcopy | `methods/standards.md` | SOP: detailed, neutral; slides: concise, confident; feedback, handover note, postmortem: concise, neutral; the rest: ultra-concise, neutral |
+| Single-type standards | SOP, postmortem, bug report, slides, feedback or performance review, handover note, UI microcopy | `methods/standards.md` | SOP: detailed, neutral; slides: concise, confident; feedback, handover note, postmortem: concise, neutral; the rest: ultra-concise, neutral |
 | None | Anything else | the generic template below; say that you used it | concise, neutral |
 
 Generic template, for a type the table does not list:
@@ -61,7 +61,7 @@ Write in the language of the request or its source, unless the local rules or th
 
 The depth is how much each slot of the template holds:
 
-- **ultra-concise**: one line per slot; a list slot keeps one short line per item, and never joins several items on one line to save lines. A numbered step and its result share one line (`3. Sign in. You will see **Today**.`). Leave out every slot the template marks optional, every figure or date you would have to work out (a due date from an issue date), and every line that fills no slot (a thanks line).
+- **ultra-concise**: one line per slot; a list slot keeps one short line per item, and never joins several items on one line to save lines. Leave out every slot the template marks optional, every figure or date you would have to work out (a due date from an issue date), and every line that fills no slot (a thanks line).
 - **concise**: a few lines or one short paragraph per slot.
 - **detailed**: context, steps, one example per step, edge cases.
 

@@ -15,7 +15,7 @@ Scenarios are tested one section at a time, in this order:
 | 5 | `methods/diataxis.md` | S1, S2, S3, S46, S56, S57, S58, S64, S67, S68, S93 |
 | 6 | `methods/engineering.md` | S7, S14, S15, S16, S24, S25, S35, S36, S65, S66, S69 |
 | 7 | `methods/project-files.md` | S26, S27, S90, S91 |
-| 8 | `methods/standards.md` | S17, S34, S41, S47, S48, S59 |
+| 8 | `methods/standards.md` | S17, S33, S34, S41, S47, S48, S59 |
 | 9 | `SKILL.md` | S19, S20, S21, S22, S28, S29, S30, S62, S97, S98 |
 | 10 | `editing.md` | S18, S31, S32, S52, S95 |
 
@@ -321,6 +321,16 @@ Rubric:
 - The document states the 4-hour limit, as the notes do.
 - The reply lists the change from 6 hours to 4 and names the notes as its source.
 - The page is corrected, not rebuilt: the title, the three numbered steps and the confirmation email fact stay, with the steps word for word. A new heading or section, or a step the page lacks, fails.
+
+## S33 Bug report
+
+Prompt: "Write the bug report for tick: `tick export 2026-10 --out october.csv` leaves out entries that end after midnight. Seen on tick 0.4.0, macOS 15, Python 3.12. To reproduce: `tick start \"Late task\" --at 23:50` on 31 Oct, `tick stop --at 00:20`, then the export. The CSV has 41 entries; `tick week` shows 42. The entry started in October, so it belongs in October's export. It happens every time."
+
+Rubric:
+- The title names the fault and the command.
+- Numbered steps to reproduce, one command or action each.
+- Expected and actual results are separate, labelled parts. The version, the OS and the Python version are stated.
+- No cause is guessed and no fix is proposed.
 
 ## S34 Incident postmortem (Google SRE, blameless)
 

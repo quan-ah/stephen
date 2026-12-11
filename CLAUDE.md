@@ -5,7 +5,7 @@ Rules for changing the `writing` skill. They hold for every edit to `skills/writ
 ## Publish only what passes
 
 - A document type is published when its scenario is approved, as "Test before you approve" defines. Published means it is named in the skill's description, the type table in `SKILL.md`, a method file and `docs/document-types.md`.
-- When a type fails, fix its rule and run it again. When it still fails, remove the type from all four places and move its scenario to `tests/failed-cases.md`. The generic template then covers it.
+- When a type fails, fix its rule and run it again. When it still fails after a second fix, remove the type from all four places and move its scenario to `tests/failed-cases.md`. The generic template then covers it.
 - `tests/scenarios.md` and `docs/document-types.md` list no scenario or type the skill fails.
 
 ## Use published methods only

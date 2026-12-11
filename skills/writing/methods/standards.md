@@ -6,6 +6,7 @@ Each type here follows a standard written for that one type.
 
 - SOP
 - Incident postmortem
+- Bug report
 - Slides
 - Feedback or performance review
 - Handover note
@@ -58,6 +59,27 @@ For a procedure that named roles must follow every time, and that leaves records
 - The summary states the duration and the impact with their figures, even though Impact repeats them.
 - Blameless: say what the release, the system or the process did. A person's name appears only as an action owner.
 - These sections and no others, in this order. An optional section appears only when the source states its content. Add no lesson, contributing factor or action the source does not give.
+
+## Bug report (Mozilla bug writing guidelines)
+
+```
+# <The fault in about 10 words, with the command or screen: the problem, not a solution>
+
+Environment: <app version, OS, runtime>
+
+## Steps to reproduce
+1. <one command or action>
+2. …
+
+## Expected
+<What should happen, with the reporter's reason if they give one.>
+
+## Actual
+<What happens: the exact output or count, and how often.>
+```
+
+- A step is one command or one action, and nothing more. Reading or counting the output is not part of a step and not a step of its own: `Run tick week and count its entries` becomes `Run tick week`, and Expected and Actual give the count.
+- Report what was seen. Guess no cause and propose no fix unless the request gives one.
 
 ## Slides (assertion-evidence)
 
