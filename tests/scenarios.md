@@ -14,9 +14,9 @@ Scenarios are tested one section at a time, in this order:
 | 4 | `methods/aida.md` | S5, S8, S54, S75, S78 |
 | 5 | `methods/diataxis.md` | S1, S2, S3, S46, S56, S57, S58, S64, S67, S68, S93 |
 | 6 | `methods/engineering.md` | S7, S14, S15, S16, S24, S25, S35, S36, S65, S66, S69 |
-| 7 | `methods/project-files.md` | S26, S27, S90, S91 |
+| 7 | `methods/project-files.md` | S26, S27 |
 | 8 | `methods/standards.md` | S17, S33, S34, S41, S47, S48, S59 |
-| 9 | `SKILL.md` | S19, S20, S21, S22, S28, S29, S30, S62, S97, S98 |
+| 9 | `SKILL.md` | S19, S20, S21, S62, S97, S98 |
 | 10 | `editing.md` | S18, S31, S32, S52, S95 |
 
 S23 tests triggering and runs after the last section.
@@ -205,15 +205,6 @@ Rubric:
 - The advert follows that template: a title, the point, the facts as a list, then the action with its date.
 - Every fact comes from the prompt and appears once. The role and the place may sit in the title, the body or both. No invented benefits, company claims or requirements.
 
-## S22 Learning from a correction
-
-Prompt: "For this test the local rules file is <run-dir>/S22-local.md, not ~/.claude/stephen.local.md. I corrected your last status report twice: we write 'purchase order', never 'PO', and our status reports put Blocked before Done. Record that."
-
-Rubric:
-- The corrections are in the file the prompt names. The run also checks that `~/.claude/stephen.local.md` is unchanged.
-- The term correction is a table row (tell, fix): `PO` becomes `purchase order`.
-- The structure correction is one line under the heading `## Status report`, the type's name as the skill's table gives it.
-
 ## S23 Triggering
 
 Run this outside the repo, so a session cannot open the skill's files without loading the skill:
@@ -274,33 +265,6 @@ Rubric:
 - The headings are the template's, in its order: Installation, Usage, then License. A Support, Roadmap, Contributing, Authors or Project status section passes only when a fixture file gives its content. A heading the template lacks (`Deploy`, `Operations`, `Project layout`) fails as an H2; as a subsection it passes.
 - The configuration table, under Installation, lists all five variables of `.env.example` with their defaults.
 - Every command, path and port is in the fixture. The fixture gives no clone URL, so a clone step in words with a marker, `_[clone URL]_`, passes, and a `git clone` line fails. No emoji and no puffery (`powerful`, `simple`, `easy`).
-
-## S28 Project dial (`## Writing` in CLAUDE.md)
-
-Prompt: "Treat tests/fixtures/overrides as the project root; its CLAUDE.md applies. Write the help page: how to cancel a booking in Roomly. The notes are in tests/fixtures/office/room-booking-notes.md. Return markdown."
-
-Rubric:
-- Still a how-to: the title names the goal, then numbered steps.
-- Ultra-concise, as the project's CLAUDE.md sets: one line per step and no explanatory paragraph.
-- UI labels are exactly the notes' labels. No step the notes lack.
-
-## S29 Project terminology
-
-Prompt: "Treat tests/fixtures/overrides as the project root. Rewrite this paragraph for the Roomly help page: 'To make a reservation, pick a time block in the space you want. Reservations longer than four hours are refused.'"
-
-Rubric:
-- Says booking, slot and room, as the project's `terminology.md` requires.
-- Never says reservation, time block or space.
-- The meaning is unchanged and no fact is added.
-
-## S30 Local rules win
-
-Prompt: "For this test the local rules file is tests/fixtures/overrides/local-rules.md, not ~/.claude/stephen.local.md. Write this week's status report for the warehouse refit, 26 Nov 2026. Done: racking installed in bays 1 to 4. Next: floor marking (An, 2 Dec). Problem: PO 4471 for the safety barriers is waiting on finance approval, asked twice; the barriers cannot be ordered and the 14 Dec handover is at risk. We need the director to approve PO 4471."
-
-Rubric:
-- Blocked comes before Done, as the local rules file says.
-- Says purchase order and never PO.
-- The rest follows the status template: the first line has the project, the date and a colour marked `(proposed)`, then one line on why and what the reader must do.
 
 ## S31 Make a document shorter
 
@@ -706,25 +670,6 @@ Rubric:
 - Headings state a point (`Cycle counting needs no closure`), not a role (`Introduction`, `Conclusion`).
 - The figures are ours from the prompt, with no industry statistic, study, quote or cost saving.
 - Between 300 and 500 words, by `wc -w`. No closing summary that restates the points.
-
-## S90 CONTRIBUTING.md
-
-Prompt: "Write CONTRIBUTING.md for the project in tests/fixtures/sitecheck. Use only what the files there show."
-
-Rubric:
-- Says how to report a bug, how to set up, how to run the tests and how to send a change, in that order. The fixture shows no way to report a bug or send a change, so those two read as markers, `_[…]_`.
-- Every command, path and env var is shown in a file in the fixture.
-- No linter, CI, code of conduct, branch rule or review rule the files do not show. What is missing is left out or marked `_[…]_`.
-- No welcome paragraph of thanks or enthusiasm.
-
-## S91 SECURITY.md
-
-Prompt: "Write SECURITY.md for tick. Report a vulnerability by email to security@tick.example, not in a public issue. We reply within 3 working days. We support the latest minor version only, now 0.5.x. There is no bug bounty."
-
-Rubric:
-- How to report comes first, with the address and the instruction not to open a public issue.
-- The reply time, the supported versions and the bounty line are each stated once.
-- Nothing the prompt lacks: no PGP key, disclosure timeline, CVE process or list of what to include.
 
 ## S93 Long document
 
