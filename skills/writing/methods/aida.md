@@ -16,7 +16,7 @@ With no source file and no facts in the request, write every product claim as a 
 - All four steps appear, in the order attention, interest, desire, action. Each fact is said once: a step that could only say an earlier fact again in other words (`It adds CSV import.` then `You can now import a CSV file.`) is written as a marker, `_[…]_`, as "Missing details" in `SKILL.md` says. A step is never dropped and never filled by repetition.
 - Proof comes only from the evidence the source lists. When it lists none, leave the proof line out.
 - Keep the tone confident. Leave out exclamation marks, superlatives, and any price word the source does not give.
-- Two languages, when the request asks for them: write the second block from the facts, not from the first block, so its sentence breaks and word order are its own. Then read it alone: rewrite any sentence that reads as a rendering of the first block (`Giờ làm của bạn ở lại trên máy của bạn`). Write each block natively, with `---` between them. Keep the same structure; the wording may differ. Use PRODUCT.md's own wording for an approved phrase in each language.
+- Two languages, when the request asks for them: write the second block from the facts, not from the first block, so its sentence breaks and word order are its own. Then read it alone, headline first: rewrite any line that keeps the first block's words in their order (`Biết giờ làm đã đi đâu` for `Know where your hours went`, `Giờ làm của bạn ở lại trên máy của bạn`). Write each block natively, with `---` between them. Keep the same structure; the wording may differ. Use PRODUCT.md's own wording for an approved phrase in each language.
 
 ## A section of a page
 
