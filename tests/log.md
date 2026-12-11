@@ -96,3 +96,4 @@ The Tokens column gives every token the round's subagents processed, cache reads
 | 11 Dec 2026 | `f28867a` | `methods/standards.md` | 2, depth | Sonnet | 12 of 12 (attempts 2 and 3) | none |  | in the row above |
 | 11 Dec 2026 | `f28867a` | `methods/standards.md` | 3, other models | Haiku | 5 of 6 | S41, rubric line 2: the Recommendation leaves out the 2 Dec date. |  | in the row above |
 | 11 Dec 2026 | `f28867a` | `methods/standards.md` | Audit | Opus, second judge | The Haiku fail confirmed. 4 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 11 Dec 2026 | `f28867a` | `SKILL.md` | 1, smoke | Sonnet | 9 of 10 | S28, rubric line 2: the help page took the staff guide template and gave step 3 a second line, `You will see: **Today**, with the 4 rooms as columns.`, at ultra-concise. `SKILL.md` now says a step and its result share one line at that dial. |  | 0.86M for 10 writers and 10 judges |

@@ -61,7 +61,7 @@ Write in the language of the request or its source, unless the local rules or th
 
 The depth is how much each slot of the template holds:
 
-- **ultra-concise**: one line per slot; a list slot keeps one short line per item, and never joins several items on one line to save lines. Leave out every slot the template marks optional, every figure or date you would have to work out (a due date from an issue date), and every line that fills no slot (a thanks line).
+- **ultra-concise**: one line per slot; a list slot keeps one short line per item, and never joins several items on one line to save lines. A numbered step and its result share one line (`3. Sign in. You will see **Today**.`). Leave out every slot the template marks optional, every figure or date you would have to work out (a due date from an issue date), and every line that fills no slot (a thanks line).
 - **concise**: a few lines or one short paragraph per slot.
 - **detailed**: context, steps, one example per step, edge cases.
 
