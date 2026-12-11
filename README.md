@@ -13,7 +13,7 @@ A skill for Claude on the web, Claude Code and other agents that sets how every 
 
 </div>
 
-## Install
+## Installation
 
 ### Claude on the web
 
@@ -36,7 +36,9 @@ Restart Claude Code. The skill appears as `stephen:writing`. Its check step runs
 
 The skill follows the open [Agent Skills](https://agentskills.io) format. Copy the folder `skills/writing` into the folder your agent reads skills from. The project dial is read from `AGENTS.md` as well as `CLAUDE.md`.
 
-## Quick guide
+## Usage
+
+### Quick guide
 
 You will have a commit message written by a named method and checked for AI tells.
 
@@ -48,23 +50,26 @@ You will have a commit message written by a named method and checked for AI tell
 
 Next: [document types](docs/document-types.md) · [example outputs](tests/examples.md)
 
-## Which model to use
+### Which model to use
 
 The skill is made and tested for Sonnet, Haiku and cheaper models. Write with Sonnet: every test scenario passes three attempts of three on it. Haiku gets the structure right and misses one rule of a template in about one document in eight. Opus is not tested. [Test results](tests/results.md) has the figures.
 
-## Features
+### Features
 
-- **A published method for each document.** Diátaxis for guides, BLUF for email, the Minto Pyramid for a memo, AIDA for a landing page, and more. [Document types](docs/document-types.md) lists each type with its method and source.
+- **A published method for each document.** Diátaxis for guides, BLUF for email, the Minto Pyramid for a memo, AIDA for a landing page, and more.
 - **A dial for depth and tone.** Three depths (ultra-concise, concise, detailed) and three tones (neutral, warm, confident). Add `style: detailed, warm` to a request, or put the style in a `## Writing` section of a project's CLAUDE.md. The dial never changes the structure. [SKILL.md](skills/writing/SKILL.md) gives each type's default.
 - **No invented facts.** A detail the request does not give is asked for before the draft, or marked `_[what belongs there]_` in it.
 - **A check for AI tells.** [lint.py](skills/writing/lint.py) flags the phrases and patterns a script can match, and [slop.md](skills/writing/slop.md) lists the ones that need a read. Both follow Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing).
-- **Edits that stay in their lane.** Ask for shorter, longer or warmer and every other line stays as it is. Ask for a review and you get a list of mismatches before any rewrite. [editing.md](skills/writing/editing.md) has the rules.
+- **Edits that change only what you ask.** Ask for shorter, longer or warmer and every other line stays as it is. Ask for a review and you get a list of mismatches before any rewrite. [editing.md](skills/writing/editing.md) has the rules.
 - **Your own rules.** Your trade's terms and your corrections go in `~/.claude/stephen.local.md`. The skill reads that file first, and it wins. Another agent can keep the file as `stephen.local.md` in the project.
-- **No other plugin needed.** When another skill has already set a document's structure, such as [impeccable](https://github.com/pbakaus/impeccable) for the text of an interface or [superpowers](https://github.com/obra/superpowers) for an implementation plan, Stephen keeps that structure and checks the prose.
 
-Writing with the skill takes about 1.6 to 1.8 times the output tokens, and the finished document is about 45% shorter. [Test results](tests/results.md#token-cost) has the figures.
+Writing with the skill takes about 1.6 to 1.8 times the output tokens, and the finished document is about 45% shorter. [Token cost](tests/results.md#writing-with-the-skill-costs-more-output-tokens-and-the-saving-is-in-reading) has the figures.
 
-## Docs
+### Works with
+
+No other plugin is needed. When another skill has already set a document's structure, such as [impeccable](https://github.com/pbakaus/impeccable) for the text of an interface or [superpowers](https://github.com/obra/superpowers) for an implementation plan, Stephen keeps that structure and checks the prose.
+
+### Docs
 
 - [Document types](docs/document-types.md): every type the skill writes, with its method and the method's source.
 - [Departures from the sources](docs/deviations.md): every place a template says more or less than its source, and why.
@@ -74,7 +79,7 @@ Writing with the skill takes about 1.6 to 1.8 times the output tokens, and the f
 - [Test scenarios](tests/scenarios.md): each prompt with its rubric.
 - [CLAUDE.md](CLAUDE.md): the rules for changing the skill.
 
-## Change the skill
+## Contributing
 
 1. Edit the rule: a phrase a script can match goes in `skills/writing/lint.py`, a tell that needs a read goes in `skills/writing/slop.md`, and a structure rule goes under its template in `skills/writing/methods/`.
 2. Run `python3 skills/writing/lint.py --self-check`, then the scenarios of the section you changed, as [Run the full test](tests/plan.md) says.

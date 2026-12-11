@@ -1,4 +1,4 @@
-# Run the full test
+# How to run the full test
 
 You have a clean working tree at the commit to test, and the section order in [scenarios.md](scenarios.md).
 
@@ -7,7 +7,7 @@ You have a clean working tree at the commit to test, and the section order in [s
 2. Note the commit with `git rev-parse --short HEAD`. Every file and log row of this run carries it.
 3. Tell each writer to treat `~/.claude/stephen.local.md` as absent, so its rules do not decide the output, and leave the file in place. Record its checksum, and check after the run that it is unchanged.
 4. Take the first section in the order that `tests/log.md` does not show as approved at this commit.
-5. Round 1, smoke: write each of the section's scenarios once on Sonnet. Each writer is a fresh subagent that reads the prompt from a file, follows `skills/writing/SKILL.md` from this repo and saves its output to `tests/runs/<commit>/S<n>-sonnet-1.md`, and what it would say to the user to `S<n>-sonnet-1.reply.md`.
+5. Round 1, smoke: write each of the section's scenarios once on Sonnet. Each writer is a fresh subagent. It reads the prompt from a file and follows `skills/writing/SKILL.md` from this repo. It saves its output to `tests/runs/<commit>/S<n>-sonnet-1.md`, and what it would say to the user to `S<n>-sonnet-1.reply.md`.
 6. Judge each output with a fresh Opus subagent. Give it the rubric, the fixture files and a copy of the output under a random name, so it cannot tell which model wrote it. It answers pass or fail for each rubric line and quotes the line that decides it. Save the verdict beside the output as `S<n>-sonnet-1.verdict.md`.
 7. Run `python3 tests/check.py <commit> <map> <results>`. It searches each output for the quotes in its verdict, runs `python3 skills/writing/lint.py` on it and saves the verdict file.
    A quote that is not in the file word for word voids that verdict line; judge the line again.
@@ -24,9 +24,13 @@ You have a clean working tree at the commit to test, and the section order in [s
 Run the writers, judges and auditors from a workflow script, so each step runs as written and none depends on what the session remembers. Run the lint and the quote search as commands, and copy every log row from the files.
 
 If a Sonnet output fails: read the output and the verdict, and decide whether the skill slipped, the rubric is stricter than the skill, or the judge is wrong. Fix the rule or the rubric, commit, and start the section again from step 1.
+
 If the judge and the auditor disagree: a third fresh Opus subagent judges the output, and the majority decides.
+
 If a type still fails on Sonnet after two fixes: remove it from the description, the type table, its method file and `docs/document-types.md`, and move its scenario to [failed-cases.md](failed-cases.md).
+
 If a section is edited after its approval: its approval is withdrawn; run the section again.
+
 If a scenario is removed: take it out of [scenarios.md](scenarios.md) and out of the results. The without-skill baseline is not run again for it.
 
 See also: [CLAUDE.md](../CLAUDE.md)

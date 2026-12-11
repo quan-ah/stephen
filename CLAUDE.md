@@ -10,17 +10,20 @@ Rules for changing the `writing` skill. They hold for every edit to `skills/writ
 
 ## Use published methods only
 
-- The method comes first. A type is added by naming the published method it fits; a type that fits none is not written, and no method is stretched to cover it.
+- The method comes first. Add a type by naming the published method it fits. Write no type that fits none, and stretch no method to cover it.
 - Every method file names its method and source at the top, and a single-type standard is named in its template's heading. The "Sources" table in `docs/document-types.md` gives each method's source: the author's page, book or standard.
-- A source must be open to read: none behind a paywall. A source whose page no longer opens is cited by name with its Wikipedia article. A weak source, such as a vendor's template page, is not used.
+- A source must be open to read: none behind a paywall. Cite a source whose page no longer opens by name with its Wikipedia article. Use no weak source, such as a vendor's template page.
 - Never write a method of your own, and never rename or blend published ones. A type with no published method gets no template: it uses the generic template or is removed.
-- A template says what its source says. Where a test scenario needs a rule the source lacks, or the source asks for a part the request cannot fill, record the difference in `docs/deviations.md` in the same change: what the skill says, what the source says, and the scenario that needs it. A difference that is not on that page is removed.
+- A template says what its source says. Where a test scenario needs a rule the source lacks, or the source asks for a part the request cannot fill, record the difference in `docs/deviations.md` in the same change: what the skill says, what the source says, and the scenario that needs it. Remove a difference that is not on that page.
 - One method lives in one place. A second type that follows the same method links to that section and adds only its own differences.
 
 ## Test before you approve
 
 - Test one section at a time: one method file, or one part of `SKILL.md`. Run only that section's scenarios, and start the next section when this one is approved. Never run all scenarios in one go.
-- Sonnet is the standard. Run each scenario three times on Sonnet; it is approved when all three attempts pass. Run it once on Haiku for information: a failure there is logged, and it neither blocks approval nor removes the type. Opus does not write test outputs: it costs more and Sonnet is the standard. It judges. An edit to a section withdraws its approval until the section is run again.
+- Sonnet is the standard. Run each scenario three times on Sonnet. A scenario is approved when all three attempts pass.
+- Run each scenario once on Haiku, for information. A failure there is logged. It neither blocks approval nor removes the type.
+- Opus judges and does not write test outputs: it costs more, and Sonnet is the standard.
+- An edit to a section withdraws its approval until the section is run again.
 - Run the without-skill baseline again only for a scenario whose prompt or rubric changed. A removed scenario is taken out of the results.
 - Follow the rounds in `tests/plan.md`. Record a result only after its run finishes, with the commit it ran on.
 - Log every round as a row in `tests/log.md`. Keep the outputs and verdicts in `tests/runs/<commit>/`, which is not committed, until `tests/examples.md` has been updated from them.
@@ -29,7 +32,7 @@ Keep the writer, the judge and the record apart, so no result rests on a model's
 
 - **Writer.** A fresh subagent per attempt. It reads the prompt from a file, never sees the rubric or another attempt, and saves its output to `<run-dir>/S<n>-<model>-<attempt>.md`.
 - **Judge.** Another fresh subagent, on Opus. It gets the output file, the rubric and the fixture files, and nothing the writer said. For each rubric line it answers pass or fail and quotes the output line that decides it.
-- **Check the judge.** Search the output file for each quote. A verdict whose quote is not in the file word for word is void, and that line is judged again.
+- **Check the judge.** Search the output file for each quote. A verdict whose quote is not in the file word for word is void: judge that line again.
 - **Lint.** Run `python3 skills/writing/lint.py` on each output file yourself. Never take a subagent's report of the lint.
 - **Record.** Copy results from the output files and the verdicts. Never write a result from memory, from a subagent's summary or before the subagent returns.
 

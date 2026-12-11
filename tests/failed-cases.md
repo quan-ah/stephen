@@ -1,12 +1,10 @@
-# Failed cases, with the skill
+# No scenario fails on Sonnet with the skill
 
-<sub>Last run: 30 Nov to 11 Dec 2026.</sub>
+Sonnet is the standard, and all 74 scenarios pass all three attempts on it. The last run was from 30 Nov to 11 Dec 2026. [results.md](results.md) has the totals and [log.md](log.md) has each round.
 
-No scenario fails on Sonnet, the standard: all 74 pass all three attempts. [results.md](results.md) has the totals and [log.md](log.md) has each round.
+## The first judge failed 7 of 365 Sonnet attempts during the run
 
-## Sonnet attempts that failed during the run
-
-The first judge failed 7 of 365 attempts. Each was closed before its section was approved, and the section was written again from round 1.
+Each failure was closed before its section was approved, and the section was written again from round 1.
 
 | Scenario | What failed | Whose fault | What closed it |
 |---|---|---|---|
@@ -18,9 +16,9 @@ The first judge failed 7 of 365 attempts. Each was closed before its section was
 | S33 bug report, attempt 2 | After that fix, step 5 read `Run tick week and count its entries.` The second judge passed it and a third failed it. | The skill | Second fix in `methods/standards.md`: reading or counting the output is no part of a step. All three attempts then passed. |
 | S28 project dial, attempt 1 | Under an ultra-concise project dial, step 3 had a second line, `You will see: **Today**, with the 4 rooms as columns.` | The skill | `SKILL.md`: at ultra-concise, a step and its result share one line. |
 
-## Haiku
+## Haiku failed 9 outputs
 
-Haiku writes each scenario once, for information. These 9 outputs failed, and a second judge confirmed each, except S11, which it passed.
+Haiku writes each scenario once, for information. A second judge confirmed each failure, except S11, which it passed.
 
 | Scenario | What failed | The line that decides it |
 |---|---|---|
@@ -36,7 +34,7 @@ Haiku writes each scenario once, for information. These 9 outputs failed, and a 
 
 S3 and S14 have failed on every Haiku attempt so far. S17, S19, S21, S26, S46 and S58 failed in the run before this one and passed in this one, so one attempt does not settle a scenario for Haiku.
 
-## What the cases show
+## The failed cases fall into three kinds
 
 - **A template's finer rules:** S3, S11, S14, S39, S41 and S77. The structure is right and one rule of the template is missed.
 - **A template's structure:** S57 and S95. The docs index has no groups, and the longer README changes the order of the source's paragraphs.
