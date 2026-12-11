@@ -101,3 +101,7 @@ The Tokens column gives every token the round's subagents processed, cache reads
 | 11 Dec 2026 | `f434b1f` | `SKILL.md` | 2, depth | Sonnet | 20 of 20 (attempts 2 and 3) | none. S22: `~/.claude/stephen.local.md` matched its checksum after the run. |  | in the row above |
 | 11 Dec 2026 | `f434b1f` | `SKILL.md` | 3, other models | Haiku | 10 of 10 | none |  | in the row above |
 | 11 Dec 2026 | `f434b1f` | `SKILL.md` | Audit | Opus, second judge | 6 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 11 Dec 2026 | `f434b1f` | `editing.md` | 1, smoke | Sonnet | 5 of 5 | none |  | 1.96M for the section: 20 writers, 20 judges and 4 audit judges |
+| 11 Dec 2026 | `f434b1f` | `editing.md` | 2, depth | Sonnet | 10 of 10 (attempts 2 and 3) | none |  | in the row above |
+| 11 Dec 2026 | `f434b1f` | `editing.md` | 3, other models | Haiku | 4 of 5 | S95, rubric line 2: it moves the config and development paragraphs up under new headings. |  | in the row above |
+| 11 Dec 2026 | `f434b1f` | `editing.md` | Audit | Opus, second judge | The Haiku fail confirmed (the second judge also failed line 3). 3 passed outputs at random: all passes confirmed | none | Approved | in the row above |
