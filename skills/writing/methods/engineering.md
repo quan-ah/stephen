@@ -2,18 +2,6 @@
 
 Each type here follows a standard written for it, named in its heading.
 
-## Contents
-
-- Design doc or spec
-- RFC
-- ADR
-- User story, test cases
-- Docstring and comments
-- Code review comment
-- CHANGELOG and release notes
-- Commit message
-- PR description
-
 ## Design doc or spec (Design Docs at Google, detailed) <!-- lint-ok -->
 
 ```
@@ -47,7 +35,6 @@ Each type here follows a standard written for it, named in its heading.
 
 - These headings as written, in this order. Leave out a section the source gives nothing for; Prior art and Future possibilities are the usual ones.
 - A comment deadline the source gives goes in the Summary.
-- Every figure, command and file name is the source's. Add no benchmark, risk or milestone.
 
 ## ADR (Nygard)
 
@@ -63,7 +50,7 @@ doc/arch/adr-NNN.md
 
 These four sections and no others, in this order. One decision per file, one or two pages long. Use the repo's own ADR folder and file names when it has them. When a decision is reversed, write a new ADR; the old one stays, with its status changed to superseded. When you do not create the file, give its path in your reply.
 
-## User story (Connextra, Given-When-Then)
+## User story and test cases (Connextra, Given-When-Then)
 
 ```
 As a <role>, I want to <what they want to accomplish>, so that <why they want it>.
@@ -74,23 +61,9 @@ Acceptance criteria:
 ```
 
 - One criterion per rule the source gives, and one behaviour per criterion. `And` joins a second given or a second outcome of that one behaviour, never a second behaviour.
-- Add no criterion for a case the source does not mention. Put that case as a question in your reply.
+- A case the source does not mention gets no criterion: put it as a question in your reply.
 
-### Test cases (Given-When-Then)
-
-A test plan is its cases, each written as Given-When-Then:
-
-```
-# Test cases: <feature>
-
-Scope: <what is tested>. Out of scope: <what is not>.
-Environments: <each OS and runtime version>
-
-1. Given <the setup>, when <one action or command>, then <the expected result>.
-```
-
-- One case per case the source gives, and no other. The Scope and Environments lines appear only when the source gives them.
-- The setup and the expected result stay in the source's words. Invent no sample data, exit code or message to make a case concrete. A case the source gives no action for uses the feature's own command.
+A test plan is its cases, one numbered Given-When-Then line per case the source gives, under `# Test cases: <feature>`. A `Scope: <what is tested>. Out of scope: <what is not>.` line and an `Environments: <each OS and runtime version>` line come first, when the source gives them. The setup and the expected result stay in the source's words, with no invented sample data, exit code or message. A case the source gives no action for uses the feature's own command.
 
 ## Docstring and comments (PEP 257, PEP 8)
 
@@ -106,8 +79,8 @@ Environments: <each OS and runtime version>
 ```
 
 - The label says how much the comment binds. A change that must be made carries no label. `Nit:` is a minor point, `Optional:` or `Consider:` is a suggestion and `FYI:` asks for nothing in this change.
-- One comment per point, with the problem and the why. For a small point the why is one clause (`an unused name reads as a bug`); take it from the source when the source gives one.
-- About the code, never the author: no `you forgot`. Say what is done well only when the source says it. No extra point and no report headings.
+- One comment per point, and every comment gives the problem and the why, a `Nit:` included. For a small point the why is one clause: `Nit: the loop variable i is unused; an unused name reads as a bug, so use _.` Take the why from the source when the source gives one.
+- About the code, never the author: no `you forgot`. Say what is done well only when the source says it. No report headings.
 
 ## CHANGELOG and release notes (Keep a Changelog) <!-- lint-ok -->
 

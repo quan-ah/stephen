@@ -2,16 +2,6 @@
 
 Each type here follows a standard written for that one type.
 
-## Contents
-
-- SOP
-- Incident postmortem
-- Bug report
-- Slides
-- Feedback or performance review
-- Handover note
-- UI microcopy
-
 ## SOP (EPA QA/G-6)
 
 For a procedure that named roles must follow every time, and that leaves records (approvals, checklists, filings).
@@ -35,7 +25,6 @@ For a procedure that named roles must follow every time, and that leaves records
 - Number the sections you keep, `## 1. Purpose` onwards. An optional section appears only when the source gives its content.
 - Every step names a role, not a person.
 - A step carries a time limit only when the source gives one.
-- Add no condition, record, form or worked example the source does not give.
 - Every step that is a requirement says "must". Leave out "should" unless the step is truly optional.
 
 ## Incident postmortem (Google SRE, blameless)
@@ -58,7 +47,7 @@ For a procedure that named roles must follow every time, and that leaves records
 
 - The summary states the duration and the impact with their figures, even though Impact repeats them.
 - Blameless: say what the release, the system or the process did. A person's name appears only as an action owner.
-- These sections and no others, in this order. An optional section appears only when the source states its content. Add no lesson, contributing factor or action the source does not give.
+- These sections and no others, in this order. An optional section appears only when the source states its content.
 
 ## Bug report (Mozilla bug writing guidelines)
 
@@ -113,7 +102,6 @@ Next: <the next step, tied to what the person asked for; only when the source gi
 
 - Describe behaviour, never character: no trait words (`proactive`, `careless`).
 - State a negative point as plainly as a positive one, with its effect. Do not soften it or place it between two compliments.
-- Give only the events and effects the source gives.
 - A `Next:` line appears only when the source gives a next step or says what the person asked for. It is then the last line, and it names what the person asked for (`wants to mentor new hires` gives a step about mentoring). When the source gives the wish and not the decision, it reads `Next: _[…]_`, with the open decision named in the marker. Never a general wish (`Keep up the good work`).
 
 ## Handover note (SBAR)

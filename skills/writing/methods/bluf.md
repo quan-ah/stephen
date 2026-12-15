@@ -1,19 +1,6 @@
 # BLUF: bottom line up front
 
-Source: US Army Regulation 25-50. The first two lines give the reader the bottom line: what they must know or do, and by when. Everything after supports those two lines. The regulation also asks for the active voice and for short sentences, about 15 words on average. Every type in this file follows that rule and adds only its own parts.
-
-## Contents
-
-- Email
-- Executive summary
-- Staff announcement
-- Status report
-- Chat message
-- Status page notice
-- Complaint letter
-- Meeting invitation
-- Customer-support reply
-- Meeting notes
+Source: US Army Regulation 25-50. The first two lines give the reader the bottom line: what they must know or do, and by when. Everything after supports those two lines. The regulation also asks for short sentences, about 15 words on average. Every type in this file follows that rule and adds only its own parts.
 
 ## Email
 
@@ -36,9 +23,10 @@ Dear <name>,
 
 - The reader knows what to do and by when after two lines. The body answers who, what, where, when and why, as far as the request gives them.
 - The subject is ten words or fewer when it can be.
-- Include only the asks, figures and history the request gives. Add no new conditions, threats, interest or legal positions.
+- Add no new conditions, threats, interest or legal positions.
 - Leave out the opening pleasantry (`I hope this finds you well`) and the apology padding. Keep it polite and without emotion.
 - Write a date so no reader can misread it (`13 Nov 2026`, not `11/13`) and an amount with its currency (`USD 8,450.00`).
+- When the ask is to run a command, the command is in line 1 or 2 of the body, in backticks, and not only in the list below.
 
 Example:
 
@@ -58,40 +46,14 @@ _[your name]_
 _[your title]_, _[your company]_
 ```
 
-When the ask is to run a command, the command is in line 1 or 2 of the body, in backticks, and not only in the list below.
+### Types that follow the email
 
-## Executive summary
+Each one is the Email template with these differences:
 
-The bottom line in line 1, the ask in line 2.
-
-```
-<Line 1: the conclusion, which is the state of things in one sentence.>
-<Line 2: the ask.>
-
-<The figures that support it, each with its comparison or target, as a short list or a small table.>
-```
-
-- Under 200 words, the table included.
-- No closing section, and no cause, trend or forecast the source lacks.
-
-## Staff announcement
-
-With the subject line of an email.
-
-```
-Subject: <what changes>, <date>
-
-<Line 1: what changes and when.>
-<Line 2: what the reader must do, and by when. Give the earliest deadline.>
-
-What to do:
-- <action>, with its date and time when the source gives them
-
-Questions: <who, and how to reach them>
-```
-
-- The list holds every action, the one in line 2 included. Give an action a date only when the source does.
-- Plain and warm. No `excited to announce`, and no reason or benefit the source lacks.
+- **Executive summary:** no subject, greeting or sign-off. Line 1 is the conclusion, the state of things in one sentence; line 2 is the ask. The list gives each figure with its comparison or target, or a small table. Under 200 words, the table included. No closing section.
+- **Staff announcement:** `Subject: <what changes>, <date>`, and no greeting. Line 1 is what changes and when; line 2 is what the reader must do, by the earliest deadline. The list, headed `What to do:`, holds every action, the one in line 2 included, each with its date when the source gives one. It ends with `Questions: <who, and how to reach them>`. Plain and warm, with no `excited to announce`.
+- **Complaint letter:** line 1 is what you want and the date you want it by (a refund, a replacement, a corrected invoice); line 2 is what went wrong, with its figures. The list holds each demand, with its amount or date, and each reference the reader needs to find the case. Firm and polite.
+- **Meeting invitation:** the subject is the meeting and its date. Line 1 gives the day, date, time and place; line 2 gives the purpose: the decision to make or the outcome wanted. The list holds who is invited and what to read or bring. A reply line (`Reply by <date> if <condition>`) only when the source asks for a reply. No line on how the meeting will run.
 
 ## Status report (with RAG colours)
 
@@ -126,24 +88,7 @@ Next update: <time>.
 ```
 
 - 70 words or fewer, with no heading above it.
-- Add no cause, fix time, promise (`or sooner`), advice or claim about data the source lacks, and no stock apology line.
-
-## Complaint letter
-
-The Email template. Its own parts:
-
-- Line 1 is what you want and the date you want it by (a refund, a replacement, a corrected invoice). Line 2 is what went wrong, with its figures.
-- The list holds each demand, with its amount or date, and each reference the reader needs to find the case.
-- Firm and polite. State no threat, legal position or consequence the source lacks.
-
-## Meeting invitation
-
-The Email template. Its own parts:
-
-- The subject is the meeting and its date. Line 1 gives the day, date, time and place, and line 2 gives the purpose: the decision to make or the outcome wanted.
-- The list holds who is invited and what to read or bring, when the source gives them.
-- A reply line (`Reply by <date> if <condition>`) only when the source asks for a reply.
-- Add no line on how the meeting will run and no status the source lacks.
+- Add no cause, fix time, promise (`or sooner`), advice or claim about data, and no stock apology line.
 
 ## Customer-support reply
 
@@ -157,8 +102,8 @@ To fix it:
 <Sign-off>
 ```
 
-- At most one sentence of apology, after the first two lines.
-- No offer menu, and no compensation, promise or cause the source lacks.
+- Warm: kind words and "you" for what the reply already says. At most one sentence of apology, after the first two lines.
+- No offer menu, and no compensation or promise the source lacks.
 
 ## Meeting notes
 

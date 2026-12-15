@@ -1,13 +1,6 @@
 # Inverted pyramid
 
-Source: the newsroom convention, as Chip Scanlan's "Birth of the inverted pyramid" (Poynter) describes it. Paragraph 1 holds the news: what happened, who it affects and what to do. The details follow, most important first, so a reader can stop at any point. Every type in this file follows that order and adds only its own parts.
-
-## Contents
-
-- Blog post or article
-- Press release
-- Newsletter item
-- Case study
+Source: the newsroom convention, as Chip Scanlan's "Birth of the inverted pyramid" (Poynter) describes it. Paragraph 1 holds the news: what happened, who it affects and what to do. The details follow, most important first, so a reader can stop at any point. Every type in this file follows that order and adds only its own parts. The tone is confident: each claim once, with no hedge and no hype.
 
 ## Blog post or article
 
@@ -24,8 +17,7 @@ Source: the newsroom convention, as Chip Scanlan's "Birth of the inverted pyrami
 - Paragraph 1 carries the action itself (the command or the link), even when a later paragraph gives the steps.
 - A quote is word for word, attributed by name and title.
 - A date belongs to the fact the source gives it for. Do not carry it over to another fact (`from that day …`).
-- A command stays exact. Add no example, consequence or background the source lacks.
-- No question to the reader and no moral closer.
+- A command stays exact.
 
 ## Press release
 
@@ -67,4 +59,4 @@ The news of a case study is the result, so it comes first.
 ```
 
 - Figures are exact: `45 minutes`, never `about 45 minutes`. Give a percentage only when the source does.
-- Add no cause, purpose, feeling or benefit the source lacks. The quote is left out when the source has none.
+- The quote is left out when the source has none.

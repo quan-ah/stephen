@@ -1,5 +1,7 @@
-"""Flag mechanical AI tells: banned phrases, em dashes, cadence, eyebrows, repetition,
-emoji and Title Case headings. The tells this cannot catch are in slop.md.
+"""Flag mechanical AI tells: banned phrases (AI vocabulary, hedges, chat openers and closers),
+unfilled placeholders, chatbot link tracking, em dashes, emoji, Title Case headings, a second
+level-1 heading, eyebrow labels, zero-padded section numbers, aphoristic cadence and a sentence
+repeated three times. The tells this cannot catch are in slop.md.
 
 Usage: python3 lint.py FILE...   (exit 1 if anything is flagged; "-" reads a draft from stdin;
                                   exit 2 if no file is given or a file cannot be read)
@@ -20,9 +22,11 @@ BANNED = [
     "pivotal", "crucial", "robust", "seamless", "seamlessly", "powerful", "comprehensive",
     "leverage", "leveraging", "delve", "delves", "delving", "tapestry", "testament",
     "foster", "fosters", "fostering", "intricate", "intricacies", "multifaceted", "nuanced",
-    "realm", "interplay", "garner", "garnered", "garnering", "notably", "underscore",
+    "realm", "interplay", "garner", "garnered", "garnering", "underscore",
     "underscores", "underscored", "vibrant", "nestled", "in the heart of", "groundbreaking",
-    "indelible mark", "enduring legacy", "lasting legacy", "deeply rooted", "shed light on",
+    "indelible mark", "enduring", "lasting legacy", "deeply rooted", "shed light on",
+    "is a reminder", "reflects broader", "distinction matters", "resonate with", "resonates with",
+    "has shaped", "have shaped", "media outlets", "profiled in",
     "effortless", "effortlessly", "elevate", "unlock the potential", "unlock your", "unlock new",
     "empower", "empowering", "streamline", "streamlined", "showcasing",
     "additionally", "align with", "aligns with", "bolstered", "deep dive", "meticulous",
@@ -34,7 +38,8 @@ BANNED = [
     # hedging disclaimers (Wikipedia, "Communication intended for the user")
     "based on available information", "specific details are limited", "specific details are scarce",
     "not widely documented", "not widely available", "in the provided sources",
-    "more detailed breakdown", "not widely disclosed",
+    "more detailed breakdown", "not widely disclosed", "should be treated as", "should be presented as",
+    "does not by itself establish", "should not be confused with",
     # marketing buzzwords: this skill's own list, stricter than Wikipedia
     "unleash", "harness the power", "leverage the power", "built for the modern",
     "trusted by leading", "trusted by the world", "best-in-class", "world-class",
@@ -46,7 +51,7 @@ BANNED = [
     "experts say", "experts agree", "experts argue", "industry reports", "observers note", "observers have",
     "some critics argue", "it is important to note", "it's important to note",
     "it is worth noting", "it's worth noting", "it is important to remember", "it's important to remember", "it is worth remembering", "it's worth remembering",
-    "in order to", "simply", "basically", "in summary", "in conclusion", "to summarize",
+    "in summary", "in conclusion", "to summarize",
     "future outlook", "may potentially", "could potentially", "might potentially",
     "could possibly", "it could be argued",
     # chat-reply tells
@@ -54,7 +59,10 @@ BANNED = [
     "i hope this finds you well", "please do not hesitate", "please don't hesitate",
     "feel free to reach out", "let me know if you have any", "happy to help",
     "is there anything else", "as of my last", "as an ai", "as a large language model",
-    "you're absolutely right", "would you like me to",
+    "you're absolutely right", "would you like me to", "apologies for any inconvenience",
+    "carefully reviewed", "please point them out",
+    # edit-summary assurances in a commit or PR (Wikipedia, "Edit summaries")
+    "clarity and flow", "improved clarity", "improve clarity", "improves clarity",
 ]
 BANNED_RE = re.compile(r"(?<![\w-])(" + "|".join(re.escape(w) for w in BANNED) + r")(?![\w-])", re.I)
 
@@ -66,7 +74,8 @@ PATTERNS = [
     ("chatbot link tracking", re.compile(r"utm_source=(openai|chatgpt\.com|copilot\.com)|referrer=grok\.com|oaicite", re.I)),
     ("unfilled placeholder", re.compile(r"\bINSERT_\w+|\b20\d\d-xx-xx\b|\bexample\.com/\w", re.I)),
     # case-sensitive, so this skill's own marker `_[your name]_` passes; a link `[Your account](…)` passes too
-    ("unfilled placeholder", re.compile(r"\[(?:Your|Insert|Add your) [^\]]+\](?!\()|\bPASTE_\w+_HERE\b")),
+    ("unfilled placeholder", re.compile(r"\[(?:Your|Insert|Add your) [^\]]+\](?!\()|\bPASTE_\w+_HERE\b|\((?:Add|Insert|Paste) [^)]*\)|Evidence to be supplied")),
+    ("check-before-publishing note", re.compile(r"\b(check|verify|confirm)\b[^.]{0,40}\bbefore (publishing|publication|submitting)\b", re.I)),
     ("footnote return mark", re.compile("↩")),
     ("'theater' framing", re.compile(r"\b(compliance|security|safety|privacy|innovation|productivity|hygiene) theat(er|re)\b", re.I)),
     ("'boasts a'", re.compile(r"\bboasts an?\b", re.I)),
@@ -151,6 +160,7 @@ def lint(text, document=True):
     problems, fenced = [], False
     cadence_hits, sentences = [], defaultdict(list)
     prose_lines = []  # (line number, prose) for every checked line
+    h1 = 0
     for n, line in enumerate(text.splitlines(), 1):
         if line.lstrip().startswith(("```", "~~~")):
             fenced = not fenced
@@ -171,6 +181,10 @@ def lint(text, document=True):
         if EMOJI_RE.search(prose):
             problems.append(f"{n}: emoji")
         h = HEADING_RE.match(prose)
+        if h and prose.startswith("# "):
+            h1 += 1
+            if h1 == 2:
+                problems.append(f"{n}: second level-1 heading, use one title and ## below it")
         if h:
             if title_case(h.group(1)):
                 problems.append(f"{n}: Title Case heading, use sentence case")
@@ -264,6 +278,13 @@ def self_check():
     assert ok("**Example**\n```\nx\n```\n## Next step") and hit("**WHY NOW**\n\n## Check it", "eyebrow")
     assert word_check("- a\n- b\n\n| x | y |\n|---|---|\n```\ncode here\n```\n", 4, 4) == []
     assert not "COMMIT_EDITMSG".lower().endswith(SOURCE) and "a.PY".lower().endswith(SOURCE) and not "page.mdx".endswith(SOURCE)
+    # gap signs added from Wikipedia: hedges, clerk tone, edit-summary words, placeholders, headings
+    assert hit("It should not be confused with X.", "confused") and hit("This does not by itself establish it.", "establish")
+    assert hit("Apologies for any inconvenience.", "inconvenience") and hit("Refined for clarity and flow.", "clarity and flow")
+    assert hit("Link: (Add your channel URL here)", "placeholder") and ok("Run it (add `--yes` to skip).")
+    assert hit("Verify the dates before publishing.", "check-before") and hit("Its enduring appeal", "enduring")
+    assert hit("# One\n# Two", "level-1") and ok("# One\n## Two\n```\n# comment\n```")
+    assert ok("Run it in order to test.") and ok("Notably, it ran.")
     assert word_check("one two three", 2, 4) == [] and word_check("one", 2, 4) == ["1 words, the request needs 2 to 4"]
     print("self-check ok")
 
