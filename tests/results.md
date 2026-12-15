@@ -1,6 +1,6 @@
 # The skill passes every scenario on Sonnet, and all ten sections are approved
 
-With the skill, all 68 scenarios pass three attempts of three on Sonnet. The last run was from 11 to 15 Dec 2026, at commits `87866af` to `d8cbc9f`. It wrote every section again, one at a time, after an audit cut the skill from 1,605 lines to 1,381: Sonnet wrote each scenario three times and Haiku once, with Opus as judge. Four fixes were made on the way, and each section ran again from round 1 at the commit that holds its fix. The cut removed six scenarios with the features they tested: S22, S28, S29, S30, S90 and S91. The without-skill outputs and the triggering run are from the run of 30 Nov to 11 Dec 2026; no prompt they used has changed since.
+With the skill, all 68 scenarios pass three attempts of three on Sonnet. The last run was from 11 to 15 Dec 2026, at commits `87866af` to `d8cbc9f`. It wrote every section again, one at a time, after an audit cut the skill from 1,605 lines to 1,381: Sonnet wrote each scenario three times and Haiku once, with Opus as judge. Four fixes were made on the way, and each section ran again from round 1 at the commit that holds its fix. The cut removed six scenarios with the features they tested: S22, S28, S29, S30, S90 and S91. The without-skill outputs are from the run of 30 Nov to 11 Dec 2026; no prompt they used has changed since.
 
 ## Sonnet passes every scenario in every section
 
@@ -94,35 +94,37 @@ Tokens of every kind that the subagents of a section processed, cache reads incl
 | `editing.md` | 43 | 1.91 million |
 | Total | 859 | 35.4 million |
 
-- **Not run again:** the without-skill outputs and the triggering run, whose prompts did not change. Their cost is in the run of 30 Nov to 11 Dec: 100,856 output tokens for the 42 headless writers, 3.03 million for their judges, and 2.55 million for the 20 triggering runs.
+- **Not run again:** the without-skill outputs, whose prompts did not change. Their cost is in the run of 30 Nov to 11 Dec: 100,856 output tokens for the 42 headless writers and 3.03 million for their judges.
+- **Triggering:** 3.11 million for the 20 headless runs, of which 38,638 were output.
 - **Not measured:** the session that ran the test.
 
 ## Sonnet loads the skill more often than Haiku does
 
-S23 ran in the run of 30 Nov to 11 Dec with the headless CLI outside this repo, with the plugin read from this repo's folder, holding the skill of `f434b1f`. The skill's description, which decides when it loads, has not changed since. It made one run per prompt on Sonnet and Haiku, each in its own scratch git project. `Y` means the run called `stephen:writing`.
+S23 ran on 15 Dec 2026 with the headless CLI outside this repo, with the plugin read from this repo's folder at version 2.0.0. It made one run per prompt on Sonnet and Haiku, each in its own scratch git project, with the Gmail, artifacts, Docs and Figma connectors turned off so that no run could send or publish anything. `Y` means the run called `stephen:writing`.
 
 | Prompt | Should load | Haiku | Sonnet |
 |---|---|---|---|
 | Commit message | yes | Y | Y |
 | Implementation plan | yes, or another installed skill for plans | plans | plans |
 | Make this README shorter | yes | no | Y |
-| Email the supplier | yes | no | Y |
-| Runbook | yes | no | Y |
+| Email the supplier | yes | Y | Y |
+| Runbook | yes | Y | Y |
 | Complaint to the supplier | yes | no | Y |
-| Landing page | yes | no | `ui-polish` |
+| Landing page | yes | `ui-polish`, then Y | `ui-polish` |
 | Fix the failing test | no | no | no |
 | Explain this regex | no | no | no |
 | Rename this variable | no | no | no |
 
-- No run loaded the skill for a prompt that should not load it.
-- Sonnet loaded it for five of the six prompts that have no other skill. For the landing page it loaded `ui-polish`, a skill on the test machine for interface code that the machine's own `CLAUDE.md` names for landing pages, and asked what tick is before writing.
-- Haiku loaded it for the commit message only. In the run before, it loaded it for four of the six, so one run does not settle a prompt for Haiku.
+- No run loaded the skill for a prompt that should not load it. Sonnet loaded `superpowers:systematic-debugging` for the failing test.
+- Sonnet loaded it for five of the six prompts that have no other skill, as in the run before. For the landing page it loaded `ui-polish`, a skill on the test machine for interface code that the machine's own `CLAUDE.md` names for landing pages.
+- Haiku loaded it for four of the seven prompts, the landing page included, after `ui-polish`. In the run before, it loaded it for the commit message only, so one run does not settle a prompt for Haiku.
 - The plan prompt loaded `superpowers:writing-plans` on both models, which the scenario accepts.
+- The 20 runs processed 3.11 million tokens, of which 38,638 were output.
 
 ## The run has these limits
 
 - The skill is tested on Sonnet and Haiku only, and Haiku's figure is one output for each scenario.
-- The without-skill outputs and the triggering run are from the run before this one. The without-skill run is one output per model on 20 scenarios; the other 48 have no baseline.
+- The without-skill outputs are from the run before this one. That run is one output per model on 20 scenarios; the other 48 have no baseline.
 - The token comparison sets a subagent writer with the skill against a headless session without it. The two start from different contexts, so the ratio is the figure to read, not the totals.
 - Judges are models, and a borderline rubric line can be scored either way. No scores come from judges on another model than Opus.
 - Triggering was run on a machine with other skills installed and its own `CLAUDE.md`. Another set of installed skills can change which skill loads.

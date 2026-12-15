@@ -106,3 +106,4 @@ The Tokens column gives every token the round's subagents processed, cache reads
 | 15 Dec 2026 | `d8cbc9f` | `editing.md` | 2, depth | Sonnet | 10 of 10 (attempts 2 and 3) | none |  | in the row above |
 | 15 Dec 2026 | `d8cbc9f` | `editing.md` | 3, other models | Haiku | 5 of 5 | none |  | in the row above |
 | 15 Dec 2026 | `d8cbc9f` | `editing.md` | Audit | Opus, second judge | 3 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 15 Dec 2026 | `947c3d5` | S23 triggering | once per prompt | Sonnet, Haiku | Sonnet 9 of 10, Haiku 8 of 10 | Sonnet: the landing page loaded `ui-polish` and not the skill. Haiku: the README and the complaint did not load the skill; the landing page loaded `ui-polish`, then the skill. The three prompts that should not load it loaded nothing on both models, and the plan prompt loaded another plan skill on both. |  | 3.11M for 20 headless runs (38.6k output) |
