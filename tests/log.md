@@ -62,3 +62,47 @@ The Tokens column gives every token the round's subagents processed, cache reads
 | 11 Dec 2026 | `5a0ea8b` | `methods/standards.md` | 2, depth | Sonnet | 14 of 14 (attempts 2 and 3) | none. S33 passed all three attempts after its second fix. |  | in the row above |
 | 11 Dec 2026 | `5a0ea8b` | `methods/standards.md` | 3, other models | Haiku | 6 of 7 | S41, rubric line 2: the Recommendation leaves out the 2 Dec date. |  | in the row above |
 | 11 Dec 2026 | `5a0ea8b` | `methods/standards.md` | Audit | Opus, second judge | The Haiku fail confirmed. 4 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 11 Dec 2026 | `87866af` | `methods/bluf.md` | 1, smoke | Sonnet | 11 of 11 | none |  | 3.91M for the section: 44 writers, 44 judges and 7 audit judges |
+| 11 Dec 2026 | `87866af` | `methods/bluf.md` | 2, depth | Sonnet | 22 of 22 (attempts 2 and 3) | none |  | in the row above |
+| 11 Dec 2026 | `87866af` | `methods/bluf.md` | 3, other models | Haiku | 11 of 11 | none |  | in the row above |
+| 11 Dec 2026 | `87866af` | `methods/bluf.md` | Audit | Opus, second judge | 7 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 11 Dec 2026 | `87866af` | `methods/pyramid.md` | 1, smoke | Sonnet | 6 of 6 | none |  | 2.19M for the section: 24 writers, 24 judges and 4 audit judges |
+| 11 Dec 2026 | `87866af` | `methods/pyramid.md` | 2, depth | Sonnet | 12 of 12 (attempts 2 and 3) | none |  | in the row above |
+| 11 Dec 2026 | `87866af` | `methods/pyramid.md` | 3, other models | Haiku | 6 of 6 | none |  | in the row above |
+| 11 Dec 2026 | `87866af` | `methods/pyramid.md` | Audit | Opus, second judge | 4 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 11 Dec 2026 | `87866af` | `methods/news.md` | 1, smoke | Sonnet | 4 of 4 | none |  | 1.41M for the section: 16 writers, 16 judges and 3 audit judges |
+| 11 Dec 2026 | `87866af` | `methods/news.md` | 2, depth | Sonnet | 8 of 8 (attempts 2 and 3) | none |  | in the row above |
+| 11 Dec 2026 | `87866af` | `methods/news.md` | 3, other models | Haiku | 4 of 4 | none |  | in the row above |
+| 11 Dec 2026 | `87866af` | `methods/news.md` | Audit | Opus, second judge | 3 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 11 Dec 2026 | `87866af` | `methods/aida.md` | 1, smoke | Sonnet | 4 of 5 | S54, rubric line 2: the Vietnamese headline `Biết giờ làm đã đi đâu` keeps the English headline's words in their order. `aida.md` now starts the read-alone check at the headline. |  | 0.43M for 5 writers and 5 judges |
+| 11 Dec 2026 | `ad37cfe` | `methods/aida.md` | 1, smoke, again | Sonnet | 5 of 5 | none |  | 1.82M for the section: 20 writers, 20 judges and 3 audit judges |
+| 11 Dec 2026 | `ad37cfe` | `methods/aida.md` | 2, depth | Sonnet | 10 of 10 (attempts 2 and 3) | none. S54 passed all three attempts after its first fix. |  | in the row above |
+| 11 Dec 2026 | `ad37cfe` | `methods/aida.md` | 3, other models | Haiku | 5 of 5 | none |  | in the row above |
+| 11 Dec 2026 | `ad37cfe` | `methods/aida.md` | Audit | Opus, second judge | 3 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 15 Dec 2026 | `ad37cfe` | `methods/diataxis.md` | 1 to 3, after the scratch folder was lost | Sonnet, Haiku | Sonnet 31 of 33, Haiku 10 of 11 | S46, rubric line 2 (audit agrees): the question asked what the booking fields mean and the first sentence only named them, as the list rule says. The FAQ rule now has the question ask for the list. S93 attempt 3 (line 3) and S58 on Haiku (line 1) failed with the first judge and passed with the audit; not taken to a third judge, as the section runs again. |  | 4.31M for 44 writers, 44 judges and 10 audit judges; an earlier start lost to the usage limit and the cleared scratch folder used 1.23M |
+| 15 Dec 2026 | `8de3682` | `methods/diataxis.md` | 1, smoke, again | Sonnet | 11 of 11 | none |  | 4.20M for the section: 44 writers, 44 judges and 7 audit judges |
+| 15 Dec 2026 | `8de3682` | `methods/diataxis.md` | 2, depth | Sonnet | 22 of 22 (attempts 2 and 3) | none. S46 passed all three attempts after its first fix. |  | in the row above |
+| 15 Dec 2026 | `8de3682` | `methods/diataxis.md` | 3, other models | Haiku | 11 of 11 | none |  | in the row above |
+| 15 Dec 2026 | `8de3682` | `methods/diataxis.md` | Audit | Opus, second judge | 7 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 15 Dec 2026 | `8de3682` | `methods/engineering.md` | 1 to 3 | Sonnet, Haiku | Sonnet 32 of 33, Haiku 10 of 11 | S69 attempt 3, rubric line 1 (audit agrees): a `Nit:` comment had no why. The code review rule now says every comment, a nit included, gives the why. Haiku: S36 adds no comment for the half-up step (audit agrees). The audit also failed a judged pass, S14 on Haiku: the reply gives no full ADR path. |  | 4.05M for 44 writers, 44 judges and 9 audit judges |
+| 15 Dec 2026 | `f410653` | `methods/engineering.md` | 1, smoke, again | Sonnet | 11 of 11 | none |  | 4.01M for the section: 44 writers, 44 judges and 8 audit judges |
+| 15 Dec 2026 | `f410653` | `methods/engineering.md` | 2, depth | Sonnet | 22 of 22 (attempts 2 and 3) | none. S69 passed all three attempts after its first fix. |  | in the row above |
+| 15 Dec 2026 | `f410653` | `methods/engineering.md` | 3, other models | Haiku | 10 of 11 | S36, rubric lines 2 and 3: the docstring states no return value, and no comment explains the half-up step. |  | in the row above |
+| 15 Dec 2026 | `f410653` | `methods/engineering.md` | Audit | Opus, second judge | The Haiku fail confirmed. 7 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 15 Dec 2026 | `f410653` | `methods/project-files.md` | 1, smoke | Sonnet | 1 of 2 | S27, rubric line 1: a two-sentence paragraph on how the checker works sits under the description. The README template now allows one more sentence for a second fact. |  | 0.20M for 2 writers and 2 judges |
+| 15 Dec 2026 | `d8cbc9f` | `methods/project-files.md` | 1, smoke, again | Sonnet | 2 of 2 | none |  | 0.94M for the section: 8 writers, 8 judges and 4 audit judges |
+| 15 Dec 2026 | `d8cbc9f` | `methods/project-files.md` | 2, depth | Sonnet | 4 of 4 (attempts 2 and 3) | none. S27 passed all three attempts after its first fix. |  | in the row above |
+| 15 Dec 2026 | `d8cbc9f` | `methods/project-files.md` | 3, other models | Haiku | 1 of 2 | S26, rubric line 1: the test command is dropped instead of corrected. |  | in the row above |
+| 15 Dec 2026 | `d8cbc9f` | `methods/project-files.md` | Audit | Opus, second judge | The Haiku fail confirmed. 3 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 15 Dec 2026 | `d8cbc9f` | `methods/standards.md` | 1, smoke | Sonnet | 7 of 7 | none |  | 2.54M for the section: 28 writers, 28 judges and 4 audit judges |
+| 15 Dec 2026 | `d8cbc9f` | `methods/standards.md` | 2, depth | Sonnet | 14 of 14 (attempts 2 and 3) | none |  | in the row above |
+| 15 Dec 2026 | `d8cbc9f` | `methods/standards.md` | 3, other models | Haiku | 7 of 7 | none |  | in the row above |
+| 15 Dec 2026 | `d8cbc9f` | `methods/standards.md` | Audit | Opus, second judge | 4 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 15 Dec 2026 | `d8cbc9f` | `SKILL.md` | 1, smoke | Sonnet | 6 of 6 | none (S22, S28, S29 and S30 are removed with the local rules file, the project dial and terminology.md) |  | 2.26M for the section: 24 writers, 24 judges and 5 audit judges |
+| 15 Dec 2026 | `d8cbc9f` | `SKILL.md` | 2, depth | Sonnet | 12 of 12 (attempts 2 and 3) | none |  | in the row above |
+| 15 Dec 2026 | `d8cbc9f` | `SKILL.md` | 3, other models | Haiku | 5 of 6 | S97, rubric line 3: the desire step names the one-command upgrade and the next line gives the command again. |  | in the row above |
+| 15 Dec 2026 | `d8cbc9f` | `SKILL.md` | Audit | Opus, second judge | The Haiku fail confirmed. 4 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 15 Dec 2026 | `d8cbc9f` | `editing.md` | 1, smoke | Sonnet | 5 of 5 | none |  | 1.91M for the section: 20 writers, 20 judges and 3 audit judges |
+| 15 Dec 2026 | `d8cbc9f` | `editing.md` | 2, depth | Sonnet | 10 of 10 (attempts 2 and 3) | none |  | in the row above |
+| 15 Dec 2026 | `d8cbc9f` | `editing.md` | 3, other models | Haiku | 5 of 5 | none |  | in the row above |
+| 15 Dec 2026 | `d8cbc9f` | `editing.md` | Audit | Opus, second judge | 3 passed outputs at random: all passes confirmed | none | Approved | in the row above |
