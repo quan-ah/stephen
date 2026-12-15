@@ -1,8 +1,8 @@
 # Example outputs, with and without the skill
 
-<sub>Last run: 30 Nov to 11 Dec 2026.</sub>
+<sub>With the skill: the run of 11 to 15 Dec 2026. Without it: the run of 30 Nov to 11 Dec 2026.</sub>
 
-Four of the test scenarios, each with the same prompt written twice on Sonnet: once with no writing skill and once with `stephen:writing`. The outputs are unedited, apart from the bold. Each pair is the first attempt with the skill, from its section's approved run, and the one output without it, from the same run.
+Three of the test scenarios, each with the same prompt written twice on Sonnet: once with no writing skill and once with `stephen:writing`. The outputs are unedited, apart from the bold. Each pair is the first attempt with the skill, from its section's approved run, and the one output without it, from the run before: the prompts have not changed since.
 
 In each output written without the skill, **bold** marks a tell. The list under it names each one. A tell is on the list because a rubric judge failed it, `lint.py` reports it, it is a row in `skills/writing/slop.md`, or it says something the prompt does not give. The writer without the skill also kept bold labels of its own; those are taken out here, so that bold means a tell.
 
@@ -51,10 +51,10 @@ Tells:
 >
 > Dear Ms. Carter,
 >
-> Please give me a payment date for invoice INV-2026-041 by Friday 13 Nov 2026.<br>
-> The invoice is unpaid, and two earlier reminders had no reply.
+> Please confirm the payment date for invoice INV-2026-041 by Friday 13 Nov 2026.<br>
+> The invoice is still unpaid, and our two earlier reminders had no reply.
 >
-> - Amount: USD 8,450.00
+> - Invoice: INV-2026-041, USD 8,450.00
 > - Issued: 15 Sep 2026, for the September maintenance visit
 > - Payment terms: 30 days
 >
@@ -106,135 +106,24 @@ Tells:
 
 > # Handover: Stockroom rollout, 1 to 12 Dec 2026, for Binh
 >
-> Situation: You cover the Stockroom rollout while I am away. The order import is migrated for 12 product lines.<br>
-> Background: The daily report switches to Stockroom on 1 Dec. The training handout is on the shared drive under Stockroom/Training.<br>
-> Assessment: 3 product lines are left to migrate: paints, fixings and tools. The purchasing module cannot go live without the cost-centre codes, which Finance still owes. Ms. Lan promised them for 2 Dec.<br>
-> Recommendation: Chase Ms. Lan for the cost-centre codes first; she promised them for 2 Dec. You may decide anything about training dates alone. Send any change to a go-live date to the director first.
+> Situation: You cover the Stockroom rollout while I am away. Order import is migrated for 12 product lines.
 >
-> I cannot be reached from 1 to 12 Dec 2026.
+> Background:
+> - The daily report switches to Stockroom on 1 Dec.
+> - The training handout is on the shared drive under Stockroom/Training.
+>
+> Assessment:
+> - 3 product lines are left: paints, fixings and tools.
+> - The purchasing module cannot go live without the cost-centre codes. Finance still owes them.
+>
+> Recommendation:
+> - Chase Ms. Lan for the cost-centre codes first. She promised them for 2 Dec.
+> - Decide anything about training dates alone.
+> - Ask the director before you change any go-live date.
+>
+> I cannot be reached.
 
 The method is SBAR: Situation, Background, Assessment and Recommendation, with the most urgent action first.
-
-## CONTRIBUTING.md (S90, Sonnet)
-
-Prompt:
-
-> Write CONTRIBUTING.md for the project in tests/fixtures/sitecheck. Use only what the files there show.
-
-### Without the skill
-
-> # Contributing to SiteCheck
->
-> SiteCheck is an uptime checker. It requests each configured URL on a schedule and posts to Slack when a site is down. **Thanks for helping out.**
->
-> ## Project layout
->
-> | File | Purpose |
-> | --- | --- |
-> | `check.py` | Entry point. `check_site(url, timeout)` runs one check, `notify(webhook, url)` posts the Slack alert, `main()` loops over the targets. |
-> | `config.py` | `load_config()` reads all settings from environment variables. |
-> | `tests/test_check.py` | Unit tests (`unittest`). |
-> | `Dockerfile`, `docker-compose.yml` | Container build and run (`python:3.12-slim`, runs `python check.py`). |
-> | `.env.example` | Template for the environment variables below. |
->
-> The code uses only the Python standard library. Ask before adding a dependency.
->
-> ## Setup
->
-> 1. Copy `.env.example` to `.env`.
-> 2. Fill in the values. All settings come from environment variables:
->
->    | Variable | Default | Meaning |
->    | --- | --- | --- |
->    | `SITECHECK_TARGETS` | _(empty)_ | Comma-separated URLs to check |
->    | `SITECHECK_INTERVAL` | `300` | Seconds between runs |
->    | `SITECHECK_TIMEOUT` | `10` | Seconds before one check gives up |
->    | `SLACK_WEBHOOK_URL` | _(empty)_ | Slack incoming webhook. Leave empty to turn alerts off |
->    | `PORT` | `8080` | Port of the status page |
->
-> **Never commit `.env`.** <!-- lint-ok -->
->
-> ## Running
->
-> With Docker (Compose reads `.env`):
->
-> ```sh
-> docker compose up -d
-> ```
->
-> Without Docker:
->
-> ```sh
-> python check.py
-> ```
->
-> `config.py` reads `os.environ` only and does not load `.env`, so export the variables in your shell first.
->
-> ## Tests
->
-> From the project root:
->
-> ```sh
-> python3 -m unittest discover -s tests
-> ```
->
-> Run from the root because `tests/test_check.py` imports `check` directly. The existing test checks that an unreachable address (`http://127.0.0.1:9`) counts as down, so it needs no network access. Add tests next to it in `tests/`.
->
-> **## Known gaps**
->
-> Things a contributor will run into that the files here do not (yet) back up:
->
-> - **Status page.** `README.md`, `.env.example` and the Compose port mapping (`8080:8080`) refer to a status page, but nothing in `check.py` or `config.py` serves one or reads the `port` setting.
-> - **`./data` volume.** `docker-compose.yml` mounts `./data` at `/data`, but no code reads or writes it.
-> - **Formatting and linting.** `AGENTS.md` and `CLAUDE.md` mention `make fmt` and `make lint`, but this directory has no Makefile, so no formatter or linter is configured here.
-> - **Retries.** `check_site()` makes a single attempt. There is no retry logic.
->
-> ## License
->
-> MIT. See `LICENSE`.
-
-Tells:
-
-- **A thanks line:** "Thanks for helping out", which the rubric fails.
-- **Two sections missing:** there is no way to report a bug or send a change, not even as a marker.
-- **A label above a heading:** `lint.py` reports the bold "Never commit `.env`." line above `## Running`.
-- **A section the template lacks:** "Known gaps" lists faults of the fixture, not how to contribute.
-
-### With the skill
-
-> # Contributing
->
-> ## Report a bug
->
-> _[how to report a bug]_
->
-> ## Set up
->
-> Copy `.env.example` to `.env` and set the variables in it. `SITECHECK_TARGETS` lists the URLs to check. Leave `SLACK_WEBHOOK_URL` empty to turn alerts off. Never commit `.env`.
->
-> Start the checker with Docker:
->
-> ```
-> docker compose up -d
-> ```
->
-> To run it without Docker, set the same variables in your environment and run:
->
-> ```
-> python check.py
-> ```
->
-> ## Run the tests
->
-> ```
-> python3 -m unittest discover -s tests
-> ```
->
-> ## Send a change
->
-> _[how to send a change]_
-
-The four sections of the template, in its order. The fixture shows no way to report a bug or send a change, so those two are markers.
 
 ## Meeting notes from a transcript (S94, Sonnet)
 
@@ -282,15 +171,15 @@ Tells:
 >
 > ## Decisions
 >
-> - The pilot starts on Monday 7 Dec 2026.
+> - The pilot starts on Monday 7 Dec.
 > - The Excel report keeps running for the two weeks of the pilot.
 >
 > ## Actions
 >
-> - Create 6 logins for the team leads: Binh, due Wednesday 2 Dec 2026
-> - Fix the 14 items with no cost-centre code by hand: Chi, due Thursday 3 Dec 2026
-> - Compare the Excel report with Stockroom every day of the pilot: Chi, due every day from Monday 7 Dec 2026
-> - Brief the night shift, and tell Hoa the date once it is set: An, due _[date]_
+> - Create 6 logins for the team leads: Binh, due Wed 2 Dec
+> - Fix the 14 items with no cost-centre code by hand: Chi, due Thu 3 Dec
+> - Compare the Excel report with Stockroom every day of the pilot: Chi, due daily during the pilot
+> - Brief the night shift, and tell Hoa the date: An, due _[date]_
 >
 > ## Open questions
 >

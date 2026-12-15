@@ -52,7 +52,7 @@ Next: [document types](docs/document-types.md) · [example outputs](tests/exampl
 
 ### Which model to use
 
-The skill is made and tested for Sonnet, Haiku and cheaper models. Write with Sonnet: every test scenario passes three attempts of three on it. Haiku gets the structure right and misses one rule of a template in about one document in eight. Opus is not tested. [Test results](tests/results.md) has the figures.
+The skill is made and tested for Sonnet, Haiku and cheaper models. Write with Sonnet: every test scenario passes three attempts of three on it. Haiku gets the structure right and misses one rule of a template in about one document in twenty. Opus is not tested. [Test results](tests/results.md) has the figures.
 
 ### Features
 
