@@ -7,7 +7,7 @@ Each type here follows a standard written for it, named in its heading.
 ```
 # <Name>
 
-<Description: what it does and for whom, in one sentence. A second fact goes on its own line below. Link a reference a visitor may not know, when the repo gives the link.>
+<Description: what it does and for whom, in one sentence. At most one more sentence, for a second fact, on its own line below; how it works belongs in Usage. Link a reference a visitor may not know, when the repo gives the link.>
 
 <Badges: one row from shields.io, each linked to its source>
 
