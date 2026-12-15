@@ -23,6 +23,15 @@ You have a clean working tree at the commit to test, and the section order in [s
 
 Run the writers, judges and auditors from a workflow script, so each step runs as written and none depends on what the session remembers. Run the lint and the quote search as commands, and copy every log row from the files.
 
+[harness/](harness/) holds the scripts for one section. Set `STEPHEN_WORK` to a folder outside the repo: the judge briefs and maps hold the rubrics, so no writer may reach them.
+
+1. Run `STEPHEN_WORK=<folder> python3 tests/harness/section.py <commit> <section number> S1,S2,…`.
+   It writes the prompts and judge briefs, and prints the workflow's args.
+2. Run the workflow `tests/harness/section.js` with those args. It stops after round 1 when a Sonnet output fails.
+3. Run `STEPHEN_WORK=<folder> python3 tests/harness/finish.py <section number> <commit>`.
+   It runs `check.py` on each round and on the audit, and prints the passes and failures.
+4. Add each round's row with `STEPHEN_WORK=<folder> python3 tests/harness/row.py <section> <round> <model> <passed> <failed> <approved> <tokens>`.
+
 If a Sonnet output fails: read the output and the verdict, and decide whether the skill slipped, the rubric is stricter than the skill, or the judge is wrong. Fix the rule or the rubric, commit, and start the section again from step 1.
 
 If the judge and the auditor disagree: a third fresh Opus subagent judges the output, and the majority decides.
