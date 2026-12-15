@@ -79,7 +79,7 @@ A test plan is its cases, one numbered Given-When-Then line per case the source 
 ```
 
 - The label says how much the comment binds. A change that must be made carries no label. `Nit:` is a minor point, `Optional:` or `Consider:` is a suggestion and `FYI:` asks for nothing in this change.
-- One comment per point, with the problem and the why. For a small point the why is one clause (`an unused name reads as a bug`); take it from the source when the source gives one.
+- One comment per point, and every comment gives the problem and the why, a `Nit:` included. For a small point the why is one clause: `Nit: the loop variable i is unused; an unused name reads as a bug, so use _.` Take the why from the source when the source gives one.
 - About the code, never the author: no `you forgot`. Say what is done well only when the source says it. No report headings.
 
 ## CHANGELOG and release notes (Keep a Changelog) <!-- lint-ok -->
