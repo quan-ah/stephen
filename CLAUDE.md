@@ -24,6 +24,7 @@ Rules for changing the `writing` skill. They hold for every edit to `skills/writ
 - Run each scenario once on Haiku, for information. A failure there is logged. It neither blocks approval nor removes the type.
 - Opus judges and does not write test outputs: it costs more, and Sonnet is the standard.
 - An edit to a section withdraws its approval until the section is run again.
+- A release may ship on a spot check when `tests/results.md` and `README.md` say so; the edited sections stay unapproved until their full run.
 - Run the without-skill baseline again only for a scenario whose prompt or rubric changed. A removed scenario is taken out of the results.
 - Follow the rounds in `tests/plan.md`. Record a result only after its run finishes, with the commit it ran on.
 - Log every round as a row in `tests/log.md`. Keep the outputs and verdicts in `tests/runs/<commit>/`, which is not committed, until `tests/examples.md` has been updated from them.

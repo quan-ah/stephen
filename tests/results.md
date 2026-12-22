@@ -1,4 +1,4 @@
-# The skill passes every scenario on Sonnet, and all ten sections are approved
+# The skill passed every scenario on Sonnet in 2.0.x; 2.1.0 has a spot check only
 
 With the skill, all 68 scenarios passed three attempts of three on Sonnet in 2.0.x; 2.1.0 has not had a full run yet. The last full run was from 11 to 15 Dec 2026, at commits `87866af` to `d8cbc9f`. It wrote every section again, one at a time, after an audit cut the skill from 1,605 lines to 1,381: Sonnet wrote each scenario three times and Haiku once, with Opus as judge. Four fixes were made on the way, and each section ran again from round 1 at the commit that holds its fix. The cut removed six scenarios with the features they tested: S22, S28, S29, S30, S90 and S91. The without-skill outputs are from the run of 30 Nov to 11 Dec 2026; no prompt they used has changed since.
 
