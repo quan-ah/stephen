@@ -1,6 +1,6 @@
 # Test log
 
-<sub>Last run: 11 to 15 Dec 2026.</sub>
+<sub>Last full run: 11 to 15 Dec 2026; 2.1.0 spot check: 22 Dec 2026.</sub>
 
 One row per section, round and model, added when the round finishes. [Run the full test](plan.md) says how a round runs. The outputs and verdicts of a run are in `tests/runs/<commit>/`, which is not committed.
 
@@ -55,3 +55,5 @@ The Tokens column gives every token the round's subagents processed, cache reads
 | 15 Dec 2026 | `d8cbc9f` | `editing.md` | 3, other models | Haiku | 5 of 5 | none |  | in the row above |
 | 15 Dec 2026 | `d8cbc9f` | `editing.md` | Audit | Opus, second judge | 3 passed outputs at random: all passes confirmed | none | Approved | in the row above |
 | 15 Dec 2026 | `947c3d5` | S23 triggering | once per prompt | Sonnet, Haiku | Sonnet 9 of 10, Haiku 8 of 10 | Sonnet: the landing page loaded `ui-polish` and not the skill. Haiku: the README and the complaint did not load the skill; the landing page loaded `ui-polish`, then the skill. The three prompts that should not load it loaded nothing on both models, and the plan prompt loaded another plan skill on both. |  | 3.11M for 20 headless runs (38.6k output) |
+| 22 Dec 2026 | `8342908` | 2.1.0 spot check (S34, S89) | 1 attempt each | Gemini Neon (Medium) | 2 of 2 | none; judged in fresh sessions by Claude Opus 5.5 (Medium) with quotes verified and 0 lint hits | Not a full run | 0.27M for 2 writers (judge tokens in row below) |
+| 22 Dec 2026 | `594477e` | 2.1.0 spot check (S18, S24, S37, S56, S62, S77, S95, S98) | 1 attempt each | Gemini Neon (Medium) | 8 of 8 | none; all 8 plus saved S34 and S89 judged in fresh sessions by Claude Opus 5.5 (Medium) with quotes verified and 0 lint hits (S18 not linted) | Not a full run | 2.25M (1.21M for 8 writers, 1.05M for 10 judges, cache reads included) |

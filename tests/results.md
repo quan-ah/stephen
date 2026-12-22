@@ -2,6 +2,8 @@
 
 With the skill, all 68 scenarios passed three attempts of three on Sonnet in 2.0.x; 2.1.0 has not had a full run yet. The last full run was from 11 to 15 Dec 2026, at commits `87866af` to `d8cbc9f`. It wrote every section again, one at a time, after an audit cut the skill from 1,605 lines to 1,381: Sonnet wrote each scenario three times and Haiku once, with Opus as judge. Four fixes were made on the way, and each section ran again from round 1 at the commit that holds its fix. The cut removed six scenarios with the features they tested: S22, S28, S29, S30, S90 and S91. The without-skill outputs are from the run of 30 Nov to 11 Dec 2026; no prompt they used has changed since.
 
+For 2.1.0, ten scenarios ran once each on Gemini Neon (Medium) and were judged in fresh sessions by Claude Opus 5.5 (Medium) with every quote verified: S18, S24, S37, S56, S62, S77, S95 and S98 at `594477e`, plus S34 and S89 saved from `8342908`. All ten passed with zero lint hits (S18 is not linted, as its rubric specifies). This is a targeted spot check across the changed rules and sections, not a full run; 2.1.0 has not had a three-of-three Sonnet approval run.
+
 ## Sonnet passes every scenario in every section
 
 Sonnet is the standard: a scenario counts when all three of its attempts pass. Haiku writes each scenario once, for information. Each figure is from the section's approved run, and [log.md](log.md) has a row for each round.
