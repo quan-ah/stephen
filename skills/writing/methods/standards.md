@@ -46,6 +46,7 @@ For a procedure that named roles must follow every time, and that leaves records
 ```
 
 - The summary states the duration and the impact with their figures, even though Impact repeats them.
+- State each cause in full once (in Root causes), then refer to it briefly elsewhere instead of repeating the explanation in the summary, Detection and Timeline.
 - Blameless: say what the release, the system or the process did. A person's name appears only as an action owner.
 - These sections and no others, in this order. An optional section appears only when the source states its content.
 

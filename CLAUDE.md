@@ -38,8 +38,8 @@ Keep the writer, the judge and the record apart, so no result rests on a model's
 
 ## Follow Wikipedia's signs of AI writing
 
-- `slop.md` and `lint.py` follow [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). Read the page before you change either file, and add every sign it lists that fits a document this skill writes.
-- A phrase a script can match goes in `lint.py` with a line in its self-check. A sign that needs judgement goes in `slop.md`.
+- The prose rules in `SKILL.md` and `lint.py` follow [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). Read the page before you change either file, and add every sign it lists that fits a document this skill writes.
+- A phrase a script can match goes in `lint.py` with a line in its self-check. A sign that needs judgement goes in `SKILL.md`.
 - Run `python3 skills/writing/lint.py --self-check` and lint the repo's own `.md` files after each change to the lint.
 
 ## Depend on no other skill

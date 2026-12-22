@@ -67,11 +67,18 @@ A `style:` line in the request (`style: detailed, warm`) overrides the default. 
 
 ## 3. Write
 
-- Facts, figures, asks, claims, links and severities come from the request or a source file. Arithmetic on them is fine. A missing one follows "Missing details" below.
+- Facts, figures, asks, claims, links and severities come from the request or a source file. Arithmetic is fine when the reader needs the result. A missing one follows "Missing details" below.
 - Active voice, positive form, specific words: real commands, paths, numbers and names.
 - One topic per paragraph, topic sentence first.
 - Sentence-case headings. Mark an official name in Title Case with `<!-- lint-ok -->`.
 - Bold only UI labels, list-item lead-ins and the labels a template bolds. No emoji, no closing summary, no em dash in prose.
+- End at the fact: no `-ing` analysis tails (`…, pointing to…`) and no vague links (`in connection with`, `associated with`). Use plain "is" and "has" (`The tool has a cache`, not `features a cache`).
+- Use the real item count (no reflex rule of three) and name actual members (no false range `from X to Y`).
+- State what a thing is; keep a contrast (`not X, but Y`) only when the source makes one.
+- No intro repeating the heading (`This section explains…`), no word-definition opener (`X refers to…`), and no challenges-and-outlook closer (`Despite these challenges…`).
+- Write connected points as paragraphs rather than inline-header bullets, and keep Markdown (`**bold**`, `##`, `---`, backticks) out of plain text (emails, chat, commit bodies), except `_[what belongs there]_` markers and plain `- ` lists.
+- No engagement questions (`Agree?`), offer menus (`Would you like me to…?`), moral closers, clerk tone (`I have carefully reviewed…`), or edit-summary assurances (`refined for clarity`).
+- Replace clusters of overused words (`key`, `valuable`, `landscape`, `steady`, `matters`, `practical`) with the fact they stand for.
 - Trade terms the trade uses in English stay English. When the source has two names for one thing (`task id`, `entry id`), pick one and use it everywhere. A term keeps one sense through the whole document: `receipt` is money received or a slip of paper, never both. Write each language natively, not as a translation of another.
 
 ### Missing details
@@ -86,8 +93,7 @@ When the document needs a detail that neither the request nor a source gives, ta
 
 1. Compare the draft with the template, slot by slot. Add every slot the draft lacks, unless the template marks it optional. Cut every section the template lacks.
 2. Check every fact, figure, name and cause in the draft against the request and the source files. Cut what neither gives, or mark it as "Missing details" says. That includes a quantity or time word (`most`, `in minutes`, `three weeks`) and a cause the source only implies.
-3. Read `slop.md` and check the draft against each row in turn, the last sentence and every list of three first. Fix every tell the lint can't catch.
-4. Run `python3 <this skill's folder>/lint.py FILE` and fix every hit. A hit in text the source fixes word for word (a quote, an approved phrase, a UI label, copied output) is not fixed: keep the text, and in a Markdown file mark its line `<!-- lint-ok -->`. A draft with no file (an email, a commit message) goes in on stdin: `python3 <this skill's folder>/lint.py -`. The lint needs Python 3 and no packages. When you cannot run code, check the draft by reading it against the lists at the top of `lint.py`, and say in your reply that the lint did not run.
-5. When the request or the template gives a length, the lint counts the words: `python3 <this skill's folder>/lint.py --words MIN-MAX FILE`. For a stated word count, MIN-MAX is 75% to 125% of it. Never estimate the count. A draft under MIN is not finished: give each fact from the source its own sentence, and say what each figure measures, until the lint passes. Add no fact to reach the length.
-6. Run the lint again after each fix. The check is done when it prints nothing, or only hits in text you may not change: text the source fixes word for word, a tell the user asked for, or, on a change to an existing document, text you were not asked to change. Name that last kind in your reply.
+3. Run `python3 <this skill's folder>/lint.py FILE` and fix every hit. A hit in text the source fixes word for word (a quote, an approved phrase, a UI label, copied output) is not fixed: keep the text, and in a Markdown file mark its line `<!-- lint-ok -->`. A draft with no file (an email, a commit message) goes in on stdin: `python3 <this skill's folder>/lint.py -`. The lint needs Python 3 and no packages. When you cannot run code, check the draft by reading it against the lists at the top of `lint.py`, and say in your reply that the lint did not run.
+4. When the request or the template gives a length, the lint counts the words: `python3 <this skill's folder>/lint.py --words MIN-MAX FILE`. For a stated word count, MIN-MAX is 75% to 125% of it. Never estimate the count. Never pad with arithmetic, filler definitions or repetition to reach MIN: if the source's facts run out short of MIN, stop short and say why in your reply.
+5. Run the lint again after each fix. The check is done when it prints nothing, or only hits you may not fix: text the source fixes word for word, a tell the user asked for, an under-MIN word count when the source's facts have run out and your reply says so, or, on a change to an existing document, text you were not asked to change. Name that last kind in your reply.
 

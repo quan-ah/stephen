@@ -64,14 +64,14 @@ Next: [document types](docs/document-types.md) · [example outputs](tests/exampl
 
 ### Which model to use
 
-The skill is made and tested for Sonnet, Haiku and cheaper models. Write with Sonnet: every test scenario passes three attempts of three on it. Haiku gets the structure right and misses one rule of a template in about one document in twenty. Opus is not tested. [Test results](tests/results.md) has the figures.
+The skill is made and tested for Sonnet, Haiku and cheaper models. Write with Sonnet: all 68 test scenarios passed three attempts of three on it in 2.0.x (2.1.0 has not had a full run yet). Haiku gets the structure right and misses one rule of a template in about one document in twenty. Opus is not tested. [Test results](tests/results.md) has the figures.
 
 ### Features
 
 - **A published method for each document.** Diátaxis for guides, BLUF for email, the Minto Pyramid for a memo, AIDA for a landing page, and more.
 - **A depth for each type.** Three depths (ultra-concise, concise, detailed). Add `style: detailed, warm` to a request to set the depth and the tone. The depth never changes the structure. [SKILL.md](skills/writing/SKILL.md) gives each type's default.
 - **No invented facts.** A detail the request does not give is asked for before the draft, or marked `_[what belongs there]_` in it.
-- **A check for AI tells.** [lint.py](skills/writing/lint.py) flags the phrases and patterns a script can match, and [slop.md](skills/writing/slop.md) lists the ones that need a read. Both follow Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing).
+- **A check for AI tells.** [lint.py](skills/writing/lint.py) flags the phrases and patterns a script can match, and [SKILL.md](skills/writing/SKILL.md) states the ones that need a read. Both follow Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing).
 - **Edits that change only what you ask.** Ask for shorter, longer or warmer and every other line stays as it is. Ask for a review and you get a list of mismatches before any rewrite. [editing.md](skills/writing/editing.md) has the rules.
 
 Writing with the skill takes about 1.6 to 1.8 times the output tokens, and the finished document is about 45% shorter. [Token cost](tests/results.md#writing-with-the-skill-costs-more-output-tokens-and-the-saving-is-in-reading) has the figures.
@@ -85,14 +85,14 @@ No other plugin is needed. When another skill has already set a document's struc
 - [Document types](docs/document-types.md): every type the skill writes, with its method and the method's source.
 - [Departures from the sources](docs/deviations.md): every place a template says more or less than its source, and why.
 - [Example outputs](tests/examples.md): three scenarios written with and without the skill, with each tell marked.
-- [Test results](tests/results.md): all 68 scenarios pass three attempts of three on Sonnet and 65 of 68 on Haiku, which model to use and the limits of the run.
+- [Test results](tests/results.md): all 68 scenarios passed three attempts of three on Sonnet and 65 of 68 on Haiku in 2.0.x (2.1.0 has not had a full run yet), which model to use and the limits of the run.
 - [Run the full test](tests/plan.md): the rounds that approve a section, and how each run is logged.
 - [Test scenarios](tests/scenarios.md): each prompt with its rubric.
 - [CLAUDE.md](CLAUDE.md): the rules for changing the skill.
 
 ## Contributing
 
-1. Edit the rule: a phrase a script can match goes in `skills/writing/lint.py`, a tell that needs a read goes in `skills/writing/slop.md`, and a structure rule goes under its template in `skills/writing/methods/`.
+1. Edit the rule: a phrase a script can match goes in `skills/writing/lint.py`, a tell that needs a read goes in `skills/writing/SKILL.md`, and a structure rule goes under its template in `skills/writing/methods/`.
 2. Run `python3 skills/writing/lint.py --self-check`, then the scenarios of the section you changed, as [Run the full test](tests/plan.md) says.
 3. For the optional Claude packaging, raise `version` in `.claude-plugin/plugin.json` and run `python3 package.py` to rebuild `dist/stephen.zip`.
 4. Commit your changes. If you installed via symlink into `~/.agents/skills/writing`, edits are live right away.

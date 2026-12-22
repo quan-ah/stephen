@@ -1,7 +1,7 @@
 """Flag mechanical AI tells: banned phrases (AI vocabulary, hedges, chat openers and closers),
 unfilled placeholders, chatbot link tracking, em dashes, emoji, Title Case headings, a second
 level-1 heading, eyebrow labels, zero-padded section numbers, aphoristic cadence and a sentence
-repeated three times. The tells this cannot catch are in slop.md.
+repeated three times. The tells this cannot catch are in SKILL.md.
 
 Usage: python3 lint.py FILE...   (exit 1 if anything is flagged; "-" reads a draft from stdin;
                                   exit 2 if no file is given or a file cannot be read)

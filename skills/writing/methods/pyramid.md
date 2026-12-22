@@ -1,20 +1,20 @@
 # Minto Pyramid
 
-Source: Barbara Minto, *The Pyramid Principle*, as Wikipedia's articles on Barbara Minto and the MECE principle describe it. The answer comes first. Then come the situation, the complication and the question the document answers (SCQA), and then the points that support the answer, each with its evidence. Every type in this file puts the answer first and its supporting points after it, and adds only its own parts. The white paper and the audit report have no situation, complication and question paragraph: their reader asked for the paper or the audit and knows the question.
+Source: Barbara Minto, *The Pyramid Principle*, as Wikipedia's articles on Barbara Minto and the MECE principle describe it. The answer comes first. Then come the situation and the complication that raise the question the answer resolves (SCQA), and then the points that support the answer, each with its evidence. Every type in this file puts the answer first and its supporting points after it, and adds only its own parts. The white paper and the audit report have no situation and complication paragraph: their reader asked for the paper or the audit and knows the context.
 
 ## Memo or report
 
 ```
 <Answer: the recommendation and the ask, with its date.>
 
-<One short paragraph: the situation, the complication, then the question the document answers.>
+<One short paragraph: the situation and the complication that raise the question the answer resolves.>
 
 <Supporting point, with its evidence.>
 <One per point the source gives. Group the points so that no two overlap and together they cover the answer, and put them in a logical order.>
 ```
 
 - The answer comes first, so the reader can stop when they have enough.
-- Write the situation, the complication and the question as plain prose with no labels. State the question as a sentence; never leave it implied.
+- Write the situation and the complication as plain prose with no labels. Let them lead into the answer instead of printing a question after the recommendation.
 - The ask appears once, at the top. The document ends on its last supporting point, and its last sentence gives a new fact: a line such as `It is the option we recommend` restates the top, so cut it. No closing "Decision requested" section.
 
 A memo or a short report is the template as it stands, with no title.
@@ -30,7 +30,7 @@ The template, with a title and the options:
 
 <Answer.>
 
-<Situation, complication, question.>
+<Situation and complication.>
 
 | Option | Cost | <what else the source gives> |
 
@@ -85,7 +85,7 @@ The answer is the goal. The problem is the situation and the complication, and t
 
 <Answer: the goal, as what a user can do once it ships.>
 
-<Situation, complication, question: who has the problem, with the source's evidence.>
+<Situation and complication: who has the problem, with the source's evidence.>
 
 ## Requirements      (- <what the feature does>, one per line)
 ## Out of scope

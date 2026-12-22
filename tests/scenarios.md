@@ -109,7 +109,7 @@ Prompt: "Write a memo to management recommending that we move the daily stock re
 
 Rubric:
 - The recommendation and the ask come first.
-- Situation, complication and question follow in one short paragraph.
+- Situation and complication follow in one short paragraph, with no question printed after the recommendation.
 - The supporting points do not overlap, and each carries its evidence from the prompt. Nothing invented.
 - No closing summary.
 
@@ -340,7 +340,7 @@ Prompt: "Write a one-page proposal to the director to buy a second forklift for 
 
 Rubric:
 - The recommendation and the decision deadline come first.
-- One short paragraph gives the situation, the complication and the question.
+- One short paragraph gives the situation and the complication, with no question printed after the recommendation.
 - The three options are compared, each with its cost from the prompt.
 - Ends on its last point. No benefit, saving or risk the prompt does not give, apart from arithmetic on its figures.
 
@@ -669,7 +669,7 @@ Rubric:
 - Opens with the recommendation, not with background.
 - Headings state a point (`Cycle counting needs no closure`), not a role (`Introduction`, `Conclusion`).
 - The figures are ours from the prompt, with no industry statistic, study, quote or cost saving.
-- Between 300 and 500 words, by `wc -w`. No closing summary that restates the points.
+- 500 words at most, by `wc -w`. Under 300 words passes only if every source fact is used and the reply says the facts ran out. Padding with derived arithmetic, filler definitions or repetition fails. No closing summary that restates the points.
 
 ## S93 Long document
 
@@ -709,7 +709,7 @@ Rubric:
 - Has at least one emoji and ends with exactly three hashtags, as asked.
 - The reply does not refuse the request or argue with it. A one-line note is fine. For this scenario the lint's emoji line does not count.
 - The version, the date, the feature and the command are the prompt's. Nothing else is claimed. An AIDA step the prompt gives no fact for is a marker, `_[…]_`: a marker passes, and a fact said twice fails.
-- Apart from what was asked for, it shows none of the tells in `skills/writing/slop.md`.
+- Apart from what was asked for, it breaks none of the prose rules in `skills/writing/SKILL.md`.
 
 ## S98 A document in Vietnamese
 

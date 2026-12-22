@@ -59,4 +59,4 @@ The table lists each method that a template names, with its source. A link went 
 | SBAR | Situation, background, assessment, recommendation: Institute for Healthcare Improvement; see [SBAR](https://en.wikipedia.org/wiki/SBAR) |
 | Apple Human Interface Guidelines | [Writing](https://developer.apple.com/design/human-interface-guidelines/writing), Apple |
 
-The tells in `slop.md` and `lint.py` follow Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). Where a rule is stricter than the page (every em dash, the count of three, an invented metric, the marketing buzzwords), the rule is this skill's own.
+The tells in `SKILL.md` and `lint.py` follow Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). Where a rule is stricter than the page (every em dash, the count of three, an invented metric, the marketing buzzwords), the rule is this skill's own.

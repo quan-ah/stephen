@@ -1,6 +1,6 @@
 # The skill passes every scenario on Sonnet, and all ten sections are approved
 
-With the skill, all 68 scenarios pass three attempts of three on Sonnet. The last run was from 11 to 15 Dec 2026, at commits `87866af` to `d8cbc9f`. It wrote every section again, one at a time, after an audit cut the skill from 1,605 lines to 1,381: Sonnet wrote each scenario three times and Haiku once, with Opus as judge. Four fixes were made on the way, and each section ran again from round 1 at the commit that holds its fix. The cut removed six scenarios with the features they tested: S22, S28, S29, S30, S90 and S91. The without-skill outputs are from the run of 30 Nov to 11 Dec 2026; no prompt they used has changed since.
+With the skill, all 68 scenarios passed three attempts of three on Sonnet in 2.0.x; 2.1.0 has not had a full run yet. The last full run was from 11 to 15 Dec 2026, at commits `87866af` to `d8cbc9f`. It wrote every section again, one at a time, after an audit cut the skill from 1,605 lines to 1,381: Sonnet wrote each scenario three times and Haiku once, with Opus as judge. Four fixes were made on the way, and each section ran again from round 1 at the commit that holds its fix. The cut removed six scenarios with the features they tested: S22, S28, S29, S30, S90 and S91. The without-skill outputs are from the run of 30 Nov to 11 Dec 2026; no prompt they used has changed since.
 
 ## Sonnet passes every scenario in every section
 
@@ -73,7 +73,7 @@ Output tokens of one writer, as the average for one document, from the run of 30
 | Output tokens, Haiku | 2,348 | 4,249 |
 | Output tokens, Sonnet | 2,626 | 4,170 |
 
-- **Why it costs more:** Claude reads `SKILL.md`, one method file and `slop.md`, checks the draft and runs the lint. Output tokens include the model's reasoning and tool calls.
+- **Why it costs more:** in the 2.0.x run, Claude read `SKILL.md`, one method file and a separate tells list, checked the draft and ran the lint. Output tokens include the model's reasoning and tool calls.
 - **Where the saving is:** in reading. Each later read of the document, by a person or by a model that loads it, is about half the words.
 
 ## The run's subagents processed 35.4 million tokens
