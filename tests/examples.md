@@ -4,7 +4,7 @@
 
 Three of the test scenarios, each with the same prompt written twice on Sonnet: once with no writing skill and once with `stephen:writing`. The outputs are unedited, apart from the bold. Each pair is the first attempt with the skill, from its section's approved run, and the one output without it, from the run before: the prompts have not changed since.
 
-In each output written without the skill, **bold** marks a tell. The list under it names each one. A tell is on the list because a rubric judge failed it, `lint.py` reports it, it is a row in `skills/writing/slop.md`, or it says something the prompt does not give. The writer without the skill also kept bold labels of its own; those are taken out here, so that bold means a tell.
+In each output written without the skill, **bold** marks a tell. The list under it names each one. A tell is on the list because a rubric judge failed it, `lint.py` reports it, it breaks a prose rule in `skills/writing/SKILL.md`, or it says something the prompt does not give. The writer without the skill also kept bold labels of its own; those are taken out here, so that bold means a tell.
 
 The scenarios and rubrics are in [scenarios.md](scenarios.md), and the run's totals are in [results.md](results.md).
 
