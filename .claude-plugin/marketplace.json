@@ -5,8 +5,9 @@
   "plugins": [
     {
       "name": "stephen",
+      "version": "2.0.1",
       "source": "./",
-      "description": "How Claude writes documents: the method sets the structure, the dial sets the depth and tone."
+      "description": "How Claude writes documents: the method sets the structure, the depth sets how much each part holds."
     }
   ]
 }

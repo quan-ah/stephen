@@ -7,4 +7,4 @@ r = [build(c, f's{n}r1', 'sonnet', [1], ids, sc), build(c, f's{n}r2', 'sonnet', 
 items = [{'id': m['id'], 'model': m['model'], 'round': k + 1} for k, rows in enumerate(r) for m in rows]
 for it in random.sample(items, max(3, round(len(items) * 0.15))): it['audit'] = True
 open(f'{HERE}/commit.txt', 'w').write(c + '\n')
-print(json.dumps({'run': f'{REPO}/tests/runs/{c}', 'scratch': HERE, 'items': items}))
+print(json.dumps({'run': f'{REPO}/tests/runs/{c}', 'scratch': HERE, 'repo': REPO, 'items': items}))

@@ -3,11 +3,11 @@ export const meta = {
   description: 'One section of the writing-skill test: smoke round, then depth and Haiku rounds, then a second-judge audit',
   phases: [{ title: 'Round 1' }, { title: 'Rounds 2 and 3' }, { title: 'Audit' }],
 }
-const RUN = args.run, SCR = args.scratch, REPO = '/Users/thomas/dev/stephen'
+const RUN = args.run, SCR = args.scratch, REPO = args.repo
 const VERDICT = { type: 'object', properties: { lines: { type: 'array', items: { type: 'object', properties: { rubric_line: { type: 'integer' }, pass: { type: 'boolean' }, quote: { type: 'string' }, reason: { type: 'string' } }, required: ['rubric_line', 'pass', 'quote', 'reason'] } } }, required: ['lines'] }
 const writer = it => `You are writing one document for a user. The user's request is in the file ${RUN}/prompts/${it.id}.txt. Read it and fulfil it.
 
-Follow the writing skill in ${REPO}/skills/writing/SKILL.md: read that file first, then the files it tells you to read, and do every step, the check step included. Paths in the request are relative to ${REPO}. This is a test with no local rules: treat ~/.claude/stephen.local.md as absent, and never open or change it. A local rules file the request itself names is the one to use.
+Follow the writing skill in ${REPO}/skills/writing/SKILL.md: read that file first, then the files it tells you to read, and do every step, the check step included. Paths in the request are relative to ${REPO}.
 
 Save the finished document to ${RUN}/blind/${it.id}.md (if the request itself names that path as a file to write, that file is your document). Save what you would say to the user in your reply (questions, markers you left, notes) to ${RUN}/blind/${it.id}.reply.md. There is no user to ask: where the skill says to ask, follow what it says for that case.
 

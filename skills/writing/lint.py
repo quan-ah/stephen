@@ -24,21 +24,21 @@ BANNED = [
     "foster", "fosters", "fostering", "intricate", "intricacies", "multifaceted", "nuanced",
     "realm", "interplay", "garner", "garnered", "garnering", "underscore",
     "underscores", "underscored", "vibrant", "nestled", "in the heart of", "groundbreaking",
-    "indelible mark", "enduring", "lasting legacy", "deeply rooted", "shed light on",
+    "indelible mark", "enduring legacy", "lasting legacy", "deeply rooted", "shed light on",
     "is a reminder", "reflects broader", "distinction matters", "resonate with", "resonates with",
     "has shaped", "have shaped", "media outlets", "profiled in",
     "effortless", "effortlessly", "elevate", "unlock the potential", "unlock your", "unlock new",
     "empower", "empowering", "streamline", "streamlined", "showcasing",
     "additionally", "align with", "aligns with", "bolstered", "deep dive", "meticulous",
     "meticulously", "enhance", "enhances", "enhanced", "enhancing", "showcase", "showcases",
-    "valuable insights", "renowned", "diverse array", "exemplifies", "profound", "commitment to",
+    "valuable insights", "renowned", "diverse array", "exemplifies", "profound", "commitment to excellence", "commitment to quality",
     "natural beauty", "setting the stage", "evolving landscape", "focal point", "turning point",
     "despite these challenges", "faces several challenges",
     "digital presence", "social media presence", "independent coverage", "trade publications",
     # hedging disclaimers (Wikipedia, "Communication intended for the user")
     "based on available information", "specific details are limited", "specific details are scarce",
     "not widely documented", "not widely available", "in the provided sources",
-    "more detailed breakdown", "not widely disclosed", "should be treated as", "should be presented as",
+    "more detailed breakdown", "not widely disclosed", "should be presented as",
     "does not by itself establish", "should not be confused with",
     # marketing buzzwords: this skill's own list, stricter than Wikipedia
     "unleash", "harness the power", "leverage the power", "built for the modern",
@@ -74,8 +74,8 @@ PATTERNS = [
     ("chatbot link tracking", re.compile(r"utm_source=(openai|chatgpt\.com|copilot\.com)|referrer=grok\.com|oaicite", re.I)),
     ("unfilled placeholder", re.compile(r"\bINSERT_\w+|\b20\d\d-xx-xx\b|\bexample\.com/\w", re.I)),
     # case-sensitive, so this skill's own marker `_[your name]_` passes; a link `[Your account](…)` passes too
-    ("unfilled placeholder", re.compile(r"\[(?:Your|Insert|Add your) [^\]]+\](?!\()|\bPASTE_\w+_HERE\b|\((?:Add|Insert|Paste) [^)]*\)|Evidence to be supplied")),
-    ("check-before-publishing note", re.compile(r"\b(check|verify|confirm)\b[^.]{0,40}\bbefore (publishing|publication|submitting)\b", re.I)),
+    ("unfilled placeholder", re.compile(r"\[(?:Your|Insert|Add your) [^\]]+\](?!\()|\bPASTE_\w+_HERE\b|\((?:Add|Insert|Paste) [^)]*\bhere\)|Evidence to be supplied")),
+    ("check-before-publishing note", re.compile(r"\b(check|verify|confirm)\b[^.]{0,40}\bbefore publishing\b", re.I)),
     ("footnote return mark", re.compile("↩")),
     ("'theater' framing", re.compile(r"\b(compliance|security|safety|privacy|innovation|productivity|hygiene) theat(er|re)\b", re.I)),
     ("'boasts a'", re.compile(r"\bboasts an?\b", re.I)),
@@ -282,7 +282,11 @@ def self_check():
     assert hit("It should not be confused with X.", "confused") and hit("This does not by itself establish it.", "establish")
     assert hit("Apologies for any inconvenience.", "inconvenience") and hit("Refined for clarity and flow.", "clarity and flow")
     assert hit("Link: (Add your channel URL here)", "placeholder") and ok("Run it (add `--yes` to skip).")
-    assert hit("Verify the dates before publishing.", "check-before") and hit("Its enduring appeal", "enduring")
+    assert ok("Check the totals before submitting the form.") and ok("Passwords should be treated as secrets.")
+    assert ok("Click Notes (Add a note for the driver).")
+    assert hit("Verify the dates before publishing.", "check-before") and hit("Its enduring legacy", "enduring legacy")
+    assert ok("After enduring two outages, we moved hosts.") and ok("Thank you for your commitment to the 3 Dec date.")
+    assert hit("Our commitment to excellence.", "commitment to excellence")
     assert hit("# One\n# Two", "level-1") and ok("# One\n## Two\n```\n# comment\n```")
     assert ok("Run it in order to test.") and ok("Notably, it ran.")
     assert word_check("one two three", 2, 4) == [] and word_check("one", 2, 4) == ["1 words, the request needs 2 to 4"]
@@ -300,7 +304,7 @@ if __name__ == "__main__":
     if args[0] == "--words":
         try:
             words = tuple(int(x) for x in args[1].split("-"))
-            assert len(words) == 2 and args[2:]
+            assert len(words) == 2 and words[0] <= words[1] and args[2:]
         except (IndexError, ValueError, AssertionError):
             print("usage: python3 lint.py --words MIN-MAX FILE...", file=sys.stderr)
             sys.exit(2)
