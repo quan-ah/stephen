@@ -4,10 +4,10 @@
 
 # Stephen
 
-A skill for Claude on the web, Claude Code and other agents that sets how every document is written: the method sets the structure, and the depth sets how much each part holds.
+A writing skill for coding agents, Claude on the web and other tools that sets how every document is written: the method sets the structure, and the depth sets how much each part holds.
 
-[![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](.claude-plugin/plugin.json)
-[![Skill](https://img.shields.io/badge/skill-stephen%3Awriting-blue)](skills/writing/SKILL.md)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-writing-blue)](skills/writing/SKILL.md)
+[![Claude plugin](https://img.shields.io/badge/Claude-plugin-D97757)](.claude-plugin/plugin.json)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3-3776AB)](skills/writing/lint.py)
 
@@ -15,7 +15,23 @@ A skill for Claude on the web, Claude Code and other agents that sets how every 
 
 ## Installation
 
-### Claude on the web
+### `~/.agents/skills` (recommended)
+
+`skills/writing` is the source of the skill and follows the open [Agent Skills](https://agentskills.io) format. Link or copy it into `~/.agents/skills/writing`:
+
+```sh
+git clone https://github.com/quan-ah/stephen.git
+mkdir -p ~/.agents/skills
+ln -s "$PWD/stephen/skills/writing" ~/.agents/skills/writing
+```
+
+To install without a symlink, copy `skills/writing` to `~/.agents/skills/writing` instead. The check step runs `lint.py`, which needs Python 3 and nothing else.
+
+### Optional Claude packaging
+
+The repo also ships `.claude-plugin/` and a prebuilt ZIP for Claude environments.
+
+**Claude on the web:**
 
 1. Download [stephen.zip](https://github.com/quan-ah/stephen/raw/main/dist/stephen.zip).
 2. In Claude, open **Settings**, then **Plugins**, then **Browse plugins**.
@@ -23,18 +39,14 @@ A skill for Claude on the web, Claude Code and other agents that sets how every 
 
 The skill's check step runs `lint.py`, so code execution must be on.
 
-### Claude Code
+**Claude Code:**
 
-```
+```sh
 claude plugin marketplace add quan-ah/stephen
 claude plugin install stephen@stephen
 ```
 
-Restart Claude Code. The skill appears as `stephen:writing`. Its check step runs `lint.py`, which needs Python 3 and nothing else.
-
-### Other agents
-
-The skill follows the open [Agent Skills](https://agentskills.io) format. Copy the folder `skills/writing` into the folder your agent reads skills from.
+Restart Claude Code. The skill appears as `stephen:writing`.
 
 ## Usage
 
@@ -43,8 +55,8 @@ The skill follows the open [Agent Skills](https://agentskills.io) format. Copy t
 You will have a commit message written by a named method and checked for AI tells.
 
 1. Stage a change in any git repository.
-2. Ask Claude: `Write the commit message for the staged change.`
-   Claude loads `stephen:writing`, fills the commit template and runs the lint on the draft.
+2. Ask your agent: `Write the commit message for the staged change.`
+   It loads the `writing` skill, fills the commit template and runs the lint on the draft.
 3. Ask for another depth or tone: `Make it detailed.`
    The structure stays; only the depth changes.
 
@@ -82,9 +94,8 @@ No other plugin is needed. When another skill has already set a document's struc
 
 1. Edit the rule: a phrase a script can match goes in `skills/writing/lint.py`, a tell that needs a read goes in `skills/writing/slop.md`, and a structure rule goes under its template in `skills/writing/methods/`.
 2. Run `python3 skills/writing/lint.py --self-check`, then the scenarios of the section you changed, as [Run the full test](tests/plan.md) says.
-3. Raise `version` in `.claude-plugin/plugin.json`. An installed plugin stays on its version until the number changes.
-4. Run `python3 package.py`, which builds `dist/stephen.zip` again for Claude on the web.
-5. Commit, then run `claude plugin update stephen@stephen`. The installed plugin is a copy, so an edit is not live until then.
+3. For the optional Claude packaging, raise `version` in `.claude-plugin/plugin.json` and run `python3 package.py` to rebuild `dist/stephen.zip`.
+4. Commit your changes. If you installed via symlink into `~/.agents/skills/writing`, edits are live right away.
 
 ## License
 
