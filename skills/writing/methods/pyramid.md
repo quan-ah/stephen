@@ -38,6 +38,7 @@ The template, with a title and the options:
 ```
 
 - Compare every option the source gives, each with its cost.
+- Below the table, say why the recommended option wins, using only the figures that decide it. Don't restate a row or add a paragraph for a point the table already makes.
 - The reason for the recommended option comes from the source's figures, and so does every drawback or benefit of an option.
 
 ## White paper or long report
