@@ -1,0 +1,9 @@
+name: check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 skills/writing/lint.py --self-check
+      - run: python3 package.py && git diff --exit-code dist/
