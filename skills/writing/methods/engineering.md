@@ -2,6 +2,18 @@
 
 Each type here follows a standard written for it, named in its heading.
 
+## Contents
+
+- Design doc or spec
+- RFC
+- ADR
+- User story and test cases
+- Docstring and comments
+- Code review comment
+- CHANGELOG and release notes
+- Commit message
+- PR description
+
 ## Design doc or spec (Design Docs at Google, detailed) <!-- lint-ok -->
 
 ```

@@ -2,6 +2,16 @@
 
 Source: US Army Regulation 25-50. The first two lines give the reader the bottom line: what they must know or do, and by when. Everything after supports those two lines. The regulation also asks for short sentences, about 15 words on average. Every type in this file follows that rule and adds only its own parts.
 
+## Contents
+
+- Email
+- Types that follow the email: executive summary, staff announcement, complaint letter, meeting invitation
+- Status report
+- Chat message
+- Status page notice
+- Customer-support reply
+- Meeting notes
+
 ## Email
 
 ```

@@ -2,6 +2,16 @@
 
 Each type here follows a standard written for that one type.
 
+## Contents
+
+- SOP
+- Incident postmortem
+- Bug report
+- Slides
+- Feedback or performance review
+- Handover note
+- UI microcopy
+
 ## SOP (EPA QA/G-6)
 
 For a procedure that named roles must follow every time, and that leaves records (approvals, checklists, filings).
