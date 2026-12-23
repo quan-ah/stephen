@@ -4,6 +4,8 @@ With the skill, all 68 scenarios passed three attempts of three on Sonnet in 2.0
 
 For 2.1.0, ten scenarios ran once each on Gemini Neon (Medium) and were judged in fresh sessions by Claude Opus 5.5 (Medium) with every quote verified: S18, S24, S37, S56, S62, S77, S95 and S98 at `594477e`, plus S34 and S89 saved from `8342908`. All ten passed with zero lint hits (S18 is not linted, as its rubric specifies). This is a targeted spot check across the changed rules and sections, not a full run; 2.1.0 has not had a three-of-three Sonnet approval run.
 
+For `f46b4f0`, three scenarios (S4, S27 and S99) ran once each on Gemini Neon (Medium) and were judged in fresh sessions by Claude Opus 5.5 (Medium) with quotes checked by `tests/check.py`: S4 and S27 ran on a tree that differs from `f46b4f0` only in the step 4.3 example, and S99 is the rerun on `f46b4f0`. All three passed (0 lint hits on S4 and S27; 2 allowed hits on `Enhanced` in `Enhanced Support Plan` on lines 1 and 5 of S99, both named in the reply; tokens: 0.73M first round for S4, S27 and an earlier S99 prompt since replaced, plus 0.16M for the S99 rerun). Step 4 of `SKILL.md`, `methods/bluf.md`, `methods/diataxis.md`, `methods/engineering.md` and `methods/standards.md` are spot-checked and stay unapproved until their full run.
+
 ## Sonnet passes every scenario in every section
 
 Sonnet is the standard: a scenario counts when all three of its attempts pass. Haiku writes each scenario once, for information. Each figure is from the section's approved run, and [log.md](log.md) has a row for each round.
@@ -122,6 +124,7 @@ S23 ran on 15 Dec 2026 with the headless CLI outside this repo, with the plugin 
 - Haiku loaded it for four of the seven prompts, the landing page included, after `ui-polish`. In the run before, it loaded it for the commit message only, so one run does not settle a prompt for Haiku.
 - The plan prompt loaded `superpowers:writing-plans` on both models, which the scenario accepts.
 - The 20 runs processed 3.11 million tokens, of which 38,638 were output.
+- On 22 Dec 2026, S23 also ran once per prompt in fresh `agy` sessions on Gemini Neon (Medium) without Claude Code, before the edits in `f46b4f0` (the skill description did not change). It loaded `SKILL.md` on all 6 prompts with no other skill (commit, README shorter, email, runbook, complaint, landing page), loaded `brainstorming` and `writing-plans` on the plan prompt (accepted), and loaded nothing on the 3 non-writing prompts (10 of 10, 0.77M tokens, 16,454 output).
 
 ## The run has these limits
 

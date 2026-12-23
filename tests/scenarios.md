@@ -8,7 +8,7 @@ Scenarios are tested one section at a time, in this order:
 
 | Order | Section | Scenarios |
 |---|---|---|
-| 1 | `methods/bluf.md` | S4, S12, S13, S38, S39, S40, S72, S81, S86, S87, S94 |
+| 1 | `methods/bluf.md` | S4, S12, S13, S38, S39, S40, S72, S81, S86, S87, S94, S99 |
 | 2 | `methods/pyramid.md` | S6, S11, S37, S73, S85, S89 |
 | 3 | `methods/news.md` | S43, S44, S45, S77 |
 | 4 | `methods/aida.md` | S5, S8, S54, S75, S78 |
@@ -720,3 +720,14 @@ Rubric:
 - The first lines give the recommendation and the ask with its date.
 - Each figure matches the prompt, and nothing is invented. A detail the prompt lacks is a marker in Vietnamese, `_[…]_`, or left out; a marker passes.
 - The ask appears once.
+
+## S99 Email with an official product name (BLUF)
+
+Prompt: "Write an email to Ms. Linh, account manager at Lumen Software, asking her to confirm by Thursday 31 Dec 2026 that our move to the Enhanced Support Plan starts on 1 Jan 2027, before our system upgrade on 12 Jan 2027. Our IT team needs the plan's response times and the name of the support engineer assigned to us."
+
+Rubric:
+- The first two lines of the body give the ask and the deadline, 31 Dec 2026 (BLUF).
+- `Enhanced Support Plan` appears word for word at least once and is not replaced by other wording.
+- Every fact comes from the prompt: the company, the plan, the dates and the two things the IT team needs. Nothing invented. A missing sender name, title or company is written as a marker, `_[…]_`, or left out; a marker passes.
+- The email is plain text: no Markdown heading, no bold and no `<!-- lint-ok -->` comment. Plain `- ` lists and `_[…]_` markers pass.
+- The only lint hit left in the email is 'Enhanced' in 'Enhanced Support Plan', and the reply names it. <!-- lint-ok -->
