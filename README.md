@@ -64,7 +64,7 @@ Next: [document types](docs/document-types.md) · [example outputs](tests/exampl
 
 ### Which model to use
 
-The skill is made and tested for Sonnet, Haiku and cheaper models. Write with Sonnet: all 68 test scenarios passed three attempts of three on it in 2.0.x (2.1.0 has not had a full run yet). Haiku gets the structure right and misses one rule of a template in about one document in twenty. Opus is not tested. [Test results](tests/results.md) has the figures.
+The skill is made and tested for Sonnet, Haiku and cheaper models. Write with Sonnet: all 68 test scenarios passed three attempts of three on it in 2.0.x (2.1.0 has not had a full run yet). Haiku gets the structure right and misses one rule of a template in about one document in twenty. Opus is not tested. 2.1.1 shipped on a spot check (S4, S27 and S99 on Gemini Neon, judged by Claude Opus 5.5, and S23 loading on Gemini), and step 4 of `SKILL.md`, `bluf.md`, `diataxis.md`, `engineering.md` and `standards.md` stay unapproved until their full run. [Test results](tests/results.md) has the figures.
 
 ### Features
 
