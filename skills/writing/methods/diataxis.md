@@ -11,6 +11,17 @@ Source: https://diataxis.fr. Documentation has four modes. Each page serves one 
 
 To place a section, ask (1) is it about doing or knowing? (2) is the reader learning or working? Doing + learning = tutorial, doing + working = how-to, knowing + working = reference, knowing + learning = explanation. A section that lands in another mode moves to that mode's page and leaves a link behind.
 
+## Contents
+
+- Quick guide
+- How-to
+- Reference
+- API reference
+- FAQ
+- Explanation
+- User guide
+- Types that follow the how-to: runbook, upgrade guide, staff guide
+
 ## Quick guide = tutorial
 
 ```
