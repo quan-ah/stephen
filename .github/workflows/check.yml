@@ -6,4 +6,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 skills/writing/lint.py --self-check
+      - run: git ls-files '*.md' ':!tests/fixtures' | xargs python3 skills/writing/lint.py
       - run: python3 package.py && git diff --exit-code dist/

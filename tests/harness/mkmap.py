@@ -14,7 +14,7 @@ def scenarios():
         sid = m.group(1)
         pm = re.search(r'(?s)^Prompt: (.*?)\n\nRubric:\n(.*)$', block, re.M)
         if not pm: continue
-        p = pm.group(1).strip()
+        p = re.sub(r'\s*<!--\s*lint-ok\s*-->\s*', '', pm.group(1)).strip()
         if p.startswith('"') and p.endswith('"'): p = p[1:-1]
         rub = []
         for l in pm.group(2).splitlines():

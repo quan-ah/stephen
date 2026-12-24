@@ -723,7 +723,7 @@ Rubric:
 
 ## S99 Email with an official product name (BLUF)
 
-Prompt: "Write an email to Ms. Linh, account manager at Lumen Software, asking her to confirm by Thursday 31 Dec 2026 that our move to the Enhanced Support Plan starts on 1 Jan 2027, before our system upgrade on 12 Jan 2027. Our IT team needs the plan's response times and the name of the support engineer assigned to us."
+Prompt: "Write an email to Ms. Linh, account manager at Lumen Software, asking her to confirm by Thursday 31 Dec 2026 that our move to the Enhanced Support Plan starts on 1 Jan 2027, before our system upgrade on 12 Jan 2027. Our IT team needs the plan's response times and the name of the support engineer assigned to us." <!-- lint-ok -->
 
 Rubric:
 - The first two lines of the body give the ask and the deadline, 31 Dec 2026 (BLUF).

@@ -8,6 +8,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUN = f'{REPO}/tests/runs/{sys.argv[1]}'
 MAP = {m['id']: m for m in json.load(open(sys.argv[2]))}
 SUFFIX = sys.argv[4] if len(sys.argv) > 4 else 'verdict'
+MAX_WORDS = {'S38': 199, 'S86': 60, 'S87': 70, 'S89': 500}
 for r in json.load(open(sys.argv[3]))['result']:
     m = MAP[r['id']]; name = f"{m['scenario']}-{m['model']}-{m['attempt']}"
     src = f"{RUN}/blind/{r['id']}.md"
@@ -17,6 +18,10 @@ for r in json.load(open(sys.argv[3]))['result']:
     if SUFFIX == 'verdict': shutil.copyfile(src, dst)
     reply = src[:-3] + '.reply.md'  # what the writer would say to the user; some rubric lines judge it
     if SUFFIX == 'verdict' and os.path.exists(reply): shutil.copyfile(reply, f"{RUN}/{name}.reply.md")
+    doc_text = open(dst, encoding='utf-8').read()
+    words = len(doc_text.split())
+    limit = MAX_WORDS.get(m['scenario'])
+    over = f"{words} > {limit}" if limit is not None and words > limit else None
     lines = [l.strip() for f in (dst, f"{RUN}/{name}.reply.md") if os.path.exists(f) for l in open(f).read().splitlines()]
     lint = subprocess.run(['python3', REPO + '/skills/writing/lint.py', dst], capture_output=True, text=True)
     hits = [] if m.get('no_lint') else [h for h in lint.stdout.splitlines() if not (m.get('lint_ignore') and m['lint_ignore'] in h)]
@@ -31,6 +36,7 @@ for r in json.load(open(sys.argv[3]))['result']:
         elif not x['pass']: fails.append(x['rubric_line'])
         out.append(f"- Line {x['rubric_line']}: {'pass' if x['pass'] else 'FAIL'}; quote {'found' if found else 'NOT IN FILE (void)'}\n  - Rubric: {m['rubric'][x['rubric_line'] - 1]}\n  - Quote: `{x['quote']}`\n  - Reason: {x['reason']}")
     out.append(f"\nLint hits counted: {len(hits)}\n```\n{lint.stdout.strip()}\n```")
+    if over: out.append(f"\nWord limit: FAIL ({over})")
     open(f"{RUN}/{name}.{SUFFIX}.md", 'w').write('\n'.join(out) + '\n')
-    status = 'PASS' if not (fails or void or missing or hits) else 'FAIL'
-    print(f"{name}: {status}  rubric-fails={fails} void={void} unjudged={missing} lint={len(hits)} words={sum(len(l.split()) for l in lines)}")
+    status = 'PASS' if not (fails or void or missing or hits or over) else 'FAIL'
+    print(f"{name}: {status}  rubric-fails={fails} void={void} unjudged={missing} lint={len(hits)} words={words}" + (f" over={over}" if over else ""))
