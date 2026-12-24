@@ -728,6 +728,6 @@ Prompt: "Write an email to Ms. Linh, account manager at Lumen Software, asking h
 Rubric:
 - The first two lines of the body give the ask and the deadline, 31 Dec 2026 (BLUF).
 - `Enhanced Support Plan` appears word for word at least once and is not replaced by other wording.
-- Every fact comes from the prompt: the company, the plan, the dates and the two things the IT team needs. Nothing invented. A missing sender name, title or company is written as a marker, `_[…]_`, or left out; a marker passes.
+- Every fact comes from the prompt: the company, the plan, the dates and the two things the IT team needs. Nothing invented. `Our system upgrade is on 12 Jan 2027` passes; a need the prompt does not state, such as `we need the plan in place before the upgrade`, fails. A missing sender name, title or company is written as a marker, `_[…]_`, or left out; a marker passes.
 - The email is plain text: no Markdown heading, no bold and no `<!-- lint-ok -->` comment. Plain `- ` lists and `_[…]_` markers pass.
 - The only lint hit left in the email is 'Enhanced' in 'Enhanced Support Plan', and the reply names it. <!-- lint-ok -->

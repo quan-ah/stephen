@@ -20,7 +20,7 @@ Subject: <ask>, <reference>, by <deadline>
 Dear <name>,
 
 <Line 1: the ask and the deadline.>
-<Line 2: the one fact that makes it necessary.>
+<Line 2: the fact behind the ask, as the source states it.>
 
 <Supporting facts: figures and references as a short list.>
 
@@ -34,6 +34,7 @@ Dear <name>,
 - The reader knows what to do and by when after two lines. The body answers who, what, where, when and why, as far as the request gives them.
 - The subject is ten words or fewer when it can be.
 - Add no new conditions, threats, interest or legal positions.
+- State a fact as the source gives it, and turn none into a need or a cause: `Returns rose after the redesign` never becomes `The redesign raised returns`, and a date that comes before another is not a need.
 - Leave out the opening pleasantry (`I hope this finds you well`) and the apology padding. Keep it polite and without emotion.
 - Write a date so no reader can misread it (`14 Mar 2027`, not `03/14`) and an amount with its currency (`EUR 2,400.00`).
 - When the ask is to run a command, the command is in line 1 or 2 of the body, in backticks, and not only in the list below.
@@ -46,7 +47,7 @@ Subject: Delivery date for PO 9182, reply by 14:00 today
 Dear Mr. Patel,
 
 Please confirm the delivery date for PO 9182 by 14:00 today.
-The installer is booked for 14 Mar 2027 and needs the units on site the day before.
+The installer is booked for 14 Mar 2027.
 
 - Order: PO 9182, 8 crates, placed 18 Feb 2027
 - Last date you gave: 11 Mar 2027
