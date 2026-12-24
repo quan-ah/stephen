@@ -64,3 +64,7 @@ The Tokens column gives every token the round's subagents processed, cache reads
 | 24 Dec 2026 | `b3df393` | `methods/bluf.md` | 3, other models | Haiku | 12 of 12 | none |  | in the row above |
 | 24 Dec 2026 | `b3df393` | `methods/bluf.md` | Audit | Opus, second judge | 6 passed outputs at random: all passes confirmed. The S99 and S38 fails confirmed | S81 attempt 2 failed with the first judge and passed with the audit; not taken to a third judge, as the section runs again |  | in the row above |
 | 24 Dec 2026 | `b3df393` | `methods/bluf.md`, Gemini check | 1 attempt each | Gemini Neon (Medium) | 12 of 12 | none; judged by Claude Opus in fresh subagents, quotes checked with `tests/check.py` | Not a full run | 1.02M for 12 writers; the judges' tokens are not counted |
+| 24 Dec 2026 | `c611bfe` | `methods/bluf.md` | 1, smoke, again | Sonnet | 12 of 12 | none |  | 4.06M for the section: 48 writers, 48 judges and 8 audit judges |
+| 24 Dec 2026 | `c611bfe` | `methods/bluf.md` | 2, depth | Sonnet | 24 of 24 (attempts 2 and 3) | none. S38 and S99 passed all three attempts after their first fix, and S81 passed all three with no fix. |  | in the row above |
+| 24 Dec 2026 | `c611bfe` | `methods/bluf.md` | 3, other models | Haiku | 11 of 12 | S99, rubric line 3: a need the prompt does not state (`the plan must start before it`). |  | in the row above |
+| 24 Dec 2026 | `c611bfe` | `methods/bluf.md` | Audit | Opus, second judge | The Haiku fail confirmed. 7 passed outputs at random: all passes confirmed | none | Approved | in the row above |
