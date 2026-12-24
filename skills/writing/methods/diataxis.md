@@ -136,7 +136,7 @@ One sentence: what this guide helps you do.
 You need:
 - <device, account, file>
 
-## Step 1: <small goal>
+## Step 1: <small goal>          (for alternative device paths: ## On a computer, ## On a phone)
 1. <one action>.
    You will see: <the result on screen>.
 2. …
@@ -152,7 +152,7 @@ You need:
 - Give one action per numbered step: one click, tap or entry. Opening the browser at an address counts as one. "Click **Continue**, then type your username and code" is three steps, and "Click **Label** and type a tag" is two. Opening the address is one step and signing in is the next. When the source does not describe the sign-in screen, signing in with one set of credentials is one step. Add "You will see:" after any step that changes the screen.
 - Write UI labels exactly as the screen shows them, in bold. When the UI is in a different language from the guide, give the label as shown, with its translation in brackets.
 - Replace every technical word with a plain one. A word the screen shows stays as the screen shows it. A how-to does not stop to explain.
-- When the source has screenshots, put each one at its step: `![<what it shows>](img/<file>)`. Keep every path the source covers (computer and phone), each as its own `## Step`. Each path lists its own actions in full, one per numbered step; it never points back to another path ("as in Step 2"). When the source does not describe a path's screens, never write a catch-all step (`Complete the request form`): write the steps the source gives, then one line, `_[the remaining steps on a tablet]_`.
+- When the source has screenshots, put each one at its step: `![<what it shows>](img/<file>)`. Keep every path the source covers (computer and phone), each under a heading per device (`## On a computer`, `## On a phone`), not `## Step`. Each path lists its own actions in full, one per numbered step; it never points back to another path ("as in the computer steps"). When the source does not describe a path's screens, never write a catch-all step (`Complete the request form`): write the steps the source gives, then one line, `_[the remaining steps on a tablet]_`.
 - A guide that covers several tasks gets one `## Part` per task, with that part's steps and its check as `###` headings. Each part fills the whole template (You need, Step, Check); only the Need help section is shared. A second task the source covers, such as archiving, is a part, not a step. Each Check follows its own task's steps.
 - A warning goes in the step it applies to. The template has no "Note" or "Remember" boxes.
 

@@ -24,7 +24,7 @@ Dear <name>,
 
 <Supporting facts: figures and references as a short list.>
 
-<Attachments, one line.>
+<Attachments, one line (optional)>
 
 <Sign-off>
 <Name>
@@ -123,7 +123,7 @@ The bottom line of a meeting is what it decided and who does what, so those come
 <Meeting>, <date>. Attendees: <names>
 ## Decisions
 ## Actions        (- <action>: <owner>, due <date>)
-## Open questions
+## Open questions (optional)
 ```
 
 Record outcomes only, not the discussion. An item with no owner is an open question, not an action.

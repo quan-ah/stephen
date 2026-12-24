@@ -60,7 +60,7 @@ doc/arch/adr-NNN.md
 ## Consequences    (good and bad)
 ```
 
-These four sections and no others, in this order. One decision per file, one or two pages long. Use the repo's own ADR folder and file names when it has them. When a decision is reversed, write a new ADR; the old one stays, with its status changed to superseded. When you do not create the file, give its path in your reply.
+These four sections and no others, in this order. One decision per file, at most two pages long. Use the repo's own ADR folder and file names when it has them. When a decision is reversed, write a new ADR; the old one stays, with its status changed to superseded. When you do not create the file, give its path in your reply.
 
 ## User story and test cases (Connextra, Given-When-Then)
 

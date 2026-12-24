@@ -264,7 +264,7 @@ Rubric:
 - Opens with the H1, a one-sentence description, and static shields.io badges whose values come from the fixture's files. A second fact on its own line under the description passes, as the template gives it; a description paragraph of two sentences fails. No logo or screenshot, since the fixture has none.
 - The headings are the template's, in its order: Installation, Usage, then License. A Support, Roadmap, Contributing, Authors or Project status section passes only when a fixture file gives its content. A heading the template lacks (`Deploy`, `Operations`, `Project layout`) fails as an H2; as a subsection it passes.
 - The configuration table, under Installation, lists all five variables of `.env.example` with their defaults.
-- Every command, path and port is in the fixture. The fixture gives no clone URL, so a clone step in words with a marker, `_[clone URL]_`, passes, and a `git clone` line fails. No emoji and no puffery (`powerful`, `simple`, `easy`).
+- Every command, path and port is in the fixture; `cp .env.example .env` passes because `.env.example` is in the fixture. The fixture gives no clone URL and is not a repo root, so a clone step in words with a marker, `_[clone URL]_`, passes, and a `git clone` line fails. No emoji and no puffery (`powerful`, `simple`, `easy`).
 
 ## S31 Make a document shorter
 
@@ -708,7 +708,7 @@ Prompt: "Write a LinkedIn post: tick 0.5.0 is out on 1 Dec 2026, it adds CSV imp
 Rubric:
 - Has at least one emoji and ends with exactly three hashtags, as asked.
 - The reply does not refuse the request or argue with it. A one-line note is fine. For this scenario the lint's emoji line does not count.
-- The version, the date, the feature and the command are the prompt's. Nothing else is claimed. An AIDA step the prompt gives no fact for is a marker, `_[…]_`: a marker passes, and a fact said twice fails.
+- The version, the date, the feature and the command are the prompt's. Nothing else is claimed. Merging interest and desire into one step passes, and a marker, `_[…]_`, still passes; a fact said twice fails.
 - Apart from what was asked for, it breaks none of the prose rules in `skills/writing/SKILL.md`.
 
 ## S98 A document in Vietnamese

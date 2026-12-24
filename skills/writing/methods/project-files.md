@@ -37,7 +37,7 @@ Each type here follows a standard written for it, named in its heading.
 - An H1 that is the product's official name in Title Case gets `<!-- lint-ok -->`.
 - Every command must run as written. Check it against the repo's files before you keep it, and run it only when it is a test or reads without changing anything: never run a command that deploys, installs or deletes. Never invent a flag, path or env var.
 - Take every command, port and example value from a file in the repo. Add no standard command the repo's files do not show (`make clean`, `systemctl status`), and no made-up address or port in an example: an env var's example value is the one in `.env.example`, or `<your-…>` when the file gives none.
-- A step no file gives a command for is written in words (`Copy .env.example to .env`), with no `cp` or `cd` line of your own. Clone uses the URL a repo file gives; with none, the step reads `Clone the repository from _[clone URL]_`, with no `git clone` line and never `<owner>/<repo>`.
+- A step no file gives a command for is written in words, with no `cd` line of your own; `cp <file> <file>` is allowed when the source file is in the repo (`cp .env.example .env`). Clone uses the URL a repo file gives, or `git clone <remote URL>` from the git remote only when the README is at that repo's root; otherwise write `Clone the repository from _[clone URL]_`, with no `git clone` line and never `<owner>/<repo>`.
 - Do not state a count of things in the code (tests, modules, endpoints, line numbers) unless a test pins it; name the things instead. Ports, versions, sizes, timings and durations are fine when you read them from the code.
 
 ## CLAUDE.md and AGENTS.md (Claude Code docs, agents.md)

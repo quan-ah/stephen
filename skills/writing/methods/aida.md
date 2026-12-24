@@ -13,7 +13,7 @@ With no source file and no facts in the request, write every product claim as a 
 ## Rules for every type
 
 - Every claim, figure and proof line comes from the source: no invented clients or testimonials, and no label line above a heading.
-- All four steps appear, in the order attention, interest, desire, action. Each fact is said once: a step that could only say an earlier fact again in other words (`It adds offline search.` then `You can now search without a connection.`) is written as a marker, `_[…]_`, as "Missing details" in `SKILL.md` says. A step is never dropped and never filled by repetition.
+- All four steps appear, in the order attention, interest, desire, action. Each fact is said once: a step that could only say an earlier fact again in other words (`It adds offline search.` then `You can now search without a connection.`) is written as a marker, `_[…]_`, as "Missing details" in `SKILL.md` says. A step is never filled by repetition. Only a social post with one fact may merge interest and desire into one step with no marker; other AIDA types keep the marker.
 - Proof comes only from the evidence the source lists. When it lists none, leave the proof line out.
 - Keep the tone confident. Leave out exclamation marks, superlatives, and any price word the source does not give.
 - Name every link destination (`Command reference`, never `Learn more`), and describe what an image shows in alt text (empty alt text if decorative).
@@ -60,6 +60,7 @@ With no source file and no facts in the request, write every product claim as a 
 ```
 
 - Two languages means two separate posts, each written natively. A request that names one language or asks for one post gets one post.
+- When the request gives only one fact, merge interest and desire into one step with no marker, instead of repeating the fact.
 - A hashtag names the product or a thing the request names, such as its feature. It makes no claim the request lacks (`#OpenSource`, `#Productivity`), and neither does a line written to carry an emoji.
 - With no source facts, write about the trade problem only, and leave every product claim as a marker, `_[…]_`. Use no number and no quantity or time claim (`most`, `in minutes`, `three weeks`).
 

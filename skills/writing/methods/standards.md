@@ -100,7 +100,7 @@ Plan the deck before you write it. List the source's facts, then group them unde
 - Slide 1's title has two parts: the recommendation and the ask (`We recommend …, and we ask you to approve it from <date>`). The ask is on no other slide.
 - The body of a slide is visual evidence, never a bullet list. The `Evidence:` line names one chart, table, diagram or photo and says what it shows (`Bar chart: build times by runner, 18 minutes on shared hosts and 4 minutes on local runners`). A slide has one `Evidence:` line.
 - The visual shows only the source's facts, and it proves its own slide's title. Move a fact to the slide it supports. A secondary detail goes on a `Notes:` line under the slide it supports; it is not a slide of its own.
-- State each figure as the source gives it, in a title as in the evidence. No figure worked out from two others (`14 minutes faster`): a slide is the one place where arithmetic on the source's figures is left out.
+- State each figure as the source gives it, in a title as in the evidence. Leave out figures worked out from two others (`14 minutes faster`).
 
 ## Feedback or performance review (SBI: situation, behaviour, impact)
 
