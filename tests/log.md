@@ -82,3 +82,7 @@ The Tokens column gives every token the round's subagents processed, cache reads
 | 24 Dec 2026 | `09aede5` | `methods/aida.md` | 3, other models | Haiku | 3 of 5 | S5, rubric line 3: a price phrase PRODUCT.md does not use (`No cost to use`). S54, rubric line 2: the Vietnamese follows the English word order. |  | in the row above |
 | 24 Dec 2026 | `09aede5` | `methods/aida.md` | Audit | Opus, second judge | The three fails confirmed. 3 passed outputs at random: all passes confirmed | none |  | in the row above |
 | 24 Dec 2026 | `c1ca902` | `methods/aida.md` | 1, smoke, again | Sonnet | 3 of 4 | S75, rubric line 4: `keeps your drink at the temperature you filled it`, where the prompt says only cold for 24 hours and hot for 12. `aida.md` now holds the first line to the source's words and limits. |  | 0.32M for 4 writers and 4 judges |
+| 24 Dec 2026 | `993b340` | `methods/aida.md` | 1, smoke, again | Sonnet | 4 of 4 | none |  | 1.51M for the section: 16 writers, 16 judges and 3 audit judges |
+| 24 Dec 2026 | `993b340` | `methods/aida.md` | 2, depth | Sonnet | 8 of 8 (attempts 2 and 3) | none. S75 passed all three attempts after its first fix. |  | in the row above |
+| 24 Dec 2026 | `993b340` | `methods/aida.md` | 3, other models | Haiku | 4 of 4 | none |  | in the row above |
+| 24 Dec 2026 | `993b340` | `methods/aida.md` | Audit | Opus, second judge | 3 passed outputs at random: all passes confirmed | none | Approved | in the row above |
