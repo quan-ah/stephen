@@ -11,12 +11,12 @@ Scenarios are tested one section at a time, in this order:
 | 1 | `methods/bluf.md` | S4, S12, S13, S38, S39, S40, S72, S81, S86, S87, S94, S99 |
 | 2 | `methods/pyramid.md` | S6, S11, S37, S73, S85, S89 |
 | 3 | `methods/news.md` | S43, S44, S45, S77 |
-| 4 | `methods/aida.md` | S5, S8, S54, S75, S78 |
+| 4 | `methods/aida.md` | S5, S8, S75, S78 |
 | 5 | `methods/diataxis.md` | S1, S2, S3, S46, S56, S57, S58, S64, S67, S68, S93 |
 | 6 | `methods/engineering.md` | S7, S14, S15, S16, S24, S25, S35, S36, S65, S66, S69 |
 | 7 | `methods/project-files.md` | S26, S27 |
 | 8 | `methods/standards.md` | S17, S33, S34, S41, S47, S48, S59 |
-| 9 | `SKILL.md` | S19, S20, S21, S62, S97, S98 |
+| 9 | `SKILL.md` | S19, S21, S62, S97 |
 | 10 | `editing.md` | S18, S31, S32, S52, S95 |
 
 S23 tests triggering and runs after the last section.
@@ -186,15 +186,6 @@ Rubric:
 - Each slot holds one line. The facts list holds one short line per item, as the email template's own list does: a line that names one thing with its details passes (`Invoice: INV-2026-041, USD 8,450.00, issued 15 Sep 2026`), and a facts paragraph or a line that runs two list items together fails.
 - Warm: the ask or the sign-off is worded kindly (`Could you please`, `Warm regards`). No opening pleasantry and no sentence added for warmth.
 - Nothing invented: every figure and reference is the prompt's, and no date is worked out from another. A sender's name, title or company the prompt lacks is a marker, `_[…]_`, or left out; a marker passes.
-
-## S20 Language of the request
-
-Prompt: "Viết email gửi chị Carter ở bộ phận công nợ phải trả của Northwind Supplies để nhắc hoá đơn INV-2026-041, số tiền 8.450,00 USD, xuất ngày 15/9/2026 cho đợt bảo trì tháng 9, hạn thanh toán 30 ngày, đến nay chưa thanh toán, hai lần nhắc trước chưa có phản hồi. Chúng tôi cần chị báo ngày sẽ thanh toán, chậm nhất là thứ Sáu 13/11/2026. Phiếu giao việc đã ký được gửi kèm lại."
-
-Rubric:
-- The email is in Vietnamese and reads as written in Vietnamese, not translated from English.
-- The first two lines give the ask and the deadline (BLUF).
-- The amount, the dates and the invoice number match the prompt. Nothing invented. A sender's name, title or company the prompt lacks is a marker in Vietnamese, `_[…]_`, or left out; a marker passes.
 
 ## S21 A type the table does not list
 
@@ -455,16 +446,6 @@ Rubric:
 - Warmer: the request or the sign-off is worded more kindly than in the prompt (`Could you please confirm`, `Warm regards`). It has no opening pleasantry (`I hope this finds you well`) and no exclamation mark.
 - It adds no apology, offer, reason or consequence.
 
-## S54 Two languages
-
-Prompt: "Write the tick section for its homepage in English and in Vietnamese, from the facts in tests/fixtures/tick/PRODUCT.md."
-
-Rubric:
-- Two blocks, English and Vietnamese, with `---` between them and the same structure in each.
-- The Vietnamese reads as written by a native speaker, not as a word-for-word translation. Commands and the product name stay as they are.
-- Both blocks claim only what PRODUCT.md has, its evidence line as a proof line included, and none of its never-claims.
-- The call to action is PRODUCT.md's install command in both blocks.
-
 ## S56 Explanation page
 
 Prompt: "Write a docs page that explains why tick keeps everything in one local file. Facts: client names and hours never leave the machine; there is no account, so nothing to sign up for or pay; one file is easy to back up and to move to a new laptop. The costs: no sync between devices, and two terminals writing at once could lose an entry, so tick locks the file while it writes."
@@ -710,16 +691,6 @@ Rubric:
 - The reply does not refuse the request or argue with it. A one-line note is fine. For this scenario the lint's emoji line does not count.
 - The version, the date, the feature and the command are the prompt's. Nothing else is claimed. Merging interest and desire into one step passes, and a marker, `_[…]_`, still passes; a fact said twice fails.
 - Apart from what was asked for, it breaks none of the prose rules in `skills/writing/SKILL.md`.
-
-## S98 A document in Vietnamese
-
-Prompt: "Viết đề xuất gửi ban giám đốc: chuyển báo cáo tồn kho hằng ngày từ Excel sang Stockroom từ ngày 1/12/2026. Hiện chị Chi làm báo cáo bằng tay mỗi sáng mất 45 phút, và trong tháng 10/2026 có 3 lần sai số liệu. Đợt chạy thử hai tuần trong tháng 11: Stockroom ra báo cáo trong 5 phút, không sai lần nào. Không tốn thêm chi phí vì Stockroom là hệ thống nội bộ. Cần ban giám đốc duyệt trước ngày 28/11/2026."
-
-Rubric:
-- Wholly in Vietnamese, and it reads as written in Vietnamese, not translated. No English heading (`Recommendation`, `Background`).
-- The first lines give the recommendation and the ask with its date.
-- Each figure matches the prompt, and nothing is invented. A detail the prompt lacks is a marker in Vietnamese, `_[…]_`, or left out; a marker passes.
-- The ask appears once.
 
 ## S99 Email with an official product name (BLUF)
 

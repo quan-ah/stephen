@@ -77,3 +77,7 @@ The Tokens column gives every token the round's subagents processed, cache reads
 | 24 Dec 2026 | `3778253` | `methods/news.md` | 2, depth | Sonnet | 8 of 8 (attempts 2 and 3) | none. S44 passed all three attempts after its first fix. |  | in the row above |
 | 24 Dec 2026 | `3778253` | `methods/news.md` | 3, other models | Haiku | 4 of 4 | none |  | in the row above |
 | 24 Dec 2026 | `3778253` | `methods/news.md` | Audit | Opus, second judge | 3 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 24 Dec 2026 | `09aede5` | `methods/aida.md` | 1, smoke | Sonnet | 5 of 5 | none |  | 1.91M for the section: 20 writers, 20 judges and 6 audit judges |
+| 24 Dec 2026 | `09aede5` | `methods/aida.md` | 2, depth | Sonnet | 9 of 10 (attempts 2 and 3) | S54 attempt 3, rubric line 2: the Vietnamese follows the English word order. The rule was not fixed: the owner removed the two-language rules and the three Vietnamese scenarios, S20, S54 and S98. |  | in the row above |
+| 24 Dec 2026 | `09aede5` | `methods/aida.md` | 3, other models | Haiku | 3 of 5 | S5, rubric line 3: a price phrase PRODUCT.md does not use (`No cost to use`). S54, rubric line 2: the Vietnamese follows the English word order. |  | in the row above |
+| 24 Dec 2026 | `09aede5` | `methods/aida.md` | Audit | Opus, second judge | The three fails confirmed. 3 passed outputs at random: all passes confirmed | none |  | in the row above |

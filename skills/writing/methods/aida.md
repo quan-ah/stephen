@@ -17,7 +17,6 @@ With no source file and no facts in the request, write every product claim as a 
 - Proof comes only from the evidence the source lists. When it lists none, leave the proof line out.
 - Keep the tone confident. Leave out exclamation marks, superlatives, and any price word the source does not give.
 - Name every link destination (`Command reference`, never `Learn more`), and describe what an image shows in alt text (empty alt text if decorative).
-- Two languages, when the request asks for them: write the second block from the facts, not from the first block, so its sentence breaks and word order are its own. Then read it alone, headline first: rewrite any line that keeps the first block's words in their order (`Giữ ghi chú của bạn ở một nơi` for `Keep your notes in one place`, `Ghi chú của bạn nằm trên máy của bạn`). Write each block natively, with `---` between them. Keep the same structure; the wording may differ. Use PRODUCT.md's own wording for an approved phrase in each language.
 
 ## A section of a page
 
@@ -59,7 +58,6 @@ With no source file and no facts in the request, write every product claim as a 
 <Hashtags, only if the request asks for them.>
 ```
 
-- Two languages means two separate posts, each written natively. A request that names one language or asks for one post gets one post.
 - When desire could only say the interest fact again, write the two as one step, with no marker.
 - A hashtag names the product or a thing the request names, such as its feature. It makes no claim the request lacks (`#OpenSource`, `#Productivity`), and neither does a line written to carry an emoji.
 - With no source facts, write about the trade problem only, and leave every product claim as a marker, `_[…]_`. Use no number and no quantity or time claim (`most`, `in minutes`, `three weeks`).

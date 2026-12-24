@@ -87,7 +87,7 @@ When the document needs a detail that neither the request nor a source gives, ta
 
 1. **Leave it out.** A slot the template marks optional, or one the document reads whole without (a proof line, a phone number under a name), gets no line and no marker.
 2. **Ask.** For a date, address, URL or other fact only the user knows and the document cannot go out without, ask before you write: one message that lists every such detail. Ask once. A sender's missing name, title or company goes straight to 3, without a question first. When there is no user to ask (a subagent, an unattended run) or the user does not answer, go to 3.
-3. **Mark it.** Write `_[what belongs there]_`: italic, in square brackets, in the document's language (`_[tên người gửi]_`). The marker names the thing and never guesses a value: `_[payment date]_`, never a date. Wording that states no fact (a sign-off) is written in full with no marker. List every marker in your reply, as a question to the user.
+3. **Mark it.** Write `_[what belongs there]_`: italic, in square brackets, in the document's language. The marker names the thing and never guesses a value: `_[payment date]_`, never a date. Wording that states no fact (a sign-off) is written in full with no marker. List every marker in your reply, as a question to the user.
 
 ## 4. Check
 
