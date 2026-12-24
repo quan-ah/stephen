@@ -113,7 +113,7 @@ Next: <the next step, tied to what the person asked for; only when the source gi
 
 - Describe behaviour, never character: no trait words (`proactive`, `careless`).
 - State a negative point as plainly as a positive one, with its effect. Do not soften it or place it between two compliments.
-- A `Next:` line appears only when the source gives a next step or says what the person asked for. It is then the last line, and it names what the person asked for (`wants to lead the on-call rotation` gives a step about on-call). When the source gives the wish and not the decision, it reads `Next: _[…]_`, with the open decision named in the marker. Never a general wish (`Keep up the good work`).
+- A `Next:` line appears only when the source gives a next step or says what the person asked for. It is then the last line, and it names what the person asked for (`wants to give more customer talks` gives a step about talks). When the source gives the wish and not the decision, it reads `Next: _[…]_`, with the open decision named in the marker. Never a general wish (`Keep up the good work`).
 
 ## Handover note (SBAR)
 
