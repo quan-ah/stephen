@@ -9,7 +9,7 @@ Usage: python3 lint.py FILE...   (exit 1 if anything is flagged; "-" reads a dra
        text only: quoted strings and text between tags that read as prose.
        python3 lint.py --words MIN-MAX FILE   (also flag a word count outside the range)
        python3 lint.py --self-check
-Skipped: code fences, `inline code`, and lines marked <!-- lint-ok -->.
+Skipped: code fences, `inline code`, and lines marked <!-- lint-ok --> or {/* lint-ok */}.
 Table rows skip only the em-dash check (a dash is a valid empty-cell value).
 """
 import re
@@ -96,22 +96,27 @@ EYEBROW_RE = re.compile(r"^(\*\*[^*]{1,40}\*\*|[A-Z][A-Z0-9 &/-]{1,40})$")
 
 
 # shortcut: a list, because one capitalised word cannot be told from a proper name ("Configure Docker")
-STOCK_TITLE_RE = re.compile(r"(Quick Start|Getting Started|How It Works|Key Features|Project (Layout|Structure)|Table of Contents|Next Steps|Installation Guide|User Guide)$")
+STOCK_TITLE_RE = re.compile(
+    r"(Quick Start|Getting Started|How It Works|Key Features|Project (Layout|Structure)|"
+    r"Table of Contents|Next Steps|Installation Guide|User Guide|"
+    r"Release Notes|Known Issues|Action Items|Root Causes|Error Handling)$"
+)
 
 
 def title_case(heading):
-    """Two words after the first start uppercase, with no lowercase long word between them:
-    `Export the Month to File` is Title Case, `Handover: Stockroom rollout, for Binh` has two names.
+    """Flag when at least two words after the first pass the length filter and all are capitalised:
+    `Export the Month to File` is Title Case, `Migrate from Excel to Stockroom` has a lowercase long word.
+    Two-name headings such as `Configure Claude Code` still need `lint-ok`.
     Skips (parenthesised names), "quoted UI text", IDs with digits, short words, ACRONYMS and BrandCaps."""
     heading = re.sub(r"\([^)]*\)|\"[^\"]*\"|“[^”]*”", "", heading)
     words = [w for w in re.findall(r"[^\W\d_][\w'’-]*", heading) if not re.search(r"\d", w)][1:]
     # Words of 3 letters or fewer are skipped: Title Case leaves `the`, `to`, `for` lowercase too.
     cased = [w[0].isupper() for w in words if len(w) > 3 and w[1:] == w[1:].lower()]
-    return any(a and b for a, b in zip(cased, cased[1:])) or bool(STOCK_TITLE_RE.match(heading.strip()))
+    return (len(cased) >= 2 and all(cased)) or bool(STOCK_TITLE_RE.match(heading.strip()))
 
 
 STRING_RE = re.compile(r"(\"|'|`)((?:\\.|(?!\1).)*?)\1")
-TAGTEXT_RE = re.compile(r">([^<>{}]+)<")
+TAGTEXT_RE = re.compile(r"(?<!=)>((?:[^<>{}]|\{[^{}<>]*\})+)<(?=[/!A-Za-z])")
 WORD_RE = re.compile(r"^[^\W\d_][\w'’]*[,.;:!?)]?$")
 
 
@@ -135,16 +140,25 @@ def visible_text(src, markup=False):
     shortcut: regex, not a parser; copy built from fragments at runtime slips through."""
     blank = lambda m: "\n" * m.group(0).count("\n")  # keep line numbers
     src = re.sub(r"/\*.*?\*/|<!--.*?-->", blank, src, flags=re.S)
-    out = []
-    for line in src.splitlines():
+    lines = src.splitlines()
+    cleaned, parts = [], [[] for _ in lines]
+    for i, line in enumerate(lines):
         if line.lstrip().startswith(("//", "*", "#")):
-            out.append("")
+            cleaned.append("")
             continue
         line = re.sub(r"\s//\s.*$", "", line)  # trailing comment; '://' in URLs has no space before
-        parts = [m.group(2) for m in STRING_RE.finditer(line)]
-        parts += TAGTEXT_RE.findall(line) if markup else []
-        out.append("  ".join(p.strip() for p in parts if is_prose(p)))
-    return "\n".join(out)
+        cleaned.append(line)
+        parts[i].extend(m.group(2) for m in STRING_RE.finditer(line))
+    if markup:
+        whole = "\n".join(cleaned)
+        for m in TAGTEXT_RE.finditer(whole):
+            raw = m.group(1)
+            text = " ".join(re.sub(r"\{[^{}<>]*\}", " ", raw).split())
+            if text:
+                raw_no_expr = re.sub(r"\{[^{}<>]*\}", lambda x: re.sub(r"[^\n]", " ", x.group(0)), raw)
+                start = m.start(1) + (len(raw_no_expr) - len(raw_no_expr.lstrip()))
+                parts[whole.count("\n", 0, start)].append(text)
+    return "\n".join("  ".join(p.strip() for p in row if is_prose(p)) for row in parts)
 
 
 def word_check(text, lo, hi):
@@ -166,11 +180,12 @@ def lint(text, document=True):
             fenced = not fenced
             prose_lines.append((n, "`"))  # a fence stands between a bold line and a heading: no eyebrow
             continue
-        if fenced or "<!-- lint-ok -->" in line or line.startswith(ATTRIBUTION):
+        if fenced or "<!-- lint-ok -->" in line or "{/* lint-ok */}" in line or line.startswith(ATTRIBUTION):
             continue
         prose = re.sub(r"`[^`]*`|<!--.*?-->", "", line)  # code and comments are not prose
         prose_lines.append((n, prose))
-        for m in BANNED_RE.finditer(prose):
+        no_urls = re.sub(r"\]\([^)]*\)|https?://\S+", " ", prose)
+        for m in BANNED_RE.finditer(no_urls):
             problems.append(f"{n}: banned phrase '{m.group(1)}'")
         for label, rx in PATTERNS:
             if rx.search(prose):
@@ -213,7 +228,7 @@ def lint(text, document=True):
     for ns in sentences.values():
         if document and len(ns) >= 3:
             problems.append(f"{ns[0]}: same sentence {len(ns)} times (lines {ns}), say it once")
-    return sorted(problems, key=lambda p: int(p.split(":")[0]))
+    return sorted(dict.fromkeys(problems), key=lambda p: int(p.split(":")[0]))
 
 
 def self_check():
@@ -290,6 +305,16 @@ def self_check():
     assert hit("# One\n# Two", "level-1") and ok("# One\n## Two\n```\n# comment\n```")
     assert ok("Run it in order to test.") and ok("Notably, it ran.")
     assert word_check("one two three", 2, 4) == [] and word_check("one", 2, 4) == ["1 words, the request needs 2 to 4"]
+    # multiline/JSX tag text, dedup, link targets, MDX lint-ok, Title Case refinement
+    assert lint(visible_text("<p>\n  We harness the power of data\n</p>", markup=True)) == ["2: banned phrase 'harness the power'"]
+    assert lint(visible_text("<p>We leverage {n} robust tools</p>", markup=True)) == ["1: banned phrase 'leverage'", "1: banned phrase 'robust'"]
+    assert lint(visible_text("<p>It's a robust tool that's fast</p>", markup=True)) == ["1: banned phrase 'robust'"]
+    assert ok(visible_text("const f = (a) =>\n  a robust thing that is here;\nreturn <p>Hi</p>", markup=True))
+    assert ok(visible_text("if (a > b) {\n return the robust value now\n}\nx < y", markup=True))
+    assert ok("[the docs](https://docs.acme.io/enhanced/setup)") and ok("See https://docs.acme.io/enhanced/setup")
+    assert hit("[x](https://a.org/?utm_source=chatgpt.com)", "link tracking")
+    assert hit("## Error Handling", "Title Case") and ok("## Migrate from Excel to Stockroom")
+    assert ok("robust {/* lint-ok */}") and "Page.TSX".lower().endswith(MARKUP)
     print("self-check ok")
 
 
@@ -317,7 +342,7 @@ if __name__ == "__main__":
             sys.exit(2)
         document = path == "-" or not path.lower().endswith(SOURCE)
         if not document:
-            text = visible_text(text, markup=path.endswith(MARKUP))
+            text = visible_text(text, markup=path.lower().endswith(MARKUP))
         for p in lint(text, document) + (word_check(text, *words) if words else []):
             print(f"{path}:{p}")
             bad += 1
