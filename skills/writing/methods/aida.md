@@ -6,18 +6,18 @@ Source: E. K. Strong, *The Psychology of Selling and Advertising* (1925), credit
 
 Read the project's product facts, when it has them: `PRODUCT.md` and `docs/products.md`. Every claim comes from those files or the request. When they list the claims you may make and the ones you must never make, follow the lists and use approved phrases word for word (for example "Free for teams of up to five.").
 
-A claim list is the whole of what the copy may say about the product. Take no command, option, file format or requirement from a README or a docs page to fill a section out (`tick today lists the day's tasks`, `needs Python 3.11`). The call to action's own command is the one exception.
+A claim list is the whole of what the copy may say about the product. Take no command, option, file format or requirement from a README or a docs page to fill a section out (`shelf list prints unread links`, `needs Node 20`). The call to action's own command is the one exception.
 
 With no source file and no facts in the request, write every product claim as a marker, `_[…]_`, as "Missing details" in `SKILL.md` says.
 
 ## Rules for every type
 
 - Every claim, figure and proof line comes from the source: no invented clients or testimonials, and no label line above a heading.
-- All four steps appear, in the order attention, interest, desire, action. Each fact is said once: a step that could only say an earlier fact again in other words (`It adds CSV import.` then `You can now import a CSV file.`) is written as a marker, `_[…]_`, as "Missing details" in `SKILL.md` says. A step is never dropped and never filled by repetition.
+- All four steps appear, in the order attention, interest, desire, action. Each fact is said once: a step that could only say an earlier fact again in other words (`It adds offline search.` then `You can now search without a connection.`) is written as a marker, `_[…]_`, as "Missing details" in `SKILL.md` says. A step is never dropped and never filled by repetition.
 - Proof comes only from the evidence the source lists. When it lists none, leave the proof line out.
 - Keep the tone confident. Leave out exclamation marks, superlatives, and any price word the source does not give.
 - Name every link destination (`Command reference`, never `Learn more`), and describe what an image shows in alt text (empty alt text if decorative).
-- Two languages, when the request asks for them: write the second block from the facts, not from the first block, so its sentence breaks and word order are its own. Then read it alone, headline first: rewrite any line that keeps the first block's words in their order (`Biết giờ làm đã đi đâu` for `Know where your hours went`, `Giờ làm của bạn ở lại trên máy của bạn`). Write each block natively, with `---` between them. Keep the same structure; the wording may differ. Use PRODUCT.md's own wording for an approved phrase in each language.
+- Two languages, when the request asks for them: write the second block from the facts, not from the first block, so its sentence breaks and word order are its own. Then read it alone, headline first: rewrite any line that keeps the first block's words in their order (`Giữ ghi chú của bạn ở một nơi` for `Keep your notes in one place`, `Ghi chú của bạn nằm trên máy của bạn`). Write each block natively, with `---` between them. Keep the same structure; the wording may differ. Use PRODUCT.md's own wording for an approved phrase in each language.
 
 ## A section of a page
 
@@ -44,7 +44,7 @@ With no source file and no facts in the request, write every product claim as a 
 ```
 
 - One call to action on the whole page, after the last capability. No footer links, repository or licence link the source does not give.
-- Price words stay in PRODUCT.md's wording (`Free`, never `at no cost`, `costs nothing` or `no charge`). Another way to say the price is a price word.
+- Price words stay in PRODUCT.md's wording (`Included`, never `free of charge`, `at no extra cost` or `with no fee`). Another way to say the price is a price word.
 
 ## Social post (LinkedIn)
 
@@ -74,5 +74,5 @@ With no source file and no facts in the request, write every product claim as a 
 <Action: the price. How to buy it, only when the source says how. Warranty.>
 ```
 
-- A specification stays as the source words it: `fits a car cup holder`, never `fits most cup holders`.
-- A specification, limit, care or warranty line the source gives nothing for is left out. The price is never guessed: with none in the source, write `_[price]_`, so the action step stays. Where the description will appear is not a way to buy: a request for `our online shop` gives no `Buy it in our online shop` line.
+- A specification stays as the source words it: `fits a 14-inch laptop`, never `fits most laptops`.
+- A specification, limit, care or warranty line the source gives nothing for is left out. The price is never guessed: with none in the source, write `_[price]_`, so the action step stays. Where the description will appear is not a way to buy: a request for `the autumn catalogue` gives no `Order from the autumn catalogue` line.

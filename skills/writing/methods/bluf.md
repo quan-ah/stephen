@@ -35,21 +35,21 @@ Dear <name>,
 - The subject is ten words or fewer when it can be.
 - Add no new conditions, threats, interest or legal positions.
 - Leave out the opening pleasantry (`I hope this finds you well`) and the apology padding. Keep it polite and without emotion.
-- Write a date so no reader can misread it (`13 Nov 2026`, not `11/13`) and an amount with its currency (`USD 8,450.00`).
+- Write a date so no reader can misread it (`14 Mar 2027`, not `03/14`) and an amount with its currency (`EUR 2,400.00`).
 - When the ask is to run a command, the command is in line 1 or 2 of the body, in backticks, and not only in the list below.
 
 Example:
 
 ```
-Subject: Delivery date for PO 4471, reply by 14:00 today
+Subject: Delivery date for PO 9182, reply by 14:00 today
 
-Dear Ms. Carter,
+Dear Mr. Patel,
 
-Please confirm the delivery date for PO 4471 by 14:00 today.
-The installer is booked for 13 Nov 2026 and needs the units on site the day before.
+Please confirm the delivery date for PO 9182 by 14:00 today.
+The installer is booked for 14 Mar 2027 and needs the units on site the day before.
 
-- Order: PO 4471, 12 units, placed 28 Oct 2026
-- Last date you gave: 11 Nov 2026
+- Order: PO 9182, 8 crates, placed 18 Feb 2027
+- Last date you gave: 11 Mar 2027
 
 Best regards,
 _[your name]_

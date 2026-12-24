@@ -49,7 +49,7 @@ When the user asks for something this skill cuts (emoji, hashtags, an exclamatio
 Golden examples:
 
 - Quick guide (tutorial): `examples/tutorial-quick-guide.md`. One path, each step with its real output.
-- How-to: `examples/how-to-export-month.md`. Numbered steps, one action each, and one `If …:` line per variation.
+- How-to: `examples/how-to-back-up-links.md`. Numbered steps, one action each, and one `If …:` line per variation.
 - Reference page: `examples/reference-commands.md`. The "You type | What it does" table.
 - Audit or review report: `examples/audit-report.md`.
 
@@ -79,7 +79,7 @@ A `style:` line in the request (`style: detailed, warm`) overrides the default. 
 - Write connected points as paragraphs rather than inline-header bullets, and keep Markdown (`**bold**`, `##`, `---`, backticks) out of plain text (emails, chat, commit bodies), except `_[what belongs there]_` markers and plain `- ` lists.
 - No engagement questions (`Agree?`), offer menus (`Would you like me to…?`), moral closers, clerk tone (`I have carefully reviewed…`), or edit-summary assurances (`refined for clarity`).
 - Replace clusters of overused words (`key`, `valuable`, `landscape`, `steady`, `matters`, `practical`) with the fact they stand for.
-- Trade terms the trade uses in English stay English. When the source has two names for one thing (`task id`, `entry id`), pick one and use it everywhere. A term keeps one sense through the whole document: `receipt` is money received or a slip of paper, never both. Write each language natively, not as a translation of another.
+- Trade terms the trade uses in English stay English. When the source has two names for one thing (`member id`, `account id`), pick one and use it everywhere. A term keeps one sense through the whole document: `receipt` is money received or a slip of paper, never both. Write each language natively, not as a translation of another.
 
 ### Missing details
 
@@ -93,7 +93,7 @@ When the document needs a detail that neither the request nor a source gives, ta
 
 1. Compare the draft with the template, slot by slot. Add every slot the draft lacks, unless the template marks it optional. Cut every section the template lacks.
 2. Check every fact, figure, name and cause in the draft against the request and the source files. Cut what neither gives, or mark it as "Missing details" says. That includes a quantity or time word (`most`, `in minutes`, `three weeks`) and a cause the source only implies.
-3. Run `python3 <this skill's folder>/lint.py FILE` and fix every hit. A hit in text the source fixes word for word (a quote, an approved phrase, a UI label, copied output), or in an official name or a trade term (`Enhanced Support Plan`), is not fixed: keep the text, and in a Markdown file mark its line `<!-- lint-ok -->`. In a draft with no Markdown (an email, a commit message), keep the term and name the hit in your reply. A draft with no file (an email, a commit message) goes in on stdin: `python3 <this skill's folder>/lint.py -`. The lint needs Python 3 and no packages. When you cannot run code, check the draft by reading it against the lists at the top of `lint.py`, and say in your reply that the lint did not run.
+3. Run `python3 <this skill's folder>/lint.py FILE` and fix every hit. A hit in text the source fixes word for word (a quote, an approved phrase, a UI label, copied output), or in an official name or a trade term (`Robust Regression`), is not fixed: keep the text, and in a Markdown file mark its line `<!-- lint-ok -->`. In a draft with no Markdown (an email, a commit message), keep the term and name the hit in your reply. A draft with no file (an email, a commit message) goes in on stdin: `python3 <this skill's folder>/lint.py -`. The lint needs Python 3 and no packages. When you cannot run code, check the draft by reading it against the lists at the top of `lint.py`, and say in your reply that the lint did not run.
 4. When the request or the template gives a length, the lint counts the words: `python3 <this skill's folder>/lint.py --words MIN-MAX FILE`. For a stated word count, MIN-MAX is 75% to 125% of it. Never estimate the count. Never pad with arithmetic, filler definitions or repetition to reach MIN: if the source's facts run out short of MIN, stop short and say why in your reply.
 5. Run the lint again after each fix. The check is done when it prints nothing, or only hits you may not fix: text the source fixes word for word, an official name or a trade term, a tell the user asked for, an under-MIN word count when the source's facts have run out and your reply says so, or, on a change to an existing document, text you were not asked to change. Name that last kind in your reply.
 

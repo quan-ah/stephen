@@ -52,7 +52,7 @@ The template, with a title and one heading per supporting point:
 ## <A point, as a sentence>     (one per supporting point, grouped so that no two overlap; the evidence under each)
 ```
 
-- A heading states a point (`Cycle counting needs no closure`). Never `Introduction`, `Summary`, `Background`, `Results`, `Recommendation` or `Conclusion`.
+- A heading states a point (`Regional caching cuts page loads in half`). Never `Introduction`, `Summary`, `Background`, `Results`, `Recommendation` or `Conclusion`.
 - The final paragraph holds evidence for the last point only. It never gathers the earlier points' figures.
 
 ## Audit or review report (ultra-concise)

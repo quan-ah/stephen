@@ -58,5 +58,5 @@ The news of a case study is the result, so it comes first.
 <Their advice, if the source gives it.>
 ```
 
-- Figures are exact: `45 minutes`, never `about 45 minutes`. Give a percentage only when the source does.
+- Figures are exact: `18 hours`, never `about 18 hours`. Give a percentage only when the source does.
 - The quote is left out when the source has none.
