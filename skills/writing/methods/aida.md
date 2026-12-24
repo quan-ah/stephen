@@ -73,5 +73,5 @@ With no source file and no facts in the request, write every product claim as a 
 <Action: the price. How to buy it, only when the source says how. Warranty.>
 ```
 
-- A specification stays as the source words it: `fits a 14-inch laptop`, never `fits most laptops`.
+- A specification stays as the source words it: `fits a 14-inch laptop`, never `fits most laptops`. So does the main benefit in the first line, with its figure or limit: `charges a phone twice`, never `keeps your phone charged`.
 - A specification, limit, care or warranty line the source gives nothing for is left out. The price is never guessed: with none in the source, write `_[price]_`, so the action step stays. Where the description will appear is not a way to buy: a request for `the autumn catalogue` gives no `Order from the autumn catalogue` line.
