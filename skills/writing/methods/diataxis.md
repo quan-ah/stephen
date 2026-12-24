@@ -40,7 +40,8 @@ Next: [<how-to>](…) · [<reference>](…)
 - Uses the shortest path that works for everyone. Platform differences, install warnings and settings go to how-to pages.
 - Shows output copied from the docs or the app, never invented. Where the output shows it, point out in a few words what to notice (`The unread count is on the last line`).
 - When the source names the sign of a likely mistake at a step, flag it there in one line (`If the output does not show …, you have probably …`). This is not a second path.
-- Teaches by doing only: at most one clause of "why" per step, and no aside on what the app does out of sight (where it stores data, which file it creates).
+- Teaches by doing only: at most one clause of "why" per step.
+- Says nothing about what the app does out of sight, such as where it stores data or which file it creates, even when the source states it. Before you finish, delete any such sentence (`The first sync writes ~/.shelf/links.db.`).
 
 ## How-to
 
@@ -104,7 +105,22 @@ Prose that answers "why": design reasons, trade-offs, the alternatives, history 
 
 ## User guide = a doc set
 
-When the user asks for a user guide on one page, write it as a run of how-tos: one goal heading per task (`Back up your links`), each command and option explained once in the first task that uses it, then one reference part at the end for the messages and for anything no task used. A later task that needs the same option shows it in its command and says nothing more about it. Before you finish, search the guide for each option's name: it is explained in one place. No command table that repeats the tasks, and no closing summary.
+When the user asks for a user guide on one page, write it as a run of how-tos, then one reference part:
+
+```
+# <Product> user guide
+<One line: what it is.>
+
+## <A task, as a goal: Back up your links>
+1. <action>
+   <the result, when they can see it>
+If <condition>: <the option, explained here and nowhere else>.
+
+## Reference
+<The messages, then only what no task above explained.>
+```
+
+Each command and option is explained once, in the first task that uses it. A later task that needs the same option shows it in its command and says nothing more about it. Before you finish, search the guide for each command's and option's name, and delete from the reference part every one a task explained, even when the source has a full table of them. No closing summary.
 
 Otherwise a user guide is several pages, not one long one. Use one file per page in `docs/`, plus a `docs/README.md` index grouped by mode:
 

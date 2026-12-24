@@ -86,3 +86,7 @@ The Tokens column gives every token the round's subagents processed, cache reads
 | 24 Dec 2026 | `993b340` | `methods/aida.md` | 2, depth | Sonnet | 8 of 8 (attempts 2 and 3) | none. S75 passed all three attempts after its first fix. |  | in the row above |
 | 24 Dec 2026 | `993b340` | `methods/aida.md` | 3, other models | Haiku | 4 of 4 | none |  | in the row above |
 | 24 Dec 2026 | `993b340` | `methods/aida.md` | Audit | Opus, second judge | 3 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 24 Dec 2026 | `269df68` | `methods/diataxis.md` | 1, smoke | Sonnet | 11 of 11 | none |  | 4.33M for the section: 44 writers, 44 judges and 10 audit judges |
+| 24 Dec 2026 | `269df68` | `methods/diataxis.md` | 2, depth | Sonnet | 20 of 22 (attempts 2 and 3) | S1 attempt 2, rubric line 3: an aside on where tick creates its database. The ban now has its own bullet and a last check. S93 attempt 3, rubric line 3: the reference tables explained again the commands and options the tasks had explained. The one-page guide now has a template. |  | in the row above |
+| 24 Dec 2026 | `269df68` | `methods/diataxis.md` | 3, other models | Haiku | 10 of 11 | S68, rubric line 4: an `mv` command the prompt does not give. |  | in the row above |
+| 24 Dec 2026 | `269df68` | `methods/diataxis.md` | Audit | Opus, second judge | The three fails confirmed. 7 passed outputs at random: all passes confirmed | none |  | in the row above |
