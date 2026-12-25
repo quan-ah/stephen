@@ -97,7 +97,7 @@ Every parameter row fills the Required column with yes or no. The status table h
 <The answer in the first sentence. Then the steps or the detail.>
 ```
 
-One question per thing the source answers, and none whose answer the source lacks. The first sentence is the answer itself, never a count or a lead-in to a list (`There are three export formats.`). An answer that is a list names every item in that first sentence (`You can export as JSON, YAML or TOML.`); the detail of each item follows. So the question asks for what that first sentence gives: `Which export formats are supported?`, not `How do the export formats differ?`.
+One question per thing the source answers, and none whose answer the source lacks. The first sentence is the answer itself, never a count or a lead-in to a list (`There are three export formats.`). An answer that is a list names every item in that first sentence (`You can export as JSON, YAML or TOML.`); the detail of each item follows. So the question asks for what that first sentence gives: `Which export formats are supported?`, not `How do the export formats differ?`. An answer with steps names the whole path in its first sentence (`Open Settings, choose Backup and click Export.`), never the first step alone; the fields and the results follow.
 
 ## Explanation
 
@@ -112,15 +112,16 @@ When the user asks for a user guide on one page, write it as a run of how-tos, t
 <One line: what it is.>
 
 ## <A task, as a goal: Back up your links>
-1. <action>
-   <the result, when they can see it>
+1. <action, with what its command or option does>:
+   <the command>
+   <only what the reader sees, when the source shows it>
 If <condition>: <the option, explained here and nowhere else>.
 
 ## Reference
 <The messages, then only what no task above explained.>
 ```
 
-Each command and option is explained once, in the first task that uses it. A later task that needs the same option shows it in its command and says nothing more about it. Before you finish, search the guide for each command's and option's name, and delete from the reference part every one a task explained, even when the source has a full table of them. No closing summary.
+Each command and option is explained once, in one sentence of the first task that uses it. When the step says it (`To leave out archived links, add --active:`), no line after the command says it again (`--active leaves out archived links.`). A later task that needs the same option shows it in its command and says nothing more about it. Before you finish, search the guide for each command's and option's name, and delete from the reference part every one a task explained, even when the source has a full table of them. No closing summary.
 
 Otherwise a user guide is several pages, not one long one. Use one file per page in `docs/`, plus a `docs/README.md` index grouped by mode:
 

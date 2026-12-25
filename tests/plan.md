@@ -31,13 +31,13 @@ Run the writers, judges and auditors from a workflow script, so each step runs a
    It runs `check.py` on each round and on the audit, and prints the passes and failures.
 4. Add each round's row with `STEPHEN_WORK=<folder> python3 tests/harness/row.py <section> <round> <model> <passed> <failed> <approved> <tokens>`.
 
-If a Sonnet output fails: read the output and the verdict, and decide whether the skill slipped, the rubric is stricter than the skill, or the judge is wrong. Fix the rule or the rubric, commit, and start the section again from step 1.
+If a Sonnet output fails: read the output and the verdict, and decide whether the skill slipped, the rubric is stricter than the skill, or the judge is wrong. Fix the rule or the rubric, commit, and run again what the edit affects, as the rule on edits below says.
 
 If the judge and the auditor disagree: a third fresh Opus subagent judges the output, and the majority decides.
 
 If a type still fails on Sonnet after two fixes: remove it from the description, the type table, its method file and `docs/document-types.md`, and move its scenario to [failed-cases.md](failed-cases.md).
 
-If a section is edited after its approval: its approval is withdrawn; run the section again.
+If a section is edited: when the edit is inside one type's part of a method file, run again only the scenarios that use that part. For any other edit, run the whole section again. Name the commit each scenario passed on in the log.
 
 If a scenario is removed: take it out of [scenarios.md](scenarios.md) and out of the results. The without-skill baseline is not run again for it.
 
