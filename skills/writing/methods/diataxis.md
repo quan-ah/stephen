@@ -126,13 +126,13 @@ Each command and option is explained once, in one sentence of the first task tha
 Otherwise a user guide is several pages, not one long one. Use one file per page in `docs/`, plus a `docs/README.md` index grouped by mode:
 
 ```
-## Get started      (tutorials)
+## Get started
 ## How-to guides
 ## Reference
-## Background       (explanation)
+## Background
 ```
 
-Use these four headings as written. The README is the landing page. It holds the quick guide (or links to it) and links into the index.
+Use these four headings as written: tutorials go under Get started, and explanation pages under Background. The README is the landing page. It holds the quick guide (or links to it) and links into the index.
 
 ## Types that follow the how-to
 

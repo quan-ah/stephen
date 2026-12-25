@@ -17,7 +17,7 @@ Every path in this skill is relative to this skill's folder.
 
 ## 1. Pick the method
 
-Find the type in the table: its row names the method it follows. Read that method file and fill in the type's template. A type the table does not list uses the generic template; never stretch a method to cover it. The method file belongs to this skill, so read it even when the request says not to read the project. When the type has a golden example in the list under the table, read that too.
+Find the type in the table: its row names the method it follows. Read that method file and fill in the type's template. A note in round brackets after a template heading (`(optional)`, `(one per person)`) is for you: follow it, and print the heading without it. A type the table does not list uses the generic template; never stretch a method to cover it. The method file belongs to this skill, so read it even when the request says not to read the project. When the type has a golden example in the list under the table, read that too.
 
 | Method | Types | Method file | Default depth |
 |---|---|---|---|
