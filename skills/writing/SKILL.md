@@ -35,14 +35,14 @@ Generic template, for a type the table does not list:
 
 ```
 # <What it is, for whom>
-<The point: what the reader should know or do, in one or two sentences.>
+<The point: what the reader should know or do, in one or two sentences, with no detail the list gives.>
 
 <The facts, as a short list.>
 
 <The action: one way to respond, with its date.>
 ```
 
-Each fact appears once in the body. The point names the thing, the list carries its details, and a deadline goes in the action only.
+Each fact appears once in the body. The point names the thing and gives none of its details: `We are inviting bids to clean the office.`, with the floors, the hours and the contract length in the list. A deadline goes in the action only.
 
 When the user asks for something this skill cuts (emoji, hashtags, an exclamation mark), do it as asked and without comment. Every other rule still holds.
 

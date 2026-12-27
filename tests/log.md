@@ -122,3 +122,4 @@ The Tokens column gives every token the round's subagents processed, cache reads
 | 27 Dec 2026 | `badf795` | `methods/standards.md` | 2, depth | Sonnet | 14 of 14 (attempts 2 and 3) | none |  | in the row above |
 | 27 Dec 2026 | `badf795` | `methods/standards.md` | 3, other models | Haiku | 7 of 7 | none |  | in the row above |
 | 27 Dec 2026 | `badf795` | `methods/standards.md` | Audit | Opus, second judge | 4 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 27 Dec 2026 | `f12a565` | `SKILL.md` | 1, smoke | Sonnet | 3 of 4 | S21, rubric line 3: the tasks appear in the opening sentence and again in the list. The generic template now keeps every detail out of the point. |  | 0.33M for 4 writers and 4 judges |
