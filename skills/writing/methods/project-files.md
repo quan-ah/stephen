@@ -9,7 +9,7 @@ Each type here follows a standard written for it, named in its heading.
 
 <Description: what it does and for whom, in one sentence. At most one more sentence, for a second fact, on its own line below; how it works belongs in Usage. Link a reference a visitor may not know, when the repo gives the link.>
 
-<Badges: one row from shields.io, each linked to its source>
+<Badges, optional: one row from shields.io, each linked to its source>
 
 <Visuals: screenshots, when the repo has them>
 
@@ -21,17 +21,18 @@ Each type here follows a standard written for it, named in its heading.
 
 ## Support                      (where to go for help)
 ## Roadmap                      (ideas for future releases)
-## Contributing                 (whether contributions are open, and what a change must meet)
+## Contributing                 (the test and lint commands, whether contributions are open, and what a change must meet)
 ## Authors and acknowledgment   (who contributed)
 ## License                      (how it is licensed)
 ## Project status               (a note when development has slowed or stopped)
 ```
 
-- These section names, in this order. Leave out a section the project has nothing for (no roadmap, no support address); do not write a section to say so. Keep the title block and the badge style a README already has.
+- These section names, in this order, and no other `##` heading: a topic the template lacks is a `###` subsection of the section it belongs to. Leave out a section the project has nothing for (no roadmap, no support address); do not write a section to say so. Keep the title block and the badge style a README already has.
 - **Installation by reader.** A project the reader deploys or develops (a Django or Docker app, a Node site, a local tool) gives the steps to run it from source: clone, copy `.env.example`, run, open the URL, and any first-run step the repo's files give. An app the reader downloads gives a `Platform | How` table (release asset, `brew install --cask …`, APK) and one line on the first-run warning. A project with both paths puts the reader's own path here and the other in `docs/`.
 - **Configuration.** A table `Variable | Default | Purpose` under Installation lists every variable the code reads, and links `.env.example`.
 - **Usage.** The first example is the quick guide: write it as "Quick guide = tutorial" in `methods/diataxis.md` says. Deploy, schedule, backup, upgrade and log commands follow it, each on one line. Long detail lives in `docs/`; link it.
-- **Badges.** Each badge states a fact (CI status, release, runtime version, platform, license) and links to its source: `[![label](image)](target)`, never a bare image. A public GitHub repo uses the live endpoints (`github/v/release`, `github/actions/workflow/status`). A private repo, or one with no remote, CI or release, uses static badges (`badge/<label>-<value>-<colour>`) whose values come from the repo file each badge links to: the version and runtime from `pyproject.toml` or `package.json`, the license from `LICENSE`. A badge with no file to link to is left out. No stars, no slogans.
+- **Contributing.** The test and lint commands go here, not under Usage. Say whether contributions are open, and what a change must meet, only when a repo file says it; otherwise the section holds the commands alone.
+- **Badges.** Optional: a README without badges is complete. Each badge it has states a fact (CI status, release, runtime version, platform, license) and links to its source: `[![label](image)](target)`, never a bare image. A public GitHub repo uses the live endpoints (`github/v/release`, `github/actions/workflow/status`). A private repo, or one with no remote, CI or release, uses static badges (`badge/<label>-<value>-<colour>`) whose values come from the repo file each badge links to: the version and runtime from `pyproject.toml` or `package.json`, the license from `LICENSE`. A badge with no file to link to is left out. No stars, no slogans.
 - **Visuals.** Only an image file the repo has. Never link a file that is not there and never draw a stand-in.
 - Name every link destination (`Command reference`, never `Learn more`), and describe what an image shows in alt text (empty alt text if decorative).
 - An H1 that is the product's official name in Title Case gets `<!-- lint-ok -->`.

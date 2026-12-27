@@ -110,3 +110,7 @@ The Tokens column gives every token the round's subagents processed, cache reads
 | 25 Dec 2026 | `6546c95` | `methods/engineering.md` | 2, depth | Sonnet | 22 of 22 (attempts 2 and 3) | none |  | in the row above |
 | 25 Dec 2026 | `6546c95` | `methods/engineering.md` | 3, other models | Haiku | 9 of 11 | S14, rubric line 1: the path `doc/arch/adr-003.md` is never written out. S65, rubric line 1: no Summary heading. |  | in the row above |
 | 25 Dec 2026 | `6546c95` | `methods/engineering.md` | Audit | Opus, second judge | The two Haiku fails confirmed. 7 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 27 Dec 2026 | `c3898e9` | `methods/project-files.md` | 1, smoke | Sonnet | 2 of 2 | none |  | 0.85M for the section: 8 writers, 8 judges and 3 audit judges |
+| 27 Dec 2026 | `c3898e9` | `methods/project-files.md` | 2, depth | Sonnet | 3 of 4 (attempts 2 and 3) | S27 attempt 3, rubric lines 1 and 2: no badges, and the test command under a `## Tests` heading the template lacks. Badges are now optional in the rule and the rubric, and the test command goes under Contributing. |  | in the row above |
+| 27 Dec 2026 | `c3898e9` | `methods/project-files.md` | 3, other models | Haiku | 2 of 2 | none |  | in the row above |
+| 27 Dec 2026 | `c3898e9` | `methods/project-files.md` | Audit | Opus, second judge | The S27 fail confirmed. 2 passed outputs at random, both S26: all passes confirmed | none | S26 | in the row above |
