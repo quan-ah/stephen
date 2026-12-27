@@ -123,3 +123,7 @@ The Tokens column gives every token the round's subagents processed, cache reads
 | 27 Dec 2026 | `badf795` | `methods/standards.md` | 3, other models | Haiku | 7 of 7 | none |  | in the row above |
 | 27 Dec 2026 | `badf795` | `methods/standards.md` | Audit | Opus, second judge | 4 passed outputs at random: all passes confirmed | none | Approved | in the row above |
 | 27 Dec 2026 | `f12a565` | `SKILL.md` | 1, smoke | Sonnet | 3 of 4 | S21, rubric line 3: the tasks appear in the opening sentence and again in the list. The generic template now keeps every detail out of the point. |  | 0.33M for 4 writers and 4 judges |
+| 27 Dec 2026 | `e8cb96f` | `SKILL.md` | 1, smoke, again | Sonnet | 4 of 4 | none |  | 1.58M for the section: 16 writers, 16 judges and 4 audit judges |
+| 27 Dec 2026 | `e8cb96f` | `SKILL.md` | 2, depth | Sonnet | 8 of 8 (attempts 2 and 3) | none. S21 passed all three attempts after its first fix. |  | in the row above |
+| 27 Dec 2026 | `e8cb96f` | `SKILL.md` | 3, other models | Haiku | 3 of 4 | S97, rubric line 3: the CSV import fact is said twice in one sentence. |  | in the row above |
+| 27 Dec 2026 | `e8cb96f` | `SKILL.md` | Audit | Opus, second judge | The Haiku fail confirmed. 3 passed outputs at random: all passes confirmed | none | Approved | in the row above |
