@@ -114,3 +114,7 @@ The Tokens column gives every token the round's subagents processed, cache reads
 | 27 Dec 2026 | `c3898e9` | `methods/project-files.md` | 2, depth | Sonnet | 3 of 4 (attempts 2 and 3) | S27 attempt 3, rubric lines 1 and 2: no badges, and the test command under a `## Tests` heading the template lacks. Badges are now optional in the rule and the rubric, and the test command goes under Contributing. |  | in the row above |
 | 27 Dec 2026 | `c3898e9` | `methods/project-files.md` | 3, other models | Haiku | 2 of 2 | none |  | in the row above |
 | 27 Dec 2026 | `c3898e9` | `methods/project-files.md` | Audit | Opus, second judge | The S27 fail confirmed. 2 passed outputs at random, both S26: all passes confirmed | none | S26 | in the row above |
+| 27 Dec 2026 | `61f910c` | `methods/project-files.md` (S27) | 1, smoke, again | Sonnet | 1 of 1 | none |  | 0.49M for the scenario: 4 writers, 4 judges and 3 audit judges |
+| 27 Dec 2026 | `61f910c` | `methods/project-files.md` (S27) | 2, depth | Sonnet | 2 of 2 (attempts 2 and 3) | none. S27 passed all three attempts after the fix. |  | in the row above |
+| 27 Dec 2026 | `61f910c` | `methods/project-files.md` (S27) | 3, other models | Haiku | 1 of 1 | none |  | in the row above |
+| 27 Dec 2026 | `61f910c` | `methods/project-files.md` | Audit | Opus, second judge | The three passed Sonnet outputs: all passes confirmed | none | Approved: S26 on `c3898e9`, S27 on `61f910c` | in the row above |
