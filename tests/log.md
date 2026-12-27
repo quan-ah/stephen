@@ -127,3 +127,7 @@ The Tokens column gives every token the round's subagents processed, cache reads
 | 27 Dec 2026 | `e8cb96f` | `SKILL.md` | 2, depth | Sonnet | 8 of 8 (attempts 2 and 3) | none. S21 passed all three attempts after its first fix. |  | in the row above |
 | 27 Dec 2026 | `e8cb96f` | `SKILL.md` | 3, other models | Haiku | 3 of 4 | S97, rubric line 3: the CSV import fact is said twice in one sentence. |  | in the row above |
 | 27 Dec 2026 | `e8cb96f` | `SKILL.md` | Audit | Opus, second judge | The Haiku fail confirmed. 3 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 28 Dec 2026 | `1a5c599` | `editing.md` | 1, smoke | Sonnet | 5 of 5 | none |  | 2.07M for the section: 20 writers, 20 judges and 6 audit judges |
+| 28 Dec 2026 | `1a5c599` | `editing.md` | 2, depth | Sonnet | 8 of 10 (attempts 2 and 3) | S95 attempts 2 and 3, rubric lines 2 and 3: the README is rebuilt to its template, the settings paragraph is moved, and a meaning for `round_to` is added. Neither writer opened `editing.md`. `SKILL.md` now sends a request for more detail there first. |  | in the row above |
+| 28 Dec 2026 | `1a5c599` | `editing.md` | 3, other models | Haiku | 4 of 5 | S95, rubric lines 1, 2 and 3: the same rebuild, also without opening `editing.md`. |  | in the row above |
+| 28 Dec 2026 | `1a5c599` | `editing.md` | Audit | Opus, second judge | The three S95 fails confirmed. 3 passed outputs at random: all passes confirmed | none |  | in the row above |

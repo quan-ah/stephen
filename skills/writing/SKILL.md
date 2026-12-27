@@ -7,9 +7,11 @@ description: Use before writing, rewriting, shortening or reviewing any document
 
 The method sets the structure and the depth sets how much each part holds. The depth never changes the structure.
 
-To write or rewrite a document, follow steps 1 to 4.
+Before step 1, see which of these the request asks for:
 
-To change an existing document (shorter, longer, another tone, or the edits the user names), read `editing.md` first; its rules hold through steps 1 to 4. On such a change, step 4.1 does not apply. To review one, do step 1, then follow "Review an existing document" in `editing.md` in place of steps 2 to 4.
+- **Write, rewrite or restructure a document:** follow steps 1 to 4.
+- **Change an existing document** (shorter, longer, more detailed, another tone, or the edits the user names): read `editing.md` before any method file. Its rules hold through steps 1 to 4. The document keeps its own structure: do not fill in the type's template, and skip step 4.1.
+- **Review an existing document, or fix it against a source:** do step 1, then follow "Review an existing document" in `editing.md` in place of steps 2 to 4.
 
 When another skill in the session has already set this document's structure (an implementation plan, a design file, the text of an interface), keep that structure and apply steps 3 and 4 to the prose, without step 4.1.
 
