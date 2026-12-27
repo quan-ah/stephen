@@ -118,3 +118,7 @@ The Tokens column gives every token the round's subagents processed, cache reads
 | 27 Dec 2026 | `61f910c` | `methods/project-files.md` (S27) | 2, depth | Sonnet | 2 of 2 (attempts 2 and 3) | none. S27 passed all three attempts after the fix. |  | in the row above |
 | 27 Dec 2026 | `61f910c` | `methods/project-files.md` (S27) | 3, other models | Haiku | 1 of 1 | none |  | in the row above |
 | 27 Dec 2026 | `61f910c` | `methods/project-files.md` | Audit | Opus, second judge | The three passed Sonnet outputs: all passes confirmed | none | Approved: S26 on `c3898e9`, S27 on `61f910c` | in the row above |
+| 27 Dec 2026 | `badf795` | `methods/standards.md` | 1, smoke | Sonnet | 7 of 7 | none |  | 2.46M for the section: 28 writers, 28 judges and 4 audit judges |
+| 27 Dec 2026 | `badf795` | `methods/standards.md` | 2, depth | Sonnet | 14 of 14 (attempts 2 and 3) | none |  | in the row above |
+| 27 Dec 2026 | `badf795` | `methods/standards.md` | 3, other models | Haiku | 7 of 7 | none |  | in the row above |
+| 27 Dec 2026 | `badf795` | `methods/standards.md` | Audit | Opus, second judge | 4 passed outputs at random: all passes confirmed | none | Approved | in the row above |
