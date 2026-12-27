@@ -106,3 +106,7 @@ The Tokens column gives every token the round's subagents processed, cache reads
 | 25 Dec 2026 | `8a2e2c2` | `methods/diataxis.md` (S57, S93) | 2, depth | Sonnet | 4 of 4 (attempts 2 and 3) | none. S57 passed all three attempts after its first fix. |  | in the row above |
 | 25 Dec 2026 | `8a2e2c2` | `methods/diataxis.md` (S57, S93) | 3, other models | Haiku | 1 of 2 | S93, rubric line 3: `tick status` explained in the step and again after the command. |  | in the row above |
 | 25 Dec 2026 | `8a2e2c2` | `methods/diataxis.md` | Audit | Opus, second judge | The Haiku fail confirmed. 2 passed outputs at random: all passes confirmed | none | Approved: S1, S2, S3, S56, S58, S64, S67 and S68 on `ab81d8e`, S46 on `4a863b2`, S57 and S93 on `8a2e2c2` | in the row above |
+| 25 Dec 2026 | `6546c95` | `methods/engineering.md` | 1, smoke | Sonnet | 11 of 11 | none |  | 4.18M for the section: 44 writers, 44 judges and 9 audit judges |
+| 25 Dec 2026 | `6546c95` | `methods/engineering.md` | 2, depth | Sonnet | 22 of 22 (attempts 2 and 3) | none |  | in the row above |
+| 25 Dec 2026 | `6546c95` | `methods/engineering.md` | 3, other models | Haiku | 9 of 11 | S14, rubric line 1: the path `doc/arch/adr-003.md` is never written out. S65, rubric line 1: no Summary heading. |  | in the row above |
+| 25 Dec 2026 | `6546c95` | `methods/engineering.md` | Audit | Opus, second judge | The two Haiku fails confirmed. 7 passed outputs at random: all passes confirmed | none | Approved | in the row above |
