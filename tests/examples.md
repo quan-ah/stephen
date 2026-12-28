@@ -175,4 +175,4 @@ Tells:
 > - Compare the Excel report with Stockroom each day of the pilot: Chi, due _[date]_
 > - Tell facilities about the coffee machine: Binh, due _[date]_
 
-The method is BLUF: decisions, then actions with an owner and a date each; open questions are left out because the call had none.
+The method is BLUF: decisions first, then actions with an owner and a date each. An action with no due date in the call is marked `_[date]_`.

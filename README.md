@@ -85,7 +85,7 @@ No other plugin is needed. When another skill has already set a document's struc
 - [Document types](docs/document-types.md): every type the skill writes, with its method and the method's source.
 - [Departures from the sources](docs/deviations.md): every place a template says more or less than its source, and why.
 - [Example outputs](tests/examples.md): three scenarios written with and without the skill, with each tell marked.
-- [Test results](tests/results.md): 66 scenarios on Sonnet and 61 of 66 on Haiku in 2.2.0, which model to use and the limits of the run.
+- [Test results](tests/results.md): all 66 scenarios passed three attempts of three on Sonnet and 61 of 66 passed on Haiku in 2.2.0, which model to use and the limits of the run.
 - [Run the full test](tests/plan.md): the rounds that approve a section, and how each run is logged.
 - [Test scenarios](tests/scenarios.md): each prompt with its rubric.
 - [CLAUDE.md](CLAUDE.md): the rules for changing the skill.

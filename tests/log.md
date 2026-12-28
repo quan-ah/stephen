@@ -1,10 +1,10 @@
 # Test log
 
-<sub>Last full run: 11 to 15 Dec 2026; 2.1.0 and audit-fixes spot checks: 22 to 23 Dec 2026.</sub>
+<sub>Last full run: 24 to 28 Dec 2026, for 2.2.0.</sub>
 
 One row per section, round and model, added when the round finishes. [Run the full test](plan.md) says how a round runs. The outputs and verdicts of a run are in `tests/runs/<commit>/`, which is not committed.
 
-The rows are the last run: every section written three times on Sonnet and once on Haiku, after an audit cut the skill from 1,605 lines to 1,381. Opus wrote nothing; it judged. A section that failed was fixed and started again from round 1, so its rows carry more than one commit.
+The rows hold the full run of 11 to 15 Dec 2026, the spot checks of 22 to 23 Dec, and the full run of 24 to 28 Dec for 2.2.0. In a full run, every scenario was written three times on Sonnet and once on Haiku. Opus wrote nothing; it judged. After a fix, the scenarios it affects ran again, so a section's rows can carry more than one commit.
 
 The Tokens column gives every token the round's subagents processed, cache reads included, as the workflow reported it.
 
