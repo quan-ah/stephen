@@ -132,3 +132,11 @@ The Tokens column gives every token the round's subagents processed, cache reads
 | 28 Dec 2026 | `1a5c599` | `editing.md` | 3, other models | Haiku | 4 of 5 | S95, rubric lines 1, 2 and 3: the same rebuild, also without opening `editing.md`. |  | in the row above |
 | 28 Dec 2026 | `1a5c599` | `editing.md` | Audit | Opus, second judge | The three S95 fails confirmed. 3 passed outputs at random: all passes confirmed | none |  | in the row above |
 | 28 Dec 2026 | `e8b06c8` | `editing.md` | 1, smoke, again | Sonnet | 4 of 5 | S18, rubric line 3: the review tells the user to delete the sentence on the database path, a true fact. `editing.md` now says to move a fact or ask about it. S95 passed its first attempt after its fix. |  | 0.45M for 5 writers and 5 judges |
+| 28 Dec 2026 | `8d35f9c` | `editing.md` | 1, smoke, again | Sonnet | 5 of 5 | none |  | 1.89M for the section: 20 writers, 20 judges and 3 audit judges |
+| 28 Dec 2026 | `8d35f9c` | `editing.md` | 2, depth | Sonnet | 10 of 10 (attempts 2 and 3) | none. S18 and S95 each passed all three attempts after one fix. |  | in the row above |
+| 28 Dec 2026 | `8d35f9c` | `editing.md` | 3, other models | Haiku | 5 of 5 | none |  | in the row above |
+| 28 Dec 2026 | `8d35f9c` | `editing.md` | Audit | Opus, second judge | 3 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 28 Dec 2026 | `8d35f9c` | `SKILL.md` | 1, smoke, again | Sonnet | 4 of 4 | none |  | 1.46M for the section: 16 writers, 16 judges and 4 audit judges |
+| 28 Dec 2026 | `8d35f9c` | `SKILL.md` | 2, depth | Sonnet | 7 of 8 (attempts 2 and 3) | S97 attempt 3, rubric line 3: line 1 gives the CSV import and line 2 says it again. `methods/aida.md` now leaves out a social post step that could only repeat an earlier one. |  | in the row above |
+| 28 Dec 2026 | `8d35f9c` | `SKILL.md` | 3, other models | Haiku | 4 of 4 | none |  | in the row above |
+| 28 Dec 2026 | `8d35f9c` | `SKILL.md` | Audit | Opus, second judge | The S97 fail confirmed. 3 passed outputs at random: all passes confirmed | none | S19, S21, S62 | in the row above |

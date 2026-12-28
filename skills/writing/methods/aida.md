@@ -58,7 +58,7 @@ With no source file and no facts in the request, write every product claim as a 
 <Hashtags, only if the request asks for them.>
 ```
 
-- When desire could only say the interest fact again, write the two as one step, with no marker.
+- Each fact goes in one step, line 1 included. Leave out interest or desire, with no marker, when it could only say an earlier fact again: after `Shelf 2.1 is out and adds offline search.`, the next line is the action, not `You can now search without a connection.`
 - A hashtag names the product or a thing the request names, such as its feature. It makes no claim the request lacks (`#OpenSource`, `#Productivity`), and neither does a line written to carry an emoji.
 - With no source facts, write about the trade problem only, and leave every product claim as a marker, `_[…]_`. Use no number and no quantity or time claim (`most`, `in minutes`, `three weeks`).
 
