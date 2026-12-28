@@ -64,7 +64,7 @@ Next: [document types](docs/document-types.md) · [example outputs](tests/exampl
 
 ### Which model to use
 
-The skill is made and tested for Sonnet, Haiku and cheaper models. Write with Sonnet: all 66 test scenarios passed three attempts of three on it in 2.2.0, and Haiku missed a rule in 5 of 66 documents. Opus is not tested. If the skill does not load for a short request, name it, for example `Use the writing skill to write the commit message.` [Test results](tests/results.md) has the figures.
+The skill is made and tested for Sonnet, Haiku and cheaper models. Write with Sonnet: all 66 test scenarios passed three attempts of three on it in 2.2.0, Haiku missed a rule in 5 of 66 documents, and Gemini Neon (Medium) in 2 of 66. Opus is not tested. If the skill does not load for a short request, name it, for example `Use the writing skill to write the commit message.` [Test results](tests/results.md) has the figures.
 
 ### Features
 

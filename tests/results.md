@@ -39,6 +39,7 @@ On Sonnet, 19 attempts failed on the way, in 16 scenarios: S1, S3, S18, S21, S27
 - **Sonnet** passes every scenario three attempts of three, and the skill is approved on it.
 - **Opus** is not tested. It costs more, and the skill is made for Sonnet, Haiku and cheaper models, so Opus writes no test output and these results hold no Opus figure. It is used here as the judge only.
 - **Haiku** passes 61 of 66 on one attempt each. It misses a rule now and then: its 5 misses are in four sections. Read its output against the template before you send it.
+- **Gemini Neon (Medium)** passes 64 of 66 on one attempt each, for information. `agy` wrote them on 28 Dec 2026 at commit `a4eb0e7`, and Opus judged them. S77 left out `about` before the 12 errors a month, and S89 added a derived figure to a short white paper.
 
 ## Without the skill, one scenario of 20 passes on each model
 
@@ -95,7 +96,7 @@ Tokens of every kind that the subagents of a section processed, cache reads incl
 | Shared rerun (S8, S27 and S97) | 1.29 million |
 | Total | 48.3 million |
 
-- **Not counted in the table:** the tokens used before one restart of `methods/bluf.md` at a usage limit, and the Gemini check on `methods/bluf.md` (1.02 million for 12 writers; its judges are not counted).
+- **Not counted in the table:** the tokens used before one restart of `methods/bluf.md` at a usage limit, the Gemini check on `methods/bluf.md` (1.02 million for 12 writers; its judges are not counted), and the Gemini check on all sections (10.81 million for 66 writers, 2.93 million for its judges and audit judges).
 - **Without the skill:** 0.73 million for the new S27 and S97 outputs with their judges on 28 Dec. The other 18 pairs are from the run of 30 Nov to 11 Dec: 100,856 output tokens for its 42 headless writers and 3.03 million for their judges.
 - **Triggering:** 8.0 million for 73 headless runs across the rounds on 28 Dec.
 - **Not measured:** the session that ran the test.
@@ -126,7 +127,7 @@ S23 ran on 28 Dec 2026 at commit `5e3a0b5` with the headless CLI outside this re
 
 ## The run has these limits
 
-- The skill is tested on Sonnet and Haiku only, and Haiku's figure is one output for each scenario.
+- The skill is tested on Sonnet, Haiku and Gemini Neon (Medium) only, and the Haiku and Gemini figures are one output for each scenario.
 - Eighteen of the 20 without-skill outputs are from the run of 30 Nov to 11 Dec, and S27 and S97 are from 28 Dec. The other 46 scenarios have no baseline.
 - The token comparison sets a subagent writer with the skill against a headless session without it. The two start from different contexts, so the ratio is the figure to read, not the totals.
 - Judges are models, and a borderline rubric line can be scored either way. No scores come from judges on another model than Opus.
