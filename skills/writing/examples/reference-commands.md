@@ -2,37 +2,37 @@
 
 | You type | What it does |
 |---|---|
-| `tick start "<task>"` | Starts a timer for the task. Stops the running timer first, if there is one. |
-| `tick stop` | Stops the running timer and prints its duration. |
-| `tick status` | Prints the running timer and its time so far. |
-| `tick today` | Lists today's tasks with their durations and the total. |
-| `tick week` | Lists the current week, one line per day, and the total. |
-| `tick export <YYYY-MM>` | Writes the month's entries as CSV. |
-| `tick edit <id>` | Opens the entry in your editor. |
-| `tick delete <id>` | Deletes the entry after asking once. |
+| `shelf add <url>` | Saves a link to the reading list. Updates the title if the URL is already saved. |
+| `shelf done <id>` | Marks an item as read and prints the unread count. |
+| `shelf list` | Lists unread links with their ids and tags. |
+| `shelf search <word>` | Finds saved links whose title or tag contains the word. |
+| `shelf open <id>` | Opens the link in your default browser. |
+| `shelf backup <file>` | Writes every saved link to a JSON archive. |
+| `shelf tag <id> <name>` | Adds a tag to a saved link. |
+| `shelf remove <id>` | Removes a link after asking once. |
 
 ## Options
 
 | Option | Applies to | What it does |
 |---|---|---|
-| `--at <HH:MM>` | `start`, `stop` | Uses that time today instead of now. |
-| `--client <name>` | `start` | Tags the entry with a client. |
-| `--out <file>` | `export` | Writes to the file instead of the terminal. |
-| `--group client` | `export` | Adds one subtotal row per client. |
-| `--yes` | `delete` | Skips the question. |
+| `--title <text>` | `add` | Sets the link title instead of fetching it. |
+| `--tag <name>` | `add`, `list` | Tags a new link, or filters the list to one tag. |
+| `--unread` | `backup` | Includes only unread links in the archive. |
+| `--pretty` | `backup` | Indents the JSON output for reading. |
+| `--force` | `remove` | Skips the confirmation prompt. |
 
 ## Exit status
 
 | Code | Meaning |
 |---|---|
 | 0 | The command ran. |
-| 1 | The command was wrong: an unknown entry id, a bad date or a bad option. |
-| 2 | `stop` or `status` ran with no timer running. |
+| 1 | The command was wrong: an unknown link id, an invalid URL or an unknown option. |
+| 2 | `list` or `search` found no matching links. |
 
 ## Messages
 
 | Message | Cause |
 |---|---|
-| `no timer running` | `stop` or `status` with nothing started. |
-| `unknown entry <id>` | `edit` or `delete` with an id that `today` or `week` does not list. |
-| `bad month <text>` | `export` with a month that is not `YYYY-MM`. |
+| `no matching links` | `list` or `search` returned nothing. |
+| `unknown link <id>` | `done`, `open`, `tag` or `remove` with an id that `list` does not show. |
+| `invalid url <text>` | `add` with text that does not start with `http://` or `https://`. |

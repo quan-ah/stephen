@@ -1,18 +1,18 @@
 # Quick guide
 
-You will time one task and see the day's total.
+You will save one link and mark it read.
 
-1. Start a timer: `tick start "Write report"`.
+1. Save a link: `shelf add https://diataxis.fr --title "Diátaxis"`.
 
-       Started "Write report" at 09:02.
+       Saved #1 "Diátaxis".
 
-2. Stop it when you finish: `tick stop`.
+2. See your unread links: `shelf list`.
 
-       Stopped "Write report" after 0:47.
+       #1  Diátaxis  https://diataxis.fr
+       Unread: 1
 
-3. See the day: `tick today`.
+3. Mark it read when you finish: `shelf done 1`.
 
-       Write report        0:47
-       Total               0:47
+       Marked #1 read. Unread: 0.
 
-Next: [How to export a month to CSV](docs/export-month.md) · [Commands](docs/commands.md)
+Next: [How to back up your reading list](docs/back-up-links.md) · [Commands](docs/commands.md)

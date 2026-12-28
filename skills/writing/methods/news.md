@@ -2,6 +2,12 @@
 
 Source: the newsroom convention, as Chip Scanlan's "Birth of the inverted pyramid" (Poynter) describes it. Paragraph 1 holds the news: what happened, who it affects and what to do. The details follow, most important first, so a reader can stop at any point. Every type in this file follows that order and adds only its own parts. The tone is confident: each claim once, with no hedge and no hype.
 
+## Rules for every type
+
+- A quote is word for word, attributed by name and title.
+- A date belongs to the fact the source gives it for. Do not carry it over to another fact (`from that day …`): an opening or release date is not the start date of a service or an offer unless the source says so.
+- A command stays exact.
+
 ## Blog post or article
 
 ```
@@ -15,13 +21,10 @@ Source: the newsroom convention, as Chip Scanlan's "Birth of the inverted pyrami
 ```
 
 - Paragraph 1 carries the action itself (the command or the link), even when a later paragraph gives the steps.
-- A quote is word for word, attributed by name and title.
-- A date belongs to the fact the source gives it for. Do not carry it over to another fact (`from that day …`).
-- A command stays exact.
 
 ## Press release
 
-The template above. Its own parts:
+The blog post template above. Its own parts:
 
 - Paragraph 1 says who, what, when and where.
 - It ends with the press contact. Company background the source lacks is a marker, `_[company background]_`.
@@ -58,5 +61,5 @@ The news of a case study is the result, so it comes first.
 <Their advice, if the source gives it.>
 ```
 
-- Figures are exact: `45 minutes`, never `about 45 minutes`. Give a percentage only when the source does.
+- Figures are exact: `18 hours`, never `about 18 hours`. Give a percentage only when the source does.
 - The quote is left out when the source has none.

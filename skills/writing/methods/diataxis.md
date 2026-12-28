@@ -38,9 +38,10 @@ Next: [<how-to>](…) · [<reference>](…)
 - Lives under the README's `## Usage` heading, as its first example, when the project has a README; links are relative to that file. Links only pages that exist.
 - Warm: address the reader as "you".
 - Uses the shortest path that works for everyone. Platform differences, install warnings and settings go to how-to pages.
-- Shows output copied from the docs or the app, never invented. Where the output shows it, point out in a few words what to notice (`The total is on the last line`).
+- Shows output copied from the docs or the app, never invented. Where the output shows it, point out in a few words what to notice (`The unread count is on the last line`).
 - When the source names the sign of a likely mistake at a step, flag it there in one line (`If the output does not show …, you have probably …`). This is not a second path.
-- Teaches by doing only: at most one clause of "why" per step, and no aside on what the app does out of sight (where it stores data, which file it creates).
+- Teaches by doing only: at most one clause of "why" per step.
+- Says nothing about what the app does out of sight, such as where it stores data or which file it creates, even when the source states it. Before you finish, delete any such sentence (`The first sync writes ~/.shelf/links.db.`).
 
 ## How-to
 
@@ -96,7 +97,7 @@ Every parameter row fills the Required column with yes or no. The status table h
 <The answer in the first sentence. Then the steps or the detail.>
 ```
 
-One question per thing the source answers, and none whose answer the source lacks. The first sentence is the answer itself, never a count or a lead-in to a list (`The panel has three fields.`). An answer that is a list names every item in that first sentence (`The form has a name, an email and a phone field.`); the detail of each item follows. So the question asks for what that first sentence gives: `What fields does the form have?`, not `What do the fields mean?`.
+One question per thing the source answers, and none whose answer the source lacks. The first sentence is the answer itself, never a count or a lead-in to a list (`There are three export formats.`). An answer that is a list names every item in that first sentence (`You can export as JSON, YAML or TOML.`); the detail of each item follows. So the question asks for what that first sentence gives: `Which export formats are supported?`, not `How do the export formats differ?`. An answer with steps names the whole path in its first sentence (`Open Settings, choose Backup and click Export.`), never the first step alone; the fields and the results follow.
 
 ## Explanation
 
@@ -104,18 +105,34 @@ Prose that answers "why": design reasons, trade-offs, the alternatives, history 
 
 ## User guide = a doc set
 
-When the user asks for a user guide on one page, write it as a run of how-tos: one goal heading per task (`Export a month`), each command and option explained once in the first task that uses it, then one reference part at the end for the messages and for anything no task used. A later task that needs the same option shows it in its command and says nothing more about it. Before you finish, search the guide for each option's name: it is explained in one place. No command table that repeats the tasks, and no closing summary.
+When the user asks for a user guide on one page, write it as a run of how-tos, then one reference part:
+
+```
+# <Product> user guide
+<One line: what it is.>
+
+## <A task, as a goal: Back up your links>
+1. <action, with what its command or option does>:
+   <the command>
+   <only what the reader sees, when the source shows it>
+If <condition>: <the option, explained here and nowhere else>.
+
+## Reference
+<The messages, then only what no task above explained.>
+```
+
+Each command and option is explained once, in one sentence of the first task that uses it. When the step says it (`To leave out archived links, add --active:`), no line after the command says it again (`--active leaves out archived links.`). A later task that needs the same option shows it in its command and says nothing more about it. Before you finish, search the guide for each command's and option's name, and delete from the reference part every one a task explained, even when the source has a full table of them. No closing summary.
 
 Otherwise a user guide is several pages, not one long one. Use one file per page in `docs/`, plus a `docs/README.md` index grouped by mode:
 
 ```
-## Get started      (tutorials)
+## Get started
 ## How-to guides
 ## Reference
-## Background       (explanation)
+## Background
 ```
 
-Use these four headings as written. The README is the landing page. It holds the quick guide (or links to it) and links into the index.
+Use these four headings as written: tutorials go under Get started, and explanation pages under Background. The README is the landing page. It holds the quick guide (or links to it) and links into the index.
 
 ## Types that follow the how-to
 
@@ -148,11 +165,25 @@ You need:
 <who, and how to reach them>
 ```
 
+When the source covers a path per device, these headings stand in place of every `## Step` heading (`###` inside a part), and each path starts from the beginning:
+
+```
+## On a computer
+1. <open the app or address>.
+2. <sign in, when the source asks for it>.
+3. …
+
+## On a phone
+1. <open the app or address>.
+2. <sign in, when the source asks for it>.
+3. …
+```
+
 - Address the reader as "you". Keep the tone warm and patient; never tell the reader something is easy.
-- Give one action per numbered step: one click, tap or entry. Opening the browser at an address counts as one. "Click **Sign in**, then type your email and password" is three steps, and "Click **Title** and type a name" is two. Opening the address is one step and signing in is the next. When the source does not describe the sign-in screen, signing in with one set of credentials is one step. Add "You will see:" after any step that changes the screen.
+- Give one action per numbered step: one click, tap or entry. Opening the browser at an address counts as one. "Click **Continue**, then type your username and code" is three steps, and "Click **Label** and type a tag" is two. Opening the address is one step and signing in is the next. When the source does not describe the sign-in screen, signing in with one set of credentials is one step. Add "You will see:" after any step that changes the screen.
 - Write UI labels exactly as the screen shows them, in bold. When the UI is in a different language from the guide, give the label as shown, with its translation in brackets.
 - Replace every technical word with a plain one. A word the screen shows stays as the screen shows it. A how-to does not stop to explain.
-- When the source has screenshots, put each one at its step: `![<what it shows>](img/<file>)`. Keep every path the source covers (computer and phone), each as its own `## Step`. Each path lists its own actions in full, one per numbered step; it never points back to another path ("as in Step 2"). When the source does not describe a path's screens, never write a catch-all step (`Fill in the booking form`): write the steps the source gives, then one line, `_[the remaining steps on the phone]_`.
-- A guide that covers several tasks gets one `## Part` per task, with that part's steps and its check as `###` headings. Each part fills the whole template (You need, Step, Check); only the Need help section is shared. A second task the source covers, such as cancelling, is a part, not a step. Each Check follows its own task's steps.
+- When the source has screenshots, put each one at its step: `![<what it shows>](img/<file>)`. Keep every path the source covers. Each path lists its own actions in full, opening and signing in included, one per numbered step; it never points back to another path ("as in the computer steps"). When the source does not describe a path's screens, never write a catch-all step (`Complete the request form`): write the steps the source gives, then one line, `_[the remaining steps on a tablet]_`.
+- A guide that covers several tasks gets one `## Part` per task, with that part's steps and its check as `###` headings. Each part fills the whole template (You need, Step, Check); only the Need help section is shared. A second task the source covers, such as archiving, is a part, not a step. Each Check follows its own task's steps.
 - A warning goes in the step it applies to. The template has no "Note" or "Remember" boxes.
 

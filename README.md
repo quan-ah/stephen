@@ -64,7 +64,7 @@ Next: [document types](docs/document-types.md) · [example outputs](tests/exampl
 
 ### Which model to use
 
-The skill is made and tested for Sonnet, Haiku and cheaper models. Write with Sonnet: all 68 test scenarios passed three attempts of three on it in 2.0.x (2.1.0 has not had a full run yet). Haiku gets the structure right and misses one rule of a template in about one document in twenty. Opus is not tested. 2.1.1 shipped on a spot check (S4, S27 and S99 on Gemini Neon, judged by Claude Opus 5.5, and S23 loading on Gemini), and step 4 of `SKILL.md`, `bluf.md`, `diataxis.md`, `engineering.md` and `standards.md` stay unapproved until their full run. [Test results](tests/results.md) has the figures.
+The skill is made and tested for Sonnet, Haiku and cheaper models. Write with Sonnet: all 66 test scenarios passed three attempts of three on it in 2.2.0, Haiku missed a rule in 5 of 66 documents, and Gemini Neon (Medium) in 2 of 66. Opus is not tested. If the skill does not load for a short request, name it, for example `Use the writing skill to write the commit message.` [Test results](tests/results.md) has the figures.
 
 ### Features
 
@@ -85,7 +85,7 @@ No other plugin is needed. When another skill has already set a document's struc
 - [Document types](docs/document-types.md): every type the skill writes, with its method and the method's source.
 - [Departures from the sources](docs/deviations.md): every place a template says more or less than its source, and why.
 - [Example outputs](tests/examples.md): three scenarios written with and without the skill, with each tell marked.
-- [Test results](tests/results.md): all 68 scenarios passed three attempts of three on Sonnet and 65 of 68 on Haiku in 2.0.x (2.1.0 has not had a full run yet), which model to use and the limits of the run.
+- [Test results](tests/results.md): all 66 scenarios passed three attempts of three on Sonnet and 61 of 66 passed on Haiku in 2.2.0, which model to use and the limits of the run.
 - [Run the full test](tests/plan.md): the rounds that approve a section, and how each run is logged.
 - [Test scenarios](tests/scenarios.md): each prompt with its rubric.
 - [CLAUDE.md](CLAUDE.md): the rules for changing the skill.
@@ -101,4 +101,4 @@ No other plugin is needed. When another skill has already set a document's struc
 
 [MIT](LICENSE).
 
-<sub>Last test run: 11 to 15 Dec 2026.</sub>
+<sub>Last test run: 24 to 28 Dec 2026.</sub>

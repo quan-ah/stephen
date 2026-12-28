@@ -14,11 +14,13 @@ Each template in `skills/writing/methods/` follows a published source, listed in
 | `diataxis.md` | Explanation | When the request lists its facts, the page says only those. | Diátaxis lets an explanation range widely over context and connections. | A writer added a file path and a flag from the project's README to a page whose facts the request listed (S56). |
 | `bluf.md` | Email, letter | A date is written so it cannot be misread (`13 Nov 2026`), and an amount carries its currency. | AR 25-50 sets its own military date form and says nothing of currency. | A reader in another country reads `11/13` two ways. S4 is the email that carries a date and an amount. |
 | `pyramid.md` | Proposal, business case | An option gets a drawback or benefit only when the request or its files state it. | Minto asks for each point to rest on its evidence and does not speak of options. | A proposal said hiring `leaves us without a forklift of our own when the hire ends`, which the request does not give (S37). |
-| `pyramid.md` | Memo, proposal, PRD | Situation and complication lead into the answer; no question is printed after the recommendation. | Minto's SCQA names situation, complication, question and answer. | Printing a question right after stating the answer reads as rhetorical filler (S11, S37, S98). |
+| `pyramid.md` | Memo, proposal, PRD | Situation and complication lead into the answer; no question is printed after the recommendation. | Minto's SCQA names situation, complication, question and answer. | Printing a question right after stating the answer reads as rhetorical filler (S11, S37). |
 | `pyramid.md` | White paper, audit report | Neither has a situation and complication paragraph. The answer comes first and the points follow. | Minto's order is the answer, then the situation, the complication and the question, then the points. | The reader asked for the paper or the audit and knows the context. S89 and S6 test the two layouts as they stand. |
 | `news.md`, `SKILL.md` | All types | No question to the reader and no closing line. | The inverted pyramid allows a hook before the news and a kicker after it. | `SKILL.md` counts an engagement question and a moral closer as AI tells (S43). The news still comes first. |
-| `aida.md` | All AIDA copy | Each fact appears once. A step that could only repeat a fact becomes a marker, `_[…]_`. | AIDA has four steps: attention, interest, desire, action. It does not say what to do when the facts run out. | A post from one fact filled interest and desire with the same fact twice (S97). All four steps stay, in order. |
+| `news.md` | All types | A date stays with the fact the source gives it for. | The inverted pyramid orders the facts and says nothing of dates. | A press release gave a delivery service the warehouse's opening date as its start (S44). |
+| `aida.md` | All AIDA copy | Each fact appears once. A social post leaves out an interest or desire step that could only repeat an earlier step, line 1 included, with no marker; other AIDA types mark an empty step `_[…]_`. | AIDA has four steps: attention, interest, desire, action. It does not say what to do when the facts run out. | A post from one fact gave it twice, first in interest and desire, later in line 1 and interest (S97). Leaving the step out avoids both repetition and a bare marker in a short post. |
 | `aida.md` | Product description | The description gives how to buy only when the request says how. | The action step asks the reader to act. | A writer invented `Buy it in our online shop` (S75). The action step can now be a price and a warranty alone. |
+| `aida.md` | Product description | The main benefit in the first line keeps the source's words, with its figure or limit. | AIDA asks the first step to win attention and does not limit the claim. | A writer turned `cold for 24 hours and hot for 12` into a promise with no time limit (S75). |
 | `engineering.md` | Design doc | A date or status goes under the title, and an open question goes in the design part it concerns. | The form is free beyond the named sections. | A fact from the request needs a place, or it is dropped or gets a heading of its own (S24). The title line `# <System>: <change>, design` is also the skill's own. |
 | `engineering.md` | RFC | A comment deadline goes in the Summary. The template leaves out the four header lines. | The Rust template has a feature name, start date, RFC PR and issue, and no deadline. | The header lines belong to Rust's own process, so a title line `# RFC: <the proposal>` stands in for them. A deadline is common in a request and needs a place (S65). |
 | `engineering.md` | RFC | The template leaves out any section the request gives nothing for. | The Rust template has all nine headings. | The request gives nothing for some sections, and the skill invents no content. S65 fails a Prior art or Future possibilities section the prompt gives nothing for. |
@@ -32,7 +34,8 @@ Each template in `skills/writing/methods/` follows a published source, listed in
 | `engineering.md` | Commit message | No type prefix on the subject. Body lines are broken at about 65 characters. | Chris Beams gives seven rules: none is about prefixes, and the body wraps at 72. | A prefix such as `feat:` belongs to another convention. The rule gives way when `git log` shows the repo uses one (S7). Breaking at 65 keeps every line under the source's 72. |
 | `engineering.md` | PR description | An optional line on how the change was tested, with the commands and their result. Plain paragraphs, with no heading. | Google's guide asks for what changed and why, and its examples are plain paragraphs. | A request often says how the change was tested, and that fact needs a place (S16). The line appears only then. |
 | `engineering.md` | PR description | A repo's own pull request template is filled in instead, and the first line is the title. | Google's guide describes a change description and no template file. | A repo's own convention comes first, as for a commit message. No scenario tests it yet. |
-| `project-files.md` | README | What goes in each section: a one-sentence description, installation steps that fit the reader (deploy from the source code, or download), a configuration table under Installation, operations commands under Usage, and the badge rules. | Make a README names the sections and suggests Shields for badges. | The section names alone do not say where a project's variables and commands go (S27). |
+| `project-files.md` | README | What goes in each section: a one-sentence description, installation steps that fit the reader (deploy from the source code, or download), a configuration table under Installation, operations commands under Usage, and the badge rules. No other `##` heading is allowed. | Make a README names the sections as suggestions, and suggests Shields for badges. | The section names alone do not say where a project's variables and commands go, and one attempt added a `## Tests` heading (S27). |
+| `project-files.md` | README | `cp <file> <file>` is allowed when the source file is in the repo, and `git clone` uses the git remote URL only when the README is at that repo's root; otherwise a clone marker is used. | Make a README shows a generic install example and sets no rule on `cp` or `git clone`. | Stops a README from inventing a clone URL for a subfolder or a repo with no remote (S27). |
 | `project-files.md` | README | The first Usage example follows the Diátaxis tutorial rules. | Make a README asks for examples and says no more. | It keeps the example one a new reader can run. Two methods meet in one section here. |
 | `project-files.md` | README, CLAUDE.md, AGENTS.md | A check runs only a test or a command that reads: never one that deploys, installs or deletes. | Neither Make a README nor Anthropic's guide says which commands to run. | The rule to check a command would otherwise reach a deploy or a backup command. No scenario tests it yet. |
 | `project-files.md` | CLAUDE.md, AGENTS.md | A new file takes every command, path and rule from the repo's files and the request. | Anthropic's guide lists what the file holds and does not say where each item comes from. | The cleanup rule on adding nothing would otherwise forbid writing a new file. No scenario tests it yet. |
@@ -43,6 +46,7 @@ Each template in `skills/writing/methods/` follows a published source, listed in
 | `standards.md` | Bug report | One command or action per step. The title names the command or screen. Expected comes before Actual. | Mozilla asks for precise steps and a short summary, and shows both orders of Expected and Actual. | A step with two actions cannot be told apart when one fails (S33). |
 | `standards.md` | Slides | One `Evidence:` line names a visual and says what it shows. | Assertion-evidence puts the visual itself on the slide. | The skill writes text, so it describes the visual for whoever builds the slide. |
 | `standards.md` | Slides | Slide 1's title carries the recommendation and the ask. A secondary detail goes on a `Notes:` line. | Assertion-evidence asks for a sentence headline on every slide and puts secondary details in the notes pages. | A deck to management has an ask, and it needs one place (S47). The `Notes:` line is the notes page in plain text. |
+| `standards.md` | Slides | Figures stay as the source gives them; derived figures worked out from two others are left out. | Assertion-evidence does not forbid arithmetic on source figures. | S47's rubric wants each figure on a slide to come from the prompt. |
 | `standards.md` | Feedback | An optional `Next:` line, only when the request gives a step or a wish. | SBI ends at impact, or at a question about intent. | Feedback requests often carry a next step, and it needs one place to go (S48). |
 | `standards.md` | Feedback | A negative point is not softened or placed between two compliments. | The source does not mention it. | Softening hides the impact, which SBI exists to state (S48). |
 | `standards.md` | Handover note | Each SBAR part holds work items: what is handed over, what is done, what is left and blocked, what to do first. | SBAR was written for clinical handover: the patient's status, history, the assessment and what is required. | The four parts and their order are kept; only their content is a project's (S41). |
@@ -59,10 +63,10 @@ Diátaxis, BLUF, the Minto Pyramid, the inverted pyramid and AIDA each give a pr
 | `diataxis.md` | API reference | The title, the `Auth:` line, and the parameter and status tables | S67 |
 | `diataxis.md` | FAQ | It is placed under reference, with one question per heading | S46 |
 | `diataxis.md` | User guide | A run of how-tos with one reference part, or a `docs/` index with four headings | S93, S57 |
-| `diataxis.md` | Staff guide | It is placed under how-to, with You need, Step, Check and Need help, and one action per step | S3 |
+| `diataxis.md` | Staff guide | It is placed under how-to, with You need, Step (or a heading per device such as On a computer and On a phone for alternative paths), Check and Need help, and one action per step | S3 |
 | `diataxis.md` | Runbook | It is placed under how-to, with the alert as title, `Fixed when` and `If not fixed` | S64 |
 | `diataxis.md` | Upgrade guide | It is placed under how-to, with the breaking change first and a Roll back section | S68 |
-| `bluf.md` | Email | The subject pattern, two opening lines and a list of supporting facts | S4 |
+| `bluf.md` | Email | The subject pattern, two opening lines, a list of supporting facts and an optional attachments line | S4 |
 | `bluf.md` | Executive summary | Under 200 words | S38 |
 | `bluf.md` | Staff announcement | The `What to do:` list and the `Questions:` line | S39 |
 | `bluf.md` | Status report | The Done, Next and Blocked line, and a colour marked `(proposed)` | S12 |
@@ -70,13 +74,13 @@ Diátaxis, BLUF, the Minto Pyramid, the inverted pyramid and AIDA each give a pr
 | `bluf.md` | Status page notice | 70 words or fewer, with a `Next update:` line | S87 |
 | `bluf.md` | Complaint letter, meeting invitation | What lines 1 and 2 hold | S81, S72 |
 | `bluf.md` | Customer-support reply | Numbered steps under `To fix it:`, and one sentence of apology at most | S40 |
-| `bluf.md` | Meeting notes | Decisions, Actions and Open questions | S13, S94 |
+| `bluf.md` | Meeting notes | Decisions, Actions and optional Open questions | S13, S94 |
 | `pyramid.md` | Memo | No title and no closing section | S11 |
 | `pyramid.md` | Proposal, business case | A title and an options table | S37 |
 | `pyramid.md` | White paper | One heading per point, written as a sentence | S89 |
 | `pyramid.md` | Audit report | Severity headings, `file:line`, one fix per finding and Verified clean | S6 |
 | `pyramid.md` | Project brief | The six labelled lines | S73 |
-| `pyramid.md` | PRD | Requirements, Out of scope, Success measure and Open questions | S85 |
+| `pyramid.md` | PRD | Requirements, Success measure, and optional Out of scope and Open questions | S85 |
 | `news.md` | Blog post | The action is in paragraph 1 | S43 |
 | `news.md` | Press release | Who, what, when and where in paragraph 1, and the press contact last | S44 |
 | `news.md` | Newsletter | A subject line, and each item in the same shape | S45 |
@@ -94,7 +98,7 @@ Diátaxis, BLUF, the Minto Pyramid, the inverted pyramid and AIDA each give a pr
 |---|---|
 | A review runs the lint on the document and checks it against the prose rules in `SKILL.md`; each hit is a mismatch on the list. | An independent critique found that a review never ran the lint the skill's description promises. S18 tests the review. |
 | A review's fix says in a sentence what to change and holds no replacement text. | Asked to review a README, a writer wrote new README text as the fix (S18). |
-| A correction from a source changes the contradicted fact and the tells; the title, headings and steps stay word for word. | Asked to correct a page, a writer renamed it to fit the how-to title rule (S32). |
+| A correction from a source (when the user asks for the fix) changes the contradicted fact and the tells; the title, headings and steps stay word for word. | Asked to correct a page, a writer renamed it to fit the how-to title rule (S32). |
 
 ## Source sections made optional
 

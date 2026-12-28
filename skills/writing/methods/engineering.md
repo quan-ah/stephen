@@ -60,7 +60,7 @@ doc/arch/adr-NNN.md
 ## Consequences    (good and bad)
 ```
 
-These four sections and no others, in this order. One decision per file, one or two pages long. Use the repo's own ADR folder and file names when it has them. When a decision is reversed, write a new ADR; the old one stays, with its status changed to superseded. When you do not create the file, give its path in your reply.
+These four sections and no others, in this order. One decision per file, at most two pages long. Use the repo's own ADR folder and file names when it has them. When a decision is reversed, write a new ADR; the old one stays, with its status changed to superseded. When you do not create the file, give its path in your reply.
 
 ## User story and test cases (Connextra, Given-When-Then)
 
@@ -79,9 +79,9 @@ A test plan is its cases, one numbered Given-When-Then line per case the source 
 
 ## Docstring and comments (PEP 257, PEP 8)
 
-- In Python, the docstring's first line is a command that says what the function does or returns, as a phrase that ends in a period (`Return the duration rounded …`, never `Returns …`). In another language, the first line follows that language's own convention. A longer docstring is that summary line, a blank line, then the rest: each argument on its own line, the return value, side effects, exceptions and each special case the source names.
+- In Python, the docstring's first line is a command that says what the function does or returns, as a phrase that ends in a period (`Parse the header value into key-value pairs.`, never `Parses …`). In another language, the first line follows that language's own convention. A longer docstring is that summary line, a blank line, then the rest: each argument on its own line, the return value, side effects, exceptions and each special case the source names.
 - The lint skips comments in a source file. Check a docstring or comment by passing its text on stdin: `lint.py -`.
-- A comment says why, or what the code cannot show: a trick, a unit, a limit. Never restate a line, and never repeat in a comment what the docstring already says (`# The config turns rounding off with a value of 1 or less.` under a docstring that says so).
+- A comment says why, or what the code cannot show: a trick, a unit, a limit. Never restate a line, and never repeat in a comment what the docstring already says (`# Return an empty list when the input is blank.` under a docstring that says so).
 - Leave the code as it is.
 
 ## Code review comment (Google engineering practices)
@@ -91,12 +91,12 @@ A test plan is its cases, one numbered Given-When-Then line per case the source 
 ```
 
 - The label says how much the comment binds. A change that must be made carries no label. `Nit:` is a minor point, `Optional:` or `Consider:` is a suggestion and `FYI:` asks for nothing in this change.
-- One comment per point, and every comment gives the problem and the why, a `Nit:` included. For a small point the why is one clause: `Nit: the loop variable i is unused; an unused name reads as a bug, so use _.` Take the why from the source when the source gives one.
+- One comment per point, and every comment gives the problem and the why, a `Nit:` included. For a small point the why is one clause: `Nit: rename tmp to raw_body; a vague name slows down the next reader.` Take the why from the source when the source gives one.
 - About the code, never the author: no `you forgot`. Say what is done well only when the source says it. No report headings.
 
 ## CHANGELOG and release notes (Keep a Changelog) <!-- lint-ok -->
 
-`## [Unreleased]`, then `## [x.y.z] - YYYY-MM-DD` with the latest version first, each with `### Added / Changed / Deprecated / Removed / Fixed / Security`. One line per change, written as what the user notices. Leave out a change the user cannot notice, such as a refactor. A Fixed line states the new behaviour (`The report shows local time when a timezone is set`), not the bug.
+`## [Unreleased]`, then `## [x.y.z] - YYYY-MM-DD` with the latest version first, each with `### Added / Changed / Deprecated / Removed / Fixed / Security`. One line per change, written as what the user notices. Leave out a change the user cannot notice, such as a refactor. A Fixed line states the new behaviour (`PDF exports keep table borders on page breaks`), not the bug.
 
 Release notes are one version's entry: the same headings and the same rules, with no intro line and no closing line.
 

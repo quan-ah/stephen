@@ -138,6 +138,8 @@ SOURCE = MARKUP + (".py", ".js", ".mjs", ".cjs", ".ts", ".css", ".scss", ".json"
 def visible_text(src, markup=False):
     """Keep each line's prose strings (and tag text in markup), same line numbers, nothing else.
     shortcut: regex, not a parser; copy built from fragments at runtime slips through."""
+    # Blank any line carrying lint-ok before comments are removed, keeping line numbers intact.
+    src = "\n".join("" if ("<!-- lint-ok -->" in l or "{/* lint-ok */}" in l) else l for l in src.splitlines())
     blank = lambda m: "\n" * m.group(0).count("\n")  # keep line numbers
     src = re.sub(r"/\*.*?\*/|<!--.*?-->", blank, src, flags=re.S)
     lines = src.splitlines()
@@ -315,6 +317,10 @@ def self_check():
     assert hit("[x](https://a.org/?utm_source=chatgpt.com)", "link tracking")
     assert hit("## Error Handling", "Title Case") and ok("## Migrate from Excel to Stockroom")
     assert ok("robust {/* lint-ok */}") and "Page.TSX".lower().endswith(MARKUP)
+    assert ok(visible_text("<p>Our robust tool is here</p> <!-- lint-ok -->", markup=True))
+    assert ok(visible_text("<p>Our robust tool is here</p> {/* lint-ok */}", markup=True))
+    assert lint(visible_text("<p>Our robust tool is here</p> <!-- lint-ok -->\n<p>Our robust tool is here</p>", markup=True)) == ["2: banned phrase 'robust'"]
+    assert lint(visible_text("<p>Our robust tool is here</p> {/* lint-ok */}\n<p>Our robust tool is here</p>", markup=True)) == ["2: banned phrase 'robust'"]
     print("self-check ok")
 
 

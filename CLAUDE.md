@@ -23,7 +23,7 @@ Rules for changing the `writing` skill. They hold for every edit to `skills/writ
 - Sonnet is the standard. Run each scenario three times on Sonnet. A scenario is approved when all three attempts pass.
 - Run each scenario once on Haiku, for information. A failure there is logged. It neither blocks approval nor removes the type.
 - Opus judges and does not write test outputs: it costs more, and Sonnet is the standard.
-- An edit to a section withdraws its approval until the section is run again.
+- An edit inside one type's part of a method file withdraws the approval of the scenarios that use that part, until they are run again. Any other edit to a section withdraws the whole section's approval. The other scenarios keep a pass only when all three Sonnet attempts passed and the audit agreed, and the log names the commit for each.
 - A release may ship on a spot check when `tests/results.md` and `README.md` say so; the edited sections stay unapproved until their full run.
 - Run the without-skill baseline again only for a scenario whose prompt or rubric changed. A removed scenario is taken out of the results.
 - Follow the rounds in `tests/plan.md`. Record a result only after its run finishes, with the commit it ran on.

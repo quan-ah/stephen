@@ -1,19 +1,19 @@
-# Security audit: tick, 2026-09-21
+# Security audit: shelf, 2026-08-14
 
-One high finding: `tick sync` sends the API token unencrypted when the server URL starts with `http://`.
+One high finding: `shelf sync` sends the API key in a query parameter, where proxy and server logs record it.
 
 ## High
 
-- **The sync token travels unencrypted on `http://` servers.** `sync.py:41`. Anyone on the network path can read it and pull the user's entries. Fix: refuse a server URL that is not `https://`.
+- **The sync key travels in the query string.** `sync.py:41`. Anyone with access to proxy or server logs can read the key and pull the user's links. Fix: send the key in an `Authorization` header instead.
 
 ## Medium
 
-- **The export path is not checked.** `export.py:63`. `--out ../../file` writes outside the working folder, which matters when a script passes the name through. Fix: resolve the path and reject one outside the current folder unless `--force` is given.
+- **The backup path follows symlinks.** `backup.py:63`. `shelf backup out.json` overwrites whatever a symlink points to, which matters when a script writes into a shared folder. Fix: resolve the path and refuse symlinks unless `--follow` is given.
 
 ## Low
 
-- **The debug log prints the whole config.** `log.py:17`. The token appears in `tick.log` when `--log-level debug` is on. Fix: mask the token before logging.
+- **Trace logging writes response headers to disk.** `fetch.py:17`. Session cookies appear in `shelf.log` when `--trace` is on. Fix: strip `Cookie` and `Set-Cookie` headers before logging.
 
 ## Verified clean
 
-No secrets in tracked files or git history. The database file is created with mode 600 (`store.py:22`). Every SQL statement uses bound parameters. There are no third-party dependencies, so there is no lockfile to audit.
+No secrets in tracked files or git history. The database file is created with mode 600 (`db.py:22`). Every SQL statement uses bound parameters. There are no third-party dependencies, so there is no lockfile to audit.

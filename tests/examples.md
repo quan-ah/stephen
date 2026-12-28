@@ -1,8 +1,8 @@
 # Example outputs, with and without the skill
 
-<sub>With the skill: the run of 11 to 15 Dec 2026. Without it: the run of 30 Nov to 11 Dec 2026.</sub>
+<sub>With the skill: the run of 24 to 28 Dec 2026. Without it: the run of 30 Nov to 11 Dec 2026.</sub>
 
-Three of the test scenarios, each with the same prompt written twice on Sonnet: once with no writing skill and once with `stephen:writing`. The outputs are unedited, apart from the bold. Each pair is the first attempt with the skill, from its section's approved run, and the one output without it, from the run before: the prompts have not changed since.
+Three of the test scenarios, each with the same prompt written twice on Sonnet: once with no writing skill and once with `stephen:writing`. The outputs are unedited, apart from the bold. Each pair is the first attempt with the skill, from its section's approved run, and the one output without it, from the run of 30 Nov to 11 Dec: the prompts have not changed since.
 
 In each output written without the skill, **bold** marks a tell. The list under it names each one. A tell is on the list because a rubric judge failed it, `lint.py` reports it, it breaks a prose rule in `skills/writing/SKILL.md`, or it says something the prompt does not give. The writer without the skill also kept bold labels of its own; those are taken out here, so that bold means a tell.
 
@@ -51,8 +51,8 @@ Tells:
 >
 > Dear Ms. Carter,
 >
-> Please confirm the payment date for invoice INV-2026-041 by Friday 13 Nov 2026.<br>
-> The invoice is still unpaid, and our two earlier reminders had no reply.
+> Please give us the payment date for invoice INV-2026-041 by Friday 13 Nov 2026.<br>
+> The invoice is unpaid, and our two earlier reminders had no reply.
 >
 > - Invoice: INV-2026-041, USD 8,450.00
 > - Issued: 15 Sep 2026, for the September maintenance visit
@@ -106,22 +106,15 @@ Tells:
 
 > # Handover: Stockroom rollout, 1 to 12 Dec 2026, for Binh
 >
-> Situation: You cover the Stockroom rollout while I am away. Order import is migrated for 12 product lines.
+> Situation: You cover the Stockroom rollout from 1 to 12 Dec 2026. Order import is migrated for 12 product lines.
 >
-> Background:
-> - The daily report switches to Stockroom on 1 Dec.
-> - The training handout is on the shared drive under Stockroom/Training.
+> Background: The daily report switches to Stockroom on 1 Dec. The training handout is on the shared drive under Stockroom/Training.
 >
-> Assessment:
-> - 3 product lines are left: paints, fixings and tools.
-> - The purchasing module cannot go live without the cost-centre codes. Finance still owes them.
+> Assessment: Three product lines are left to migrate: paints, fixings and tools. The purchasing module cannot go live until Finance sends the cost-centre codes. Ms. Lan promised them for 2 Dec.
 >
-> Recommendation:
-> - Chase Ms. Lan for the cost-centre codes first. She promised them for 2 Dec.
-> - Decide anything about training dates alone.
-> - Ask the director before you change any go-live date.
+> Recommendation: Chase Ms. Lan for the cost-centre codes on 2 Dec. You can decide anything about training dates alone. Send any change to a go-live date to the director first.
 >
-> I cannot be reached.
+> I cannot be reached while I am away.
 
 The method is SBAR: Situation, Background, Assessment and Recommendation, with the most urgent action first.
 
@@ -167,22 +160,19 @@ Tells:
 
 ### With the skill
 
-> Stockroom pilot planning call, 26 Nov 2026. Attendees: Hoa (operations), An (warehouse), Chi (stock control), Binh (IT)
+> Stockroom pilot planning call, 26 Nov 2026. Attendees: Hoa, An, Chi, Binh
 >
 > ## Decisions
 >
-> - The pilot starts on Monday 7 Dec.
-> - The Excel report keeps running for the two weeks of the pilot.
+> - The pilot starts on Monday 7 Dec 2026, after the stock count ends on Friday 4 Dec.
+> - The Excel report stays during the two weeks of the pilot, and Chi compares it with Stockroom every day.
 >
 > ## Actions
 >
-> - Create 6 logins for the team leads: Binh, due Wed 2 Dec
-> - Fix the 14 items with no cost-centre code by hand: Chi, due Thu 3 Dec
-> - Compare the Excel report with Stockroom every day of the pilot: Chi, due daily during the pilot
-> - Brief the night shift, and tell Hoa the date: An, due _[date]_
->
-> ## Open questions
->
-> None.
+> - Fix the 14 items with no cost-centre code by hand: Chi, due Thursday 3 Dec
+> - Create the 6 team lead logins: Binh, due Wednesday 2 Dec
+> - Brief the night shift: An, due _[date]_
+> - Compare the Excel report with Stockroom each day of the pilot: Chi, due _[date]_
+> - Tell facilities about the coffee machine: Binh, due _[date]_
 
-The method is BLUF: decisions, then actions with an owner and a date each, then open questions.
+The method is BLUF: decisions first, then actions with an owner and a date each. An action with no due date in the call is marked `_[date]_`.

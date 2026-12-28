@@ -78,7 +78,7 @@ Environment: <app version, OS, runtime>
 <What happens: the exact output or count, and how often.>
 ```
 
-- A step is one command or one action, and nothing more. Reading or counting the output is not part of a step and not a step of its own: `Run tick week and count its entries` becomes `Run tick week`, and Expected and Actual give the count.
+- A step is one command or one action, and nothing more. Reading or counting the output is not part of a step and not a step of its own: `Run shelf list and count the rows` becomes `Run shelf list`, and Expected and Actual give the count.
 - Report what was seen. Guess no cause and propose no fix unless the request gives one.
 
 ## Slides (assertion-evidence)
@@ -96,11 +96,11 @@ Notes: <a secondary detail, when the source gives one>
 
 Plan the deck before you write it. List the source's facts, then group them under the claims they prove. Each claim with its facts is one slide, and its title is the claim. A claim with no fact under it is not a slide.
 
-- Every slide's title is a sentence with a verb, slide 1 and the last slide included. Never a label (`Recommendation`, `The problem`, `No cost`).
+- Every slide's title is a sentence with a verb, slide 1 and the last slide included. Never a label (`Recommendation`, `The problem`, `Timeline`).
 - Slide 1's title has two parts: the recommendation and the ask (`We recommend …, and we ask you to approve it from <date>`). The ask is on no other slide.
-- The body of a slide is visual evidence, never a bullet list. The `Evidence:` line names one chart, table, diagram or photo and says what it shows (`Bar chart: minutes to compile the report, 40 in Excel and 5 in Stockroom`). A slide has one `Evidence:` line.
+- The body of a slide is visual evidence, never a bullet list. The `Evidence:` line names one chart, table, diagram or photo and says what it shows (`Bar chart: build times by runner, 18 minutes on shared hosts and 4 minutes on local runners`). A slide has one `Evidence:` line.
 - The visual shows only the source's facts, and it proves its own slide's title. Move a fact to the slide it supports. A secondary detail goes on a `Notes:` line under the slide it supports; it is not a slide of its own.
-- State each figure as the source gives it, in a title as in the evidence. No figure worked out from two others (`35 minutes less`): a slide is the one place where arithmetic on the source's figures is left out.
+- State each figure as the source gives it, in a title as in the evidence. Leave out figures worked out from two others (`14 minutes faster`).
 
 ## Feedback or performance review (SBI: situation, behaviour, impact)
 
@@ -113,7 +113,7 @@ Next: <the next step, tied to what the person asked for; only when the source gi
 
 - Describe behaviour, never character: no trait words (`proactive`, `careless`).
 - State a negative point as plainly as a positive one, with its effect. Do not soften it or place it between two compliments.
-- A `Next:` line appears only when the source gives a next step or says what the person asked for. It is then the last line, and it names what the person asked for (`wants to mentor new hires` gives a step about mentoring). When the source gives the wish and not the decision, it reads `Next: _[…]_`, with the open decision named in the marker. Never a general wish (`Keep up the good work`).
+- A `Next:` line appears only when the source gives a next step or says what the person asked for. It is then the last line, and it names what the person asked for (`wants to give more customer talks` gives a step about talks). When the source gives the wish and not the decision, it reads `Next: _[…]_`, with the open decision named in the marker. Never a general wish (`Keep up the good work`).
 
 ## Handover note (SBAR)
 
@@ -129,13 +129,13 @@ Recommendation: <the most urgent action first, with its date and whom to chase; 
 ```
 
 - The four labels stay in this order, each on its own line or with a short list under it.
-- List only the tasks the source gives. A status is not a task: "the report switches on 1 Dec" stays a status unless the source asks the reader to act on it.
+- List only the tasks the source gives. A status is not a task: "the new pricing takes effect on 15 Apr" stays a status unless the source asks the reader to act on it.
 
 ## UI microcopy (Apple Human Interface Guidelines) <!-- lint-ok -->
 
 Button labels, error messages, empty states and other text on a screen. Write only the texts asked for, one short line each, and name no format or behaviour the request lacks.
 
-- A button or link label is a verb or a verb phrase (`Send`, `Export month`), never `Click here` or a clever line.
+- A button or link label is a verb or a verb phrase (`Send`, `Save draft`), never `Click here` or a clever line.
 - An error message says what the person can do to fix it (`Choose a password with at least 8 characters`). It blames no one and has no `Oops`.
 - An empty state says what the screen is for and what the person can do next.
 - Use the fewest words that are clear, and the same word for the same thing on every screen.

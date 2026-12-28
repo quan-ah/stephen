@@ -20,11 +20,11 @@ Subject: <ask>, <reference>, by <deadline>
 Dear <name>,
 
 <Line 1: the ask and the deadline.>
-<Line 2: the one fact that makes it necessary.>
+<Line 2: the fact behind the ask, as the source states it.>
 
 <Supporting facts: figures and references as a short list.>
 
-<Attachments, one line.>
+<Attachments, one line (optional)>
 
 <Sign-off>
 <Name>
@@ -34,22 +34,23 @@ Dear <name>,
 - The reader knows what to do and by when after two lines. The body answers who, what, where, when and why, as far as the request gives them.
 - The subject is ten words or fewer when it can be.
 - Add no new conditions, threats, interest or legal positions.
+- State a fact as the source gives it, and turn none into a need or a cause: `Returns rose after the redesign` never becomes `The redesign raised returns`, and a date that comes before another is not a need.
 - Leave out the opening pleasantry (`I hope this finds you well`) and the apology padding. Keep it polite and without emotion.
-- Write a date so no reader can misread it (`13 Nov 2026`, not `11/13`) and an amount with its currency (`USD 8,450.00`).
+- Write a date so no reader can misread it (`14 Mar 2027`, not `03/14`) and an amount with its currency (`EUR 2,400.00`).
 - When the ask is to run a command, the command is in line 1 or 2 of the body, in backticks, and not only in the list below.
 
 Example:
 
 ```
-Subject: Delivery date for PO 4471, reply by 14:00 today
+Subject: Delivery date for PO 9182, reply by 14:00 today
 
-Dear Ms. Carter,
+Dear Mr. Patel,
 
-Please confirm the delivery date for PO 4471 by 14:00 today.
-The installer is booked for 13 Nov 2026 and needs the units on site the day before.
+Please confirm the delivery date for PO 9182 by 14:00 today.
+The installer is booked for 14 Mar 2027.
 
-- Order: PO 4471, 12 units, placed 28 Oct 2026
-- Last date you gave: 11 Nov 2026
+- Order: PO 9182, 8 crates, placed 18 Feb 2027
+- Last date you gave: 11 Mar 2027
 
 Best regards,
 _[your name]_
@@ -123,7 +124,7 @@ The bottom line of a meeting is what it decided and who does what, so those come
 <Meeting>, <date>. Attendees: <names>
 ## Decisions
 ## Actions        (- <action>: <owner>, due <date>)
-## Open questions
+## Open questions    (optional)
 ```
 
 Record outcomes only, not the discussion. An item with no owner is an open question, not an action.

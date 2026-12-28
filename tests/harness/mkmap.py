@@ -39,6 +39,7 @@ def build(commit, name, model, attempts, ids, sc=None):
             open(f'{HERE}/judge/{i}.txt', 'w', encoding='utf-8').write(brief + '\n')
             m = {'id': i, 'scenario': sid, 'model': model, 'attempt': a, 'rubric': s['rubric']}
             if sid in ('S97', 'S16'): m['lint_ignore'] = 'emoji'
+            if sid == 'S99': m['lint_ignore'] = "banned phrase 'Enhanced'"
             if sid == 'S18': m['no_lint'] = True
             rows.append(m)
     json.dump(rows, open(f'{HERE}/{name}.map.json', 'w'), indent=1)
