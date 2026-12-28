@@ -152,3 +152,5 @@ The Tokens column gives every token the round's subagents processed, cache reads
 | 28 Dec 2026 | `5e3a0b5` | `SKILL.md` | 2, depth | Sonnet | 8 of 8 (attempts 2 and 3) | none |  | in the row above |
 | 28 Dec 2026 | `5e3a0b5` | `SKILL.md` | 3, other models | Haiku | 4 of 4 | none |  | in the row above |
 | 28 Dec 2026 | `5e3a0b5` | `SKILL.md` | Audit | Opus, second judge | 3 passed outputs at random: all passes confirmed | none | Approved | in the row above |
+| 28 Dec 2026 | `080a4de` | Without the skill: S27, S97 | 1 output per model | Sonnet, Haiku | 0 of 4 | S27 on both, rubric lines 1, 2 and 3: a description of two or three sentences, the writer's own headings, and the settings table outside Installation. Haiku's S27 also has 6 lint hits. S97 on both, rubric lines 3 and 4: claims the prompt does not give, and broken prose rules. |  | 0.36M for 4 headless writers (7.0k output), 0.37M for 4 judges and 4 audit judges |
+| 28 Dec 2026 | `080a4de` | Without the skill: S27, S97 | Audit | Opus, second judge | All four fails confirmed | none |  | in the row above |
